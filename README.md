@@ -303,6 +303,7 @@ measurement rather than promotional percentages.
 - [Constitution](CONSTITUTION.md): non-negotiable boundaries.
 - [Orchestration Skill](.agents/skills/cost-efficient-orchestration/SKILL.md): live selection algorithm.
 - [Skill coordination](docs/skill-coordination.md): ownership, handoffs, and explicit Future Work.
+- [Markdown math](docs/markdown-math.md) covers formula rendering and verification for any Markdown file.
 - [Harness landscape](docs/harness-landscape.md): host compatibility and adopted control ideas.
 - [Ecosystem and credits](docs/ecosystem-and-credits.md): related work and the selected, deferred, and excluded ledger.
 - [Public Wiki](https://github.com/Nat-Sci/bounded-freedom/wiki): shorter navigable introduction.

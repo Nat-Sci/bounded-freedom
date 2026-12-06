@@ -6,6 +6,8 @@ After any turn with tool use or worker participation, including status turns, en
 
 Keep task method, execution contract, model/effort, and S0–S4 assurance separate; do not use task-wide model profiles. Any code, configuration, executable-workflow, or routing mutation is at least S1. Use only the specialized Skill matching the bounded method; close or freeze its handoff before changing methods.
 
+When creating or editing any Markdown file containing formulas, use the intended renderer's math syntax and verify the rendered result. Follow the [Markdown math standard](docs/markdown-math.md).
+
 ## Repository evidence
 
 Create or update one record in `tasks/` for nontrivial work, using [the template](tasks/TEMPLATE.md). Task records, one-off output, and personal usage reports are local-only and ignored; only `tasks/TEMPLATE.md` is shared. Never force-add records or link shared documentation to them without explicit human authorization. Durable package decisions belong in current documentation; Skills, installers, regression tests, and reusable templates remain versioned.
