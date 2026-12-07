@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title description">
   <title id="title">Nat-Sci / bounded-freedom repository activity</title>
-  <desc id="description">59 commits reachable from 839cdd328d882042838f84f5e5b1d8e65adceb28, from 2026-08-20 through 2026-12-06, grouped by WEEK using committer-date Asia/Shanghai civil dates.</desc>
+  <desc id="description">59 commits reachable from 839cdd328d882042838f84f5e5b1d8e65adceb28, from 2026-08-20 through 2026-12-07, grouped by WEEK using committer-date Asia/Shanghai civil dates.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .eyebrow { fill: #6b6a62; font-size: 15px; font-weight: 650; letter-spacing: 1.2px; }
@@ -15,92 +15,97 @@
   <text x="52" y="42" class="eyebrow">REPOSITORY ACTIVITY</text>
   <text x="52" y="78" class="title">Nat-Sci / bounded-freedom</text>
   <text x="948" y="45" text-anchor="end" class="meta">59 commits · 12 active weeks</text>
-  <text x="948" y="75" text-anchor="end" class="meta">Aug 20 → Dec 6, 2026 · Asia/Shanghai</text>
+  <text x="948" y="75" text-anchor="end" class="meta">Aug 20 → Dec 7, 2026 · Asia/Shanghai</text>
   <line x1="52" y1="190" x2="948" y2="190" stroke="#cec7b8" stroke-width="1"/>
         <g>
           <title>2026-08-17 through 2026-08-23: 2 commits</title>
-          <rect x="57.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="80.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="57.0" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="78.4" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-08-24 through 2026-08-30: 1 commit</title>
-          <rect x="113.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.50"/>
-          <text x="136.0" y="168" text-anchor="middle" class="count">1</text>
+          <rect x="109.7" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.50"/>
+          <text x="131.1" y="168" text-anchor="middle" class="count">1</text>
         </g>
         <g>
           <title>2026-08-31 through 2026-09-06: 29 commits</title>
-          <rect x="169.0" y="118" width="46.0" height="72" rx="6" fill="#3f7964" opacity="1.00"/>
-          <text x="192.0" y="110" text-anchor="middle" class="count">29</text>
+          <rect x="162.4" y="118" width="42.7" height="72" rx="6" fill="#3f7964" opacity="1.00"/>
+          <text x="183.8" y="110" text-anchor="middle" class="count">29</text>
         </g>
         <g>
           <title>2026-09-07 through 2026-09-13: 12 commits</title>
-          <rect x="225.0" y="160" width="46.0" height="30" rx="6" fill="#3f7964" opacity="0.70"/>
-          <text x="248.0" y="152" text-anchor="middle" class="count">12</text>
+          <rect x="215.1" y="160" width="42.7" height="30" rx="6" fill="#3f7964" opacity="0.70"/>
+          <text x="236.5" y="152" text-anchor="middle" class="count">12</text>
         </g>
         <g>
           <title>2026-09-14 through 2026-09-20: 2 commits</title>
-          <rect x="281.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="304.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="267.8" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="289.2" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-09-21 through 2026-09-27: 0 commits</title>
-          <rect x="337.0" y="186" width="46.0" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
+          <rect x="320.5" y="186" width="42.7" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
           
         </g>
         <g>
           <title>2026-09-28 through 2026-10-04: 1 commit</title>
-          <rect x="393.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.50"/>
-          <text x="416.0" y="168" text-anchor="middle" class="count">1</text>
+          <rect x="373.2" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.50"/>
+          <text x="394.6" y="168" text-anchor="middle" class="count">1</text>
         </g>
         <g>
           <title>2026-10-05 through 2026-10-11: 2 commits</title>
-          <rect x="449.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="472.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="425.9" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="447.3" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-10-12 through 2026-10-18: 2 commits</title>
-          <rect x="505.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="528.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="478.6" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="500.0" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-10-19 through 2026-10-25: 0 commits</title>
-          <rect x="561.0" y="186" width="46.0" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
+          <rect x="531.4" y="186" width="42.7" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
           
         </g>
         <g>
           <title>2026-10-26 through 2026-11-01: 0 commits</title>
-          <rect x="617.0" y="186" width="46.0" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
+          <rect x="584.1" y="186" width="42.7" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
           
         </g>
         <g>
           <title>2026-11-02 through 2026-11-08: 2 commits</title>
-          <rect x="673.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="696.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="636.8" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="658.1" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-11-09 through 2026-11-15: 2 commits</title>
-          <rect x="729.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
-          <text x="752.0" y="168" text-anchor="middle" class="count">2</text>
+          <rect x="689.5" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.52"/>
+          <text x="710.8" y="168" text-anchor="middle" class="count">2</text>
         </g>
         <g>
           <title>2026-11-16 through 2026-11-22: 3 commits</title>
-          <rect x="785.0" y="176" width="46.0" height="14" rx="6" fill="#3f7964" opacity="0.53"/>
-          <text x="808.0" y="168" text-anchor="middle" class="count">3</text>
+          <rect x="742.2" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.53"/>
+          <text x="763.5" y="168" text-anchor="middle" class="count">3</text>
         </g>
         <g>
           <title>2026-11-23 through 2026-11-29: 0 commits</title>
-          <rect x="841.0" y="186" width="46.0" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
+          <rect x="794.9" y="186" width="42.7" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
           
         </g>
         <g>
           <title>2026-11-30 through 2026-12-06: 1 commit</title>
-          <rect x="897.0" y="176" width="46.0" height="14" rx="6" fill="#c66a45" opacity="0.50"/>
-          <text x="920.0" y="168" text-anchor="middle" class="count">1</text>
+          <rect x="847.6" y="176" width="42.7" height="14" rx="6" fill="#3f7964" opacity="0.50"/>
+          <text x="868.9" y="168" text-anchor="middle" class="count">1</text>
+        </g>
+        <g>
+          <title>2026-12-07 through 2026-12-07: 0 commits</title>
+          <rect x="900.3" y="186" width="42.7" height="4" rx="6" fill="#d8d2c4" opacity="1"/>
+          
         </g>
   <text x="52" y="215" class="axis">EARLIEST DATE · AUG 20</text>
   <text x="500" y="215" text-anchor="middle" class="axis">WEEK INTERVALS</text>
-  <text x="948" y="215" text-anchor="end" class="axis">THROUGH · DEC 6</text>
+  <text x="948" y="215" text-anchor="end" class="axis">THROUGH · DEC 7</text>
   <text x="52" y="248" class="foot">Source · 839cdd328d88 · all reachable commits</text>
-  <text x="948" y="248" text-anchor="end" class="foot">Generated · 2026-12-06T12:28:12.352Z (UTC)</text>
+  <text x="948" y="248" text-anchor="end" class="foot">Generated · 2026-12-07T11:43:22.510Z (UTC)</text>
   <text x="52" y="272" class="foot">Date basis · committer-date Asia/Shanghai civil calendar · activity is not a measure of research quality</text>
 </svg>
