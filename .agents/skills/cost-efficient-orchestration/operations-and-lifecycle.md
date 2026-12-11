@@ -57,8 +57,14 @@ Timeout means unknown. Classify operation and inspect observable state; continue
 
 ## Resume and completion
 
-Routine already-reviewed deployment uses one [deploy-verify.py](../../../scripts/deploy-verify.py) batch (`--check` by default, explicit `--apply`) and compact result. Chief inspects changed/failed evidence and sufficient worker checks without repeating them. Unchanged S1 deployment requires neither an obligatory Reviewer nor another whole-policy/model smoke cycle; preserve S3/S4 gates. Only changed launch behavior or unknown discovery requiring live evidence calls for a necessary fresh-context live-route check, scoped independently from static file consistency. File checks never establish loaded-policy/runtime match.
+Routine already-reviewed deployment uses one [deploy-verify.py](../../../scripts/deploy-verify.py) batch (`--check` by default, explicit `--apply`). Unchanged S1 deployment requires neither an obligatory Reviewer nor another whole-policy/model smoke cycle; preserve S3/S4 gates. Only changed launch behavior or unknown discovery requiring live evidence calls for a necessary fresh-context live-route check, scoped independently from static file consistency. File checks never establish loaded-policy/runtime match.
 
 After interruption/compaction re-read applicable instructions/record; inspect actual diffs, artifacts, external status, worker state, and retry counters. Resume only recorded next safe action. Authorized commits may anchor recovery but cannot substitute for evidence.
 
 Use [targeted acceptance/rechecks](hierarchical-routing.md#balanced-gate-and-direct-work). Finish when meaningful planned verification answers the claim; no wording-mirror checks or unchanged reruns without evidence need. Authorized in-scope work needs no fresh conversational permission; sandbox escalation still applies.
+
+## One terminal receipt
+
+- Give fixed tests, remote confirmation, installation and file verification to the native tool. Use the [staged release](../../../README.md#staged-package-release) for the authorized actions and affected suites. If review or measurement must precede publication, freeze the tree first and reuse its passing evidence at publication. The installer suite already exercises the routing and resource tests. Publish and confirm the remote before applying a requested local update.
+- Start the command once. Wait inside the same tool execution when possible. On Codex with `functions.exec`, keep polling the same process session inside the awaited tool call, buffer output, and surface only the terminal receipt. If the host yields the executor, resume the same handle. Apply the timeout rules if the handle or terminal result is lost.
+- Chief accepts the bound result once. Read additional evidence for a failed, incomplete, or changed acceptance claim. Keep useful decisions and context in the active session and leave bulky raw outputs in tool-side evidence. When measuring comparable runs, record Chief model calls and unhit input through the same checkpoint, alongside output, elapsed time and cache coverage.

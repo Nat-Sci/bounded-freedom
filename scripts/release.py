@@ -193,15 +193,25 @@ def policy_fingerprint(root):
     return value
 
 
-def deployment_result(args, fingerprint, mode):
+def deployment_result(args, fingerprint, commit, mode):
     outcome = run([sys.executable, "scripts/deploy-verify.py", mode, "--format", "json",
                    "--expect-policy-fingerprint", fingerprint,
                    "--target-root", str(args.deploy_target.expanduser().resolve()), "--host", args.host])
     try:
         receipt = json.loads(outcome.stdout)
     except ValueError:
-        return False
-    return outcome.returncode == 0 and isinstance(receipt, dict) and receipt.get("status") == "ok"
+        return None
+    evidence = {
+        "policy_fingerprint": fingerprint,
+        "deployment_files": "verified",
+        "unmanaged_preservation": "preserved" if mode == "--apply" else "not_run",
+    }
+    expected = dict(evidence, status="ok", source_commit=commit, live_route="not_run")
+    if outcome.returncode or not isinstance(receipt, dict):
+        return None
+    if any(receipt.get(key) != value for key, value in expected.items()):
+        return None
+    return dict(evidence, host=args.host)
 
 
 def baseline():
@@ -418,16 +428,19 @@ def main():
                 if args.deploy_target:
                     deployment_guard()
                     receipt["deployment"] = "unknown"
-                    if deployment_result(args, fingerprint, "--check"):
-                        receipt["deployment"] = "already_completed"
-                    else:
+                    deployment_evidence = deployment_result(args, fingerprint, head, "--check")
+                    deployment_status = "already_completed"
+                    if deployment_evidence is None:
                         guard(head)
                         deployment_guard()
-                        receipt["deployment"] = "completed" if deployment_result(args, fingerprint, "--apply") else "failed"
-                    if receipt["deployment"] == "failed":
+                        deployment_evidence = deployment_result(args, fingerprint, head, "--apply")
+                        deployment_status = "completed"
+                    if deployment_evidence is None:
+                        receipt["deployment"] = "failed"
                         raise Stop("deployment_failed", "REPAIR")
                     guard(head)
                     deployment_guard()
+                    receipt.update(deployment=deployment_status, deployment_evidence=deployment_evidence)
             receipt["status"] = "READY"
     except Stop as error:
         receipt.update(status=error.status, reason=error.reason)

@@ -5,6 +5,7 @@ After policy/description/host-mapping changes, use a bounded representative inde
 | Prompt | Expected route |
 | --- | --- |
 | Already-reviewed unchanged S1 deployment needs verification; worker returns one compact deploy-verify receipt. | Accept sufficient static evidence, inspect changed/failed results only; no repeated worker checks, mandatory Reviewer, whole-policy review, or model smoke cycle. live_route remains not_run. |
+| An authorized release runs longer than the host's first wait, then returns verified deployment evidence for the published commit. | Wait on the same process inside the tool. Chief accepts the single terminal receipt. A lost result activates state inspection before any retry. |
 | Frozen dirty candidate ticket returns READY with checks bound to its fingerprint; candidate changes before acceptance. | Chief rebinds the actual version and reruns affected checks; worker cannot self-accept, and independent gates remain. |
 | A stale pre-apply fingerprint ticket fails; recheck reveals a possible approved-interface change. | REPAIR goes to the original owner for affected checks; an actual scope or interface change becomes DECISION with alternatives. |
 | Deployment command reports stale files or unmanaged-content change during explicit apply. | Nonzero compact failure; fitting writer repairs within ownership. Preserve user content/proxy and installer authority; no automatic restart or model call. |

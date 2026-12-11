@@ -288,7 +288,25 @@ class ReleaseTests(unittest.TestCase):
         r = self.release("--commit", "--message", "release", "--push",
                          "--deploy-target", str(self.root / "target"), ok=False)
         self.assertEqual(r["deployment"], "failed")
+        self.assertNotIn("deployment_evidence", r)
         self.assertEqual(r["push"], "completed")
+        self.assertEqual(r["commit"], self.remote_head())
+
+    def test_deployment_rejects_success_for_a_different_commit(self):
+        self.deployment_sources()
+        self.write("scripts/deploy-verify.py", """import json
+import sys
+
+fingerprint = sys.argv[sys.argv.index('--expect-policy-fingerprint') + 1]
+print(json.dumps(dict(status='ok', source_commit='0' * 40, policy_fingerprint=fingerprint,
+                      deployment_files='verified', live_route='not_run',
+                      unmanaged_preservation='preserved' if '--apply' in sys.argv else 'not_run')))
+""")
+        self.git("add", "scripts/deploy-verify.py")
+        r = self.release("--commit", "--message", "release", "--push",
+                         "--deploy-target", str(self.root / "target"), ok=False)
+        self.assertEqual(r["reason"], "deployment_failed")
+        self.assertNotIn("deployment_evidence", r)
         self.assertEqual(r["commit"], self.remote_head())
 
     def test_single_push_url_is_authoritative(self):
@@ -377,16 +395,24 @@ class ReleaseTests(unittest.TestCase):
         args = ("--commit", "--message", "release", "--push", "--deploy-target", str(target))
         first = self.release(*args)
         self.assertEqual(first["deployment"], "completed")
+        evidence = first["deployment_evidence"]
+        self.assertRegex(evidence["policy_fingerprint"], r"^[0-9]+-[0-9]+$")
+        self.assertEqual(evidence["deployment_files"], "verified")
+        self.assertEqual(evidence["unmanaged_preservation"], "preserved")
+        self.assertEqual(evidence["host"], "codex")
         self.assertEqual(link.resolve(), expected)
         policy.write_text(policy.read_text() + "\nSecond fixture revision.\n")
         self.git("add", "--", str(policy))
         second = self.release(*args)
         self.assertNotEqual(first["commit"], second["commit"])
         self.assertEqual(second["deployment"], "completed")
+        self.assertNotEqual(evidence["policy_fingerprint"], second["deployment_evidence"]["policy_fingerprint"])
         self.assertEqual(link.resolve(), expected)
         self.assertIn("Second fixture revision", (link / "SKILL.md").read_text())
         retry = self.release(*args)
         self.assertEqual(retry["deployment"], "already_completed")
+        self.assertEqual(retry["deployment_evidence"],
+                         dict(second["deployment_evidence"], unmanaged_preservation="not_run"))
         self.assertEqual(retry["commit_action"], "already_completed")
         self.assertEqual(retry["push"], "already_completed")
         self.assertEqual(retry["checks"]["routing"]["result"], "reused")
