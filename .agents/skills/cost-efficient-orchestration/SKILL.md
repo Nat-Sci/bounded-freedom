@@ -13,7 +13,9 @@ For cross-entry planning and formal execution, use the [single-Chief entry proto
 
 After minimal bootstrap, define meaningful, independently verifiable units before substantive investigation, implementation, or repair. Show each ready unit in the existing START receipt: output | owner + explicit least-adequate model/effort pair | check | dependency/readiness.
 
-Launch the first ready eligible unit through real host controls, even if work is sequential and Chief has no concurrent task. Do not do its bulk reading or writing first. If later edits need discovery before they can be frozen, dispatch bounded read-only Scout work. Follow the existing role matrix, normal permissions, and case-specific scope.
+Run fixed checks directly at their existing tool entry point and retain the compact evidence once. For Markdown, check access to the intended renderer early and use the [source scan and render protocol](../../../docs/markdown-math.md#verify-the-render-and-copy).
+
+Launch the first ready eligible unit through real host controls, even if work is sequential and Chief has no concurrent task. Do not do its bulk reading or writing first. Route lightweight discovery through the [Luna or Terra Scout paths](host-model-routing.md#canonical-task-kind-matrix). Follow the existing role matrix, normal permissions, and case-specific scope.
 
 After each worker return or newly unblocked handoff, decide again which unit is next before Chief takes over substantive work.
 

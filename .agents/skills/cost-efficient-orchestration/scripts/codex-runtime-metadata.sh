@@ -3,16 +3,38 @@
 set -eu
 
 scope=chief
-if [ "${1:-}" = "--children" ]; then
-  scope=children
-elif [ "$#" -ne 0 ]; then
-  echo "usage: codex-runtime-metadata.sh [--children]" >&2
+
+usage() {
+  echo "usage: codex-runtime-metadata.sh [--children | --expect-pair MODEL/EFFORT]" >&2
   exit 2
+}
+
+valid_effort() {
+  case "$1" in none|minimal|low|medium|high|xhigh|max|ultra) return 0 ;; *) return 1 ;; esac
+}
+
+if [ "$#" -eq 1 ] && [ "$1" = "--children" ]; then
+  scope=children
+elif [ "$#" -eq 2 ] && [ "$1" = "--expect-pair" ]; then
+  scope=current-thread
+  case "$2" in */*) ;; *) usage ;; esac
+  expected_model=${2%%/*}
+  expected_effort=${2#*/}
+  case "$expected_model" in ''|*[!A-Za-z0-9._-]*) usage ;; esac
+  valid_effort "$expected_effort" || usage
+elif [ "$#" -ne 0 ]; then
+  usage
 fi
 
 unknown() {
-  printf '{"status":"unknown","scope":"%s","metadata_source":"runtime","policy_freshness":"unknown","policy_version":"unknown","policy_evidence":"unknown","reason":"%s"}\n' "$scope" "$1"
-  exit 0
+  pair_field=
+  exit_status=0
+  if [ "$scope" = current-thread ]; then
+    pair_field=',"pair_check":"unknown"'
+    exit_status=1
+  fi
+  printf '{"status":"unknown","scope":"%s","metadata_source":"runtime","policy_freshness":"unknown","policy_version":"unknown","policy_evidence":"unknown","reason":"%s"%s}\n' "$scope" "$1" "$pair_field"
+  exit "$exit_status"
 }
 
 script_directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
@@ -48,7 +70,7 @@ state_selection=$(
 )
 [ -n "$state_selection" ] || unknown "thread-metadata-unavailable"
 state_db=${state_selection#*|}
-if [ "$scope" = "chief" ]; then
+if [ "$scope" != "children" ]; then
   rows=$(sqlite3 -readonly -separator '|' "$state_db" \
     "SELECT model, reasoning_effort, created_at FROM threads WHERE id = '$thread_id' LIMIT 1;" \
     2>/dev/null) || rows=
@@ -63,13 +85,13 @@ else
 fi
 [ -n "$rows" ] || unknown "thread-metadata-unavailable"
 
-if [ "$scope" = "chief" ]; then
+if [ "$scope" != "children" ]; then
   model=${rows%%|*}
   remainder=${rows#*|}
   effort=${remainder%%|*}
   thread_created_at=${remainder#*|}
   case "$model" in ''|*[!A-Za-z0-9._-]*) unknown "invalid-model-metadata" ;; esac
-  case "$effort" in none|minimal|low|medium|high|xhigh|max|ultra) ;; *) unknown "invalid-effort-metadata" ;; esac
+  valid_effort "$effort" || unknown "invalid-effort-metadata"
   case "$thread_created_at" in ''|*[!0-9]*) unknown "invalid-task-start-metadata" ;; esac
 
   policy_freshness=unknown
@@ -107,12 +129,22 @@ if [ "$scope" = "chief" ]; then
     fi
   fi
 
-  printf '{"status":"observed","scope":"chief","model":"%s","reasoning_effort":"%s","metadata_source":"runtime","policy_freshness":"%s","policy_version":"%s","policy_evidence":"%s"}\n' "$model" "$effort" "$policy_freshness" "$policy_version" "$policy_evidence"
-  exit 0
+  pair_field=
+  exit_status=0
+  if [ "$scope" = current-thread ]; then
+    if [ "$model" = "$expected_model" ] && [ "$effort" = "$expected_effort" ]; then
+      pair_field=',"pair_check":"match"'
+    else
+      pair_field=',"pair_check":"mismatch"'
+      exit_status=1
+    fi
+  fi
+  printf '{"status":"observed","scope":"%s","model":"%s","reasoning_effort":"%s","metadata_source":"runtime","policy_freshness":"%s","policy_version":"%s","policy_evidence":"%s"%s}\n' "$scope" "$model" "$effort" "$policy_freshness" "$policy_version" "$policy_evidence" "$pair_field"
+  exit "$exit_status"
 fi
 
 printf '%s\n' "$rows" | while IFS='|' read -r role model effort lifecycle; do
   case "$role$model$lifecycle" in ''|*[!A-Za-z0-9._-]*) continue ;; esac
-  case "$effort" in none|minimal|low|medium|high|xhigh|max|ultra) ;; *) continue ;; esac
+  valid_effort "$effort" || continue
   printf '{"status":"observed","scope":"child","role":"%s","model":"%s","reasoning_effort":"%s","lifecycle":"%s","metadata_source":"runtime"}\n' "$role" "$model" "$effort" "$lifecycle"
 done

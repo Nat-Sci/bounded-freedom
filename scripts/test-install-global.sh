@@ -439,6 +439,23 @@ SQL
   assert_contains '"policy_evidence":"managed-install-marker+task-start"' "$test_root/runtime-installed-stale.out" "installed stale task retains task-start provenance"
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID='11111111-1111-1111-1111-111111111111' sh "$runtime_probe" --children > "$test_root/runtime-child.out"
   assert_contains '"scope":"child","role":"Coder","model":"historical-test-model","reasoning_effort":"medium","lifecycle":"open"' "$test_root/runtime-child.out" "runtime probe preserves a historical host-recorded child pair"
+  invoking_thread='22222222-2222-2222-2222-222222222222'
+  CODEX_HOME="$runtime_root" CODEX_THREAD_ID="$invoking_thread" sh "$installed_runtime_probe" --expect-pair historical-test-model/medium > "$test_root/runtime-pair.out"
+  assert_contains '"scope":"current-thread","model":"historical-test-model","reasoning_effort":"medium"' "$test_root/runtime-pair.out" "installed pair check reads the invoking worker"
+  assert_contains '"pair_check":"match"' "$test_root/runtime-pair.out" "exact runtime pair passes"
+  for wrong_pair in wrong-model/medium historical-test-model/high; do
+    pair_status=0
+    CODEX_HOME="$runtime_root" CODEX_THREAD_ID="$invoking_thread" sh "$installed_runtime_probe" --expect-pair "$wrong_pair" > "$test_root/runtime-pair.out" || pair_status=$?
+    [ "$pair_status" -eq 1 ] || fail "runtime pair mismatch exits nonzero"
+    assert_contains '"pair_check":"mismatch"' "$test_root/runtime-pair.out" "model or effort mismatch blocks acceptance"
+  done
+  pair_status=0
+  CODEX_HOME="$runtime_root" CODEX_THREAD_ID='44444444-4444-4444-4444-444444444444' sh "$installed_runtime_probe" --expect-pair historical-test-model/medium > "$test_root/runtime-pair.out" || pair_status=$?
+  [ "$pair_status" -eq 1 ] || fail "unavailable runtime pair exits nonzero"
+  assert_contains '"pair_check":"unknown"' "$test_root/runtime-pair.out" "missing invoking-thread evidence blocks acceptance"
+  pair_status=0
+  sh "$installed_runtime_probe" --expect-pair historical-test-model > "$test_root/runtime-pair.out" 2>&1 || pair_status=$?
+  [ "$pair_status" -eq 2 ] || fail "malformed expected pair is a usage error"
   cp "$runtime_root/state_5.sqlite" "$runtime_root/state_2.sqlite"
   cp "$runtime_root/state_5.sqlite" "$runtime_root/state_1.sqlite"
   cp "$runtime_root/state_5.sqlite" "$runtime_root/state_10.sqlite"

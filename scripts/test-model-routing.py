@@ -68,6 +68,15 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assert_route(self.route("inventory", available=[f"{TERRA}/medium", f"{SOL}/low"]),
                           "Scout", "mechanical", SOL, "low")
 
+    def test_light_scout_uses_luna_then_terra_on_the_desktop_surface(self):
+        for task, effort in (("inventory", "low"), ("evidence-map", "medium"), ("code-map", "medium")):
+            with self.subTest(task=task):
+                pairs = [f"{SOL}/{effort}", f"{TERRA}/{effort}", f"{LUNA}/{effort}"]
+                self.assert_route(self.route(task, available=pairs), "Scout", "mechanical", LUNA, effort)
+                fallback = self.route(task, "--exclude", f"{LUNA}/{effort}", available=pairs)
+                self.assert_route(fallback, "Scout", "mechanical", TERRA, effort)
+                self.assertEqual(LUNA, fallback["fallback"]["preferred_model"])
+
     def test_task_and_subtype_select_fit_before_availability(self):
         cases = [
             ("evidence-map", "default", "Scout", "mechanical", TERRA, "medium"),
@@ -269,6 +278,38 @@ class CurrentRoutingTests(unittest.TestCase):
         version = (ROOT / "VERSION").read_text().strip()
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertIn(f"Current package: **v{version} ", (ROOT / "README.md").read_text())
+
+
+class MarkdownSourceChecks(unittest.TestCase):
+    def scan(self, source):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "private-sentinel.md"
+            path.write_bytes(source)
+            result = subprocess.run(
+                [sys.executable, str(RESOLVER.with_name("check-markdown-source.py")), str(path)],
+                capture_output=True, text=True,
+            )
+            self.assertNotIn("private-sentinel", result.stdout + result.stderr)
+            self.assertEqual("", result.stderr)
+            return result.returncode, json.loads(result.stdout)
+
+    def test_flags_controls_and_reencoded_space_without_claiming_a_render(self):
+        source = "One line\r\nTemperature $\tau$.\nprivate-sentinel \u200b\b &amp;#x20; &#32;\n"
+        status, result = self.scan(source.encode())
+        self.assertEqual(1, status)
+        self.assertEqual("unverified", result["render_status"])
+        self.assertEqual({
+            "tab": {"count": 1, "lines": [2]},
+            "control_character": {"count": 1, "lines": [3]},
+            "format_character": {"count": 1, "lines": [3]},
+            "space_entity": {"count": 2, "lines": [3]},
+        }, result["findings"])
+
+    def test_clean_utf8_and_invalid_input_have_distinct_status(self):
+        self.assertEqual((0, {"render_status": "unverified", "status": "clean", "findings": {}}),
+                         self.scan("温度 $\\tau$\r\n".encode()))
+        self.assertEqual((2, {"render_status": "unverified", "status": "unavailable",
+                              "reason": "invalid_utf8"}), self.scan(bytes([255])))
 
 
 if __name__ == "__main__":
