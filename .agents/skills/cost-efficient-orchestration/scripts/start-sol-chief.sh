@@ -35,6 +35,7 @@ if [ "$size" -gt 16384 ] || ! LC_ALL=C grep -q '[^[:space:]]' < "$brief"; then
   exit 2
 fi
 if [ "$mode" = ephemeral ]; then
-  exec codex exec --model gpt-6.2-sol -c 'model_reasoning_effort="max"' --ephemeral --sandbox read-only --json - < "$brief"
+  exec codex exec --model gpt-6.2-sol -c 'model_reasoning_effort="max"' \
+    --ephemeral --sandbox read-only -c 'approval_policy="never"' --json - < "$brief"
 fi
 exec codex exec --model gpt-6.2-sol -c 'model_reasoning_effort="max"' - < "$brief"

@@ -22,7 +22,7 @@ Desktop native adapter: use `list_projects` to identify the correct project. For
 
 For status only, use the active chat's runtime probe and current-turn receipt when available. Report the observed primary pair, policy freshness and evidenced workers for this turn; `--children` is thread history, not proof of current-turn activity. Distinguish installed files from loaded policy and leave unavailable evidence unknown. Status alone never starts a worker, switches a model or creates a chat; follow the per-turn resource receipt contract.
 
-For a human-initiated CLI entry, invoke `sh scripts/start-sol-chief.sh` relative to this Skill: no arguments starts a fresh interactive Sol/max session in the caller's directory. Optional `--handoff FILE` starts fresh `codex exec` with the brief on stdin; `--ephemeral-read-only --handoff FILE` adds ephemeral, read-only JSON verification. Files must be regular, nonblank and at most 16 KiB; no file is required for ordinary continuation. The helper preserves host defaults and exit status, never forwards arbitrary flags or silently falls back. Workers do not automatically launch it. A configured pair is not a runtime attestation.
+For a human-initiated CLI entry, invoke `sh scripts/start-sol-chief.sh` relative to this Skill. With no arguments it starts a fresh interactive Sol/max session in the caller's directory. Optional `--handoff FILE` starts fresh `codex exec` with the brief on stdin. The `--ephemeral-read-only --handoff FILE` mode binds a read-only sandbox and `approval_policy="never"` at exec scope and emits JSON. Ephemeral runs lack the persisted thread row required by the runtime and permission probes. Handoffs must be regular, nonblank files of at most 16 KiB. The helper preserves host defaults in interactive and ordinary handoff modes and returns the host's exit status. Workers do not automatically launch it.
 
 ## Speed and cost provenance
 
@@ -99,13 +99,23 @@ The [role manifest](../../../install/codex-role-files.txt) defines install/updat
 
 1. Freeze the [ticket](operations-and-lifecycle.md#freeze-and-budget).
 2. Resolve the plan using [exact advertised pairs](#resolve-on-the-intended-launch-surface). Verify effective permission overrides and fork controls, then pass both actual launch arguments. Stale fixed profiles cannot honor conflicting values.
-3. Enforce actual sandbox/ownership; read-only prose is insufficient. Full-history may forbid overrides; use a supported compact fresh launch, never unsupported arguments.
+3. Enforce actual sandbox and ownership. Complete the [effective read-only permissions gate](#effective-read-only-permissions) before starting a native Scout or Reviewer. Full-history may forbid overrides. Use a supported compact fresh launch when needed.
 4. Require startup contract/kind/profile, configured pair/source, runtime receipt or unknown. Stop on observed mismatch; do not rewrite the planned model/effort to fit it. A fresh declared route needs fresh work; mismatched attempts consume budget and fail original review. Unknown is not a verified match.
 5. Absent controls are unsupported, distinct from quota. A separately justified supported pair still needs enforceable permissions/independence; otherwise report the boundary or do minimal safe direct work. No cheap untyped S3/S4 review or claimed live switch from source edits.
 
 For Codex independent review, run [the runtime probe](scripts/codex-runtime-metadata.sh) with `--expect-pair MODEL/EFFORT` in the Reviewer's own context at startup, using the exact eligible launch pair. A zero exit and `pair_check=match` attest the invoking thread's pair. Mismatch or unknown evidence leaves the independent review gate unsatisfied. Chief ties the receipt to the observed launch and uses it once at acceptance. Parent or historical child summaries cannot stand in for the invoking Reviewer. Policy freshness, permissions, and the applicable review floor remain separate checks.
 
 Model/effort/permission/ownership changes need supported controls or fitting declared same-role replacement within budget, not follow-up prose. Generic unpinned/default agents qualify only with enforced boundary and explicit pair.
+
+### Effective read-only permissions
+
+On current Codex, native children inherit the parent's effective filesystem permissions. The Scout and Reviewer role files declare `sandbox_mode = "read-only"` to record the contract. The role declaration does not enforce the sandbox.
+
+**Before native launch**, Chief runs `python3 scripts/codex-readonly-preflight.py` from this Skill directory in the invoking parent context. Add `--expect-approval never` when the workflow requires approvals disabled and put that requirement in the ticket. Launch only on a zero exit and `status=pass`. **At startup**, the Scout or Reviewer checks the same helper in its own context, with the same approval requirement, before reading task inputs. A blocked, missing or unavailable check means stop and return the compact result to Chief. A parent receipt covers only the parent. Keep the runtime pair and policy freshness checks separate.
+
+If the parent cannot pass, a separately bound, authorized CLI context is the supported alternative. For a fresh CLI run use `codex exec --sandbox read-only -c 'approval_policy="never"'` with the task's exact model and effort controls. For a resumed execution, set the same quoted approval override on `codex exec resume`. Bind approval at exec scope. Keep the run persistent when the ticket requires thread metadata and rerun the checks inside that context.
+
+The helper evaluates persisted permission evidence for the invoking thread's filesystem sandbox. It selects the highest numeric state generation and stops if its evidence is unavailable. Its read-only database access requires the Unix SQLite VFS. A WAL-mode database with unavailable sidecars or a root process inspecting WAL state fails closed. App and connector tools have their own permission controls.
 
 ### Fast-code gate
 

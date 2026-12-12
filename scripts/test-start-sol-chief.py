@@ -41,7 +41,12 @@ class StartSolChiefTests(unittest.TestCase):
     def test_handoff_modes_and_stdin(self):
         brief = self.root / "brief.txt"
         brief.write_text("private handoff\n")
-        for prefix, extra in [((), []), (("--ephemeral-read-only",), ["--ephemeral", "--sandbox", "read-only", "--json"])]:
+        modes = [
+            ((), []),
+            (("--ephemeral-read-only",),
+             ["--ephemeral", "--sandbox", "read-only", "-c", 'approval_policy="never"', "--json"]),
+        ]
+        for prefix, extra in modes:
             with self.subTest(prefix=prefix):
                 result = self.run_helper(*prefix, "--handoff", brief, status=7)
                 self.assertEqual(7, result.returncode)

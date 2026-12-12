@@ -17,6 +17,8 @@ Run fixed checks directly at their existing tool entry point and retain the comp
 
 Launch the first ready eligible unit through real host controls, even if work is sequential and Chief has no concurrent task. Do not do its bulk reading or writing first. Route lightweight discovery through the [Luna or Terra Scout paths](host-model-routing.md#canonical-task-kind-matrix). Follow the existing role matrix, normal permissions, and case-specific scope.
 
+Before any native Codex Scout or Reviewer launch, require a passing [read-only parent preflight](host-model-routing.md#effective-read-only-permissions) and put the child startup recheck in the ticket. A blocked or unavailable preflight closes the native route. A separately bound CLI context follows the same startup evidence requirements.
+
 After each worker return or newly unblocked handoff, decide again which unit is next before Chief takes over substantive work.
 
 For substantive direct exceptions, record the concrete handoff, tool, access, or capacity reason. Queue blocked work with its reason when applicable, and reassess if scope grows. Confirm launches with host evidence, not role labels or proposed routes. Send ordinary in-scope verification failures and their evidence to the available original writer. Change owners only for an explicit reason.

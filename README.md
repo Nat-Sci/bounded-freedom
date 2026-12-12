@@ -216,6 +216,8 @@ Preview the default Codex installation:
 
 Select `--host portable`, `claude`, or `all` when needed, then replace `--dry-run` with `--install`. After pulling updates, use `--update`; use `--status` for a read-only check. Installer output reports the package version and edition so linked Skills and managed host instructions can be checked against the repository revision.
 
+Before spawning a native Codex Scout or Reviewer, verify the parent's effective read-only filesystem permissions. The child repeats the check at startup. A separately bound CLI run can supply the required sandbox and approval policy. See [effective read-only permissions](.agents/skills/cost-efficient-orchestration/host-model-routing.md#effective-read-only-permissions).
+
 For routine deployment verification, use one compact batch:
 
 ```sh

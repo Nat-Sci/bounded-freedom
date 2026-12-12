@@ -390,6 +390,23 @@ assert_contains 'the old two-worker ceiling must not push discovery or implement
 runtime_probe="$repo_root/.agents/skills/cost-efficient-orchestration/scripts/codex-runtime-metadata.sh"
 sh -n "$runtime_probe"
 pass "Codex runtime metadata probe has valid POSIX shell syntax"
+installed_readonly_preflight="$all_root/.agents/skills/cost-efficient-orchestration/scripts/codex-readonly-preflight.py"
+if [ ! -f "$installed_readonly_preflight" ]; then
+  fail "installed Codex read-only preflight is available"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  READONLY_PREFLIGHT_HELPER="$installed_readonly_preflight" \
+    python3 "$repo_root/scripts/test-codex-readonly-preflight.py" > "$test_root/readonly-preflight.out" 2>&1 || {
+      cat "$test_root/readonly-preflight.out" >&2
+      fail "installed Codex read-only preflight regression"
+    }
+  if ! grep -Eq 'Ran [1-9][0-9]* tests? in' "$test_root/readonly-preflight.out" || grep -Eq 'skipped=[1-9][0-9]*' "$test_root/readonly-preflight.out"; then
+    fail "installed Codex read-only preflight regression has tests and no skips"
+  fi
+  pass "installed Codex read-only preflight regression has tests and no skips"
+else
+  skip "python3 is unavailable for Codex read-only preflight tests"
+fi
 resource_snapshot_script="$repo_root/.agents/skills/cost-efficient-orchestration/scripts/codex-task-resource-snapshot.py"
 assert_contains 'TASK RESOURCE SNAPSHOT' "$orchestration_skill" "orchestration requires a compact task resource snapshot"
 assert_contains 'pre-final checkpoint' "$orchestration_skill" "orchestration labels Skill-time resource coverage honestly"
