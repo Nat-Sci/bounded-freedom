@@ -1,15 +1,13 @@
 ---
 name: scientific-data-quality
-description: Inspect and document scientific data intake, schema, missingness, validity, exclusions, transformation provenance, split integrity, and leakage risk before analysis or modeling. Use for data contracts, QC summaries, exclusion ledgers, leakage audits, and remaining uncertainty; not for statistical inference, interpreting results, drawing final figures, or implementing an entire pipeline.
+description: Audit scientific data intake, schema, missingness, exclusions, leakage, splits and transformation lineage before inference.
 ---
 
 # Scientific data quality
 
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
-
 Establish whether scientific data are structurally understood and safe to hand into a frozen analysis. Preserve observations, rules, and decisions as separate objects so that a plausible-looking cleaned dataset is never mistaken for validated evidence.
 
-This Skill owns data-intake and pre-analysis quality method. Chief retains routing, model, delegation, S0–S4 assurance, and acceptance. The project owns scientific meaning, cohort rules, instruments, privacy policy, and the authoritative analysis plan.
+The project owns scientific meaning, cohort rules, instruments, privacy policy, and the authoritative analysis plan.
 
 Read [references/data-quality-contract.md](references/data-quality-contract.md) for the required fields, leakage questions, lineage states, and output templates. Use the smallest sections needed by the task.
 
@@ -24,17 +22,6 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 - **leakage:** inspect train/test, temporal, group, entity, outcome, preprocessing, feature-selection, and augmentation boundaries.
 - **lineage:** map each retained dataset to source identity, ordered transformations, parameters, code or query identity, and validation evidence.
 
-## Work-unit guidance
-
-| Work unit | Starting execution contract | Capability lane |
-| --- | --- | --- |
-| Inventory datasets, schemas, provenance, and existing checks without mutation | Scout | Fast and economical |
-| Add one frozen deterministic validator or report field | Coder | Fast and economical |
-| Coordinate QC plumbing across schemas, transformations, and pipeline interfaces | Builder | Balanced |
-| Decide scientific meanings, acceptable exclusions, split policy, or unresolved tradeoffs | Chief, direct | Strong reasoning when ambiguity or consequence requires it |
-| Independently audit leakage or consequential exclusion evidence for S3/S4 | Reviewer | Strong reasoning and independent |
-
-These are starting routes, not task-wide model profiles. Run a known bounded check directly; knowing the paths alone does not make substantial implementation a direct-work exception to the balanced gate. The presence of a large dataset does not by itself justify a stronger model; reduce or summarize inputs with deterministic tools first.
 
 ## Workflow
 
@@ -49,6 +36,8 @@ These are starting routes, not task-wide model profiles. Run a known bounded che
 9. Return the bounded contract and uncertainty. Handoff to project analysis, study design, reproduction, figure, or software work only after Chief accepts the quality gate.
 
 ## Required return
+
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
 
 - selected entry, dataset boundary, purpose, unit of analysis, and source identities;
 - **data contract:** expected fields, types, units, allowed values or ranges, keys, missing-value rules, and project authority;
@@ -76,13 +65,4 @@ These are starting routes, not task-wide model profiles. Run a known bounded che
 - This Skill does not perform statistical inference, interpret p-values or effects, choose a preferred hypothesis after results, draw the final scientific figure, or own an end-to-end ETL/model/deployment pipeline.
 - Do not retain raw sensitive values, row-level identifiers, credentials, message content, private host paths, or unnecessary samples in reports or worker returns.
 
-## Upstream adoption
-
-- **Selected:** explicit field and key contracts; source and transformation provenance; split-before-fit leakage discipline; group, entity, and temporal independence checks; reversible exclusion accounting; and honest unknown states.
-- **Not selected now:** one universal quality score, automatic cleaning, mandatory validation framework, a data catalog or graph database, automatic causal or statistical conclusions, and a full pipeline runtime.
-
-The source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed by the [Frictionless Table Schema](https://specs.frictionlessdata.io/table-schema/), [scikit-learn guidance on data leakage](https://scikit-learn.org/stable/common_pitfalls.html), [W3C PROV-O](https://www.w3.org/TR/prov-o/), and Kapoor and Narayanan's analysis of leakage in machine-learning science ([DOI 10.1016/j.patter.2023.100804](https://doi.org/10.1016/j.patter.2023.100804)). Their software and schemas are not bundled.
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

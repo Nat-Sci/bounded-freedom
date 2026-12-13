@@ -1,11 +1,9 @@
 ---
 name: hypothesis-study-design
-description: Generate competing scientific hypotheses and turn them into falsifiable predictions, discriminating studies, and statistical plans. Use for mechanism questions, conflicting evidence, experiment planning, or preregistration; not for writing a single attractive story from results.
+description: Turn observations into competing hypotheses, falsifiable predictions, discriminating studies or prespecified analysis plans.
 ---
 
 # Hypothesis and study design
-
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
 
 Turn observations into competing explanations and tests that could distinguish them.
 
@@ -17,15 +15,6 @@ Read [references/study-card.md](references/study-card.md) when a study, experime
 
 Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when hypotheses will be updated by data or handed to literature review, reproduction, project execution, writing, figures, or software. Do not copy the full evidence corpus into the hypothesis record.
 
-## Work-unit model guidance
-
-| Work unit | Execution contract | Capability lane |
-| --- | --- | --- |
-| Extract observations, assumptions, constraints, and candidate confounders | Scout | Fast and economical |
-| Turn frozen hypotheses into feasibility, measurement, and statistical-plan structure | Direct or Scout for bounded read-only support; Chief accepts the plan | Balanced |
-| Generate competing mechanisms and discriminating predictions, or judge causality and conflicting evidence | Chief, direct; Reviewer when independence is required | Strong reasoning |
-
-Use fast execution for formatting or frozen fields, not for deciding the scientific story. Use the general orchestration route for work not listed here.
 
 ## Workflow
 
@@ -40,6 +29,8 @@ Use fast execution for formatting or frozen fields, not for deciding the scienti
 9. Emit bounded next actions: a missing-evidence query, a claim or method reproduction target, or a frozen study and implementation contract. Let Chief route each action separately.
 
 ## Required return
+
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
 
 - observation and evidence status;
 - lineage boundary and the claim, gap, and observation IDs used;
@@ -66,15 +57,5 @@ Use fast execution for formatting or frozen fields, not for deciding the scienti
   estimand, model, diagnostic, or uncertainty contract.
 - Do not optimize the design around a desired significant result.
 - Ethics approval, clinical interpretation, primary claims, and irreversible study choices remain human decisions.
-- These rows are starting points. Chief retains the final model, delegation, and S0–S4 decisions.
 
-## Upstream adoption
-
-- **Selected:** multiple competing hypotheses, a null or artifact explanation, falsifiable and discriminating predictions, confounder checks, an explicit estimand and statistical plan, stable evidence-to-hypothesis links, versioned updates, bounded downstream handoffs, and a human freeze point.
-- **Not selected now:** autonomous hypothesis-ranking loops, model coherence or graph structure as evidence, a required persistent agent workspace, domain-specific laboratory automation, or irreversible study and ethics decisions by an agent.
-
-The full source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed by competing-hypothesis, preregistration, and study-design practice, and by research systems such as [ResearchAgent](https://github.com/JinheonBaek/ResearchAgent) and [HypoGeniC/HypoRefine](https://github.com/ChicagoHAI/hypothesis-generation). Those systems remain research references rather than bundled dependencies. See [ecosystem, influences, and credits](../../../docs/ecosystem-and-credits.md).
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

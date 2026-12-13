@@ -20,8 +20,9 @@ LUNA = "gpt-6-luna"
 TERRA = "gpt-6.1-terra"
 SOL = "gpt-6.2-sol"
 PREVIOUS_SOL = "gpt-6.1-sol"
-ASTRA = "gpt-6.2-astra"
-PREVIOUS_ASTRA = "gpt-6-astra"
+ASTRA = "gpt-6.3-astra"
+PREVIOUS_ASTRA = "gpt-6.2-astra"
+EARLIER_ASTRA = "gpt-6-astra"
 DESKTOP = [f"{model}/{effort}" for model in (TERRA, SOL, ASTRA) for effort in ("low", "medium", "high")]
 CLI = [*DESKTOP, f"{LUNA}/low", f"{LUNA}/medium"]
 
@@ -230,6 +231,34 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assert_route(self.route("consequential-review", "--frontier-approved", "--review-shortfall"),
                           "Reviewer", "frontier", ASTRA, "medium")
 
+    def test_astra_choice_is_scoped_to_approved_workers(self):
+        catalog = [f"{model}/medium" for model in (EARLIER_ASTRA, PREVIOUS_ASTRA, ASTRA, SOL)]
+        self.assert_route(self.route("coordinated-build", available=catalog),
+                          "Builder", "balanced", SOL, "medium")
+        self.assert_route(self.route("coordinated-build", "--frontier-approved", available=catalog),
+                          "Builder", "frontier", ASTRA, "medium")
+        self.assert_route(self.route("coordinated-build", "--frontier-approved",
+                                     available=catalog[:1]),
+                          "Builder", "frontier", EARLIER_ASTRA, "medium")
+        self.route("routine-review", "--frontier-approved", available=catalog, ok=False)
+        self.route("coordinated-build", "--frontier-approved", "--effort", "max",
+                   available=[f"{ASTRA}/max"], ok=False)
+        self.assert_route(self.route("coordinated-build", "--frontier-approved", "--depth-approved",
+                                     "--effort", "max", available=[f"{ASTRA}/max"]),
+                          "Builder", "frontier", ASTRA, "max")
+
+    def test_persistent_catalog_entry_never_selects_itself(self):
+        catalog = [f"{ASTRA}/persistent", f"{ASTRA}/medium", f"{SOL}/medium"]
+        self.assert_route(self.route("coordinated-build", available=catalog),
+                          "Builder", "balanced", SOL, "medium")
+        self.route("coordinated-build", "--effort", "persistent", "--depth-approved",
+                   available=catalog, ok=False)
+        self.route("coordinated-build", "--frontier-approved", "--effort", "persistent",
+                   available=catalog, ok=False)
+        self.assert_route(self.route("coordinated-build", "--frontier-approved", "--depth-approved",
+                                     "--effort", "persistent", available=catalog),
+                          "Builder", "frontier", ASTRA, "persistent")
+
     def test_explicit_depth_requires_approval_and_host_support(self):
         available = [f"{TERRA}/medium", f"{TERRA}/max", f"{LUNA}/max"]
         self.route("inventory", "--effort", "max", available=available, ok=False)
@@ -269,9 +298,10 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assertNotRegex(gate, r"Before non-review (?:Sol|GPT-6\.1 Sol)")
         self.assertIn("Sol/medium is balanced", gate)
 
-    def test_chief_desktop_and_policy_pair_are_synchronized(self):
-        self.assertEqual([SOL, "max"], POLICY["chief"])
-        model, effort = POLICY["chief"]
+    def test_sol_entry_is_explicit_and_does_not_set_the_primary(self):
+        self.assertNotIn("chief", POLICY)
+        self.assertEqual([SOL, "max"], POLICY["sol_entry"])
+        model, effort = POLICY["sol_entry"]
         self.assertIn(f"`model: {model}`, `thinking: {effort}`", self.text)
 
     def test_release_version_is_synchronized(self):

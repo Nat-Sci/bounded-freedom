@@ -1,12 +1,12 @@
 # Operations, lifecycle, and recovery
 
-Read for spawning, retries, external mutation, compaction, or closure. Use one task record, not another brief/log.
+Use the relevant section for delegation, retries, deployment, compaction or closure. Keep one evidence record for meaningful decisions. Skip empty fields.
 
 ## Freeze and budget
 
 Before substantial work freeze objective, task kind/output, accepted inputs, active rules, scope, permissions/prohibitions, observable acceptance/checks, stop conditions, unresolved choices, and next safe action. Resolve specification conflicts before delegation.
 
-Select only needed Scout (facts), Builder (accepted-boundary integration), Coder (implementation Writer), and Reviewer (independent evidence). Normally one/two roles; at most four open threads, one per canonical role. Effective capacity is `min(policy maximum, actual host limit)`, or unknown. Queue dependencies and reserve feasible mandatory review; lower capacity does not assign substantive overflow to Chief. No nested delegation, duplicate units, or overlapping writer turns; one active writing owner.
+Select only needed Scout (facts), Builder (accepted-boundary integration), Coder (implementation Writer), and Reviewer (independent evidence). Start with no workers. When delegation adds value use at most four open threads, one per canonical role. Effective capacity is `min(policy maximum, actual host limit)`, or unknown. Queue dependencies and reserve feasible mandatory review; capacity cannot waive independent review. No nested delegation, duplicate units, or overlapping writer turns; one active writing owner.
 
 Budget one initial launch per selected role, at most four initial attempts, normally zero and at most one declared same-role replacement for the whole task. Do not fill unused slots.
 
@@ -33,11 +33,11 @@ When new evidence/version invalidates a premise, explicitly reopen only the affe
 File deployment and loaded policy differ:
 
 - `current`: task/run started after accepted managed deployment, or authoritative host reload receipt.
-- `stale`: timestamps prove task/run predates deployment.
+- `stale`: the source fingerprint differs or the task predates deployment. Distinguish these causes in the report.
 - `unknown`: deployment/start evidence unavailable.
 - `mixed`: post-deployment child of stale or unknown Chief; observed runtime activity does not prove parent-policy adoption.
 
-Surface freshness/evidence in the first nontrivial receipt. Current files/status, application restart, linked Skill update, planned routing, or child launch alone do not prove reload. Start/fork a new task after deployment for portable current-policy verification; do not call stale/unknown work a current-policy test.
+Report freshness with the substantial-task route. Current files/status, application restart, linked Skill update, planned routing, or child launch alone do not prove reload. Start/fork a new task after deployment for portable current-policy verification; do not call stale/unknown work a current-policy test.
 
 Usage comparisons declare machine/host scope, project filter, deployment boundary, cohort, actual-launch evidence, internal auto-review separately, and token coverage. Planned/attempted/rejected/blocked routes are not actual launches; launch counts are not token use. Historical tokens/cost stay unavailable without full privacy-safe authoritative ledger coverage.
 
@@ -66,5 +66,6 @@ Use [targeted acceptance/rechecks](hierarchical-routing.md#balanced-gate-and-dir
 ## One terminal receipt
 
 - Give fixed tests, remote confirmation, installation and file verification to the native tool. Use the [staged release](../../../README.md#staged-package-release) for the authorized actions and affected suites. If review or measurement must precede publication, freeze the tree first and reuse its passing evidence at publication. The installer suite already exercises the routing and resource tests. Publish and confirm the remote before applying a requested local update.
+- Combine evidence lookup, computation and live checks for one decision. Preserve the minimum per-run evidence in an approved local artifact at measurement time. Index its relative location, variant labels, operation, units, repeat count and digest. Resume from those inputs and the project's trusted checker. Keep raw records, attempted locations and intermediate diagnostics inside the tool. For paired preview measurements use the [timing and runtime verifier](timing-runtime.md). Report historical and live versions separately. Missing or conflicting evidence returns one incomplete result with the affected check identified. Startup probes and resource accounting have their own receipts.
 - Start the command once. Wait inside the same tool execution when possible. On Codex with `functions.exec`, keep polling the same process session inside the awaited tool call, buffer output, and surface only the terminal receipt. If the host yields the executor, resume the same handle. Apply the timeout rules if the handle or terminal result is lost.
 - Chief accepts the bound result once. Read additional evidence for a failed, incomplete, or changed acceptance claim. Keep useful decisions and context in the active session and leave bulky raw outputs in tool-side evidence. When measuring comparable runs, record Chief model calls and unhit input through the same checkpoint, alongside output, elapsed time and cache coverage.

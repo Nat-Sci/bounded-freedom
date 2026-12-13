@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "chief": ["gpt-6.2-sol", "max"],
+  "schema_version": 2,
+  "sol_entry": ["gpt-6.2-sol", "max"],
   "untyped": ["gpt-6.1-terra", "low"],
   "lanes": {
     "mechanical": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.1-sol"],
@@ -8,7 +8,7 @@
     "balanced": ["gpt-6.2-sol", "gpt-6.1-sol"],
     "strong": ["gpt-6.2-sol", "gpt-6.1-sol"],
     "review": ["gpt-6.2-sol", "gpt-6.1-sol"],
-    "frontier": ["gpt-6.2-astra", "gpt-6-astra"],
+    "frontier": ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6-astra"],
     "review-depth": ["gpt-6.2-sol"]
   },
   "depth_lanes": {

@@ -52,27 +52,7 @@ admit and bound
 
 Each phase carries the frozen objective, accepted evidence, active project rules, relevant files or source slice, verification, and stop condition. Completed logs, inactive Skill bodies, superseded plans, and unrelated history stay outside the next phase's context. If a frontier phase resolves a hard architecture or evidence conflict, its stable implementation returns to balanced capability, narrow code iteration returns to the host's fast-code route, and general mechanical follow-up returns to fast general capability.
 
-A handoff records the planned and actual route, whether balanced capability was
-eligible, the outcome, any escalation evidence, and the next safe action. For
-nontrivial work, one combined `CHIEF DECISION / ROUTE START`, material
-`ROUTE CHANGE`, and final `ROUTE END` make this control state visible. Profile
-and launch settings describe configured values; supplied UI values remain
-UI-selected. Authoritative host runtime metadata establishes the host-recorded
-model and effort, not a hidden backend snapshot or billing. Missing values stay `unknown`. The receipt exposes decisions, not
-hidden reasoning. Method lineage remains separate from execution telemetry.
-
-Method tables describe suitable work, not mandatory agent launches. Existing
-calculations and checks run directly. Bounded read-only synthesis can use a
-Scout contract with balanced capability, while coordinated writing uses
-Builder. Chief accepts the result in either case. A method's "direct" row
-does not bypass the orchestration balanced gate or change Chief's runtime
-model. The current four profiles are unpinned and require explicit model/effort
-controls while preserving their permissions; stale loaded settings are not a
-second supported configuration. Chief owns objective meaning, non-goals,
-decision constraints, unresolved choices, and observable acceptance; Scout
-supplies existing facts, while Builder decomposes an accepted goal into
-interfaces, dependencies, bounded packets, and checks without redefining
-science.
+Use the [dispatcher](../.agents/skills/cost-efficient-orchestration/SKILL.md) for substantial work. Run known checks and focused fixes directly. Briefly report substantial routes and material changes. Keep detailed launch provenance with the work it supports. Use actual runtime evidence and report missing evidence as unknown. Keep personal information and raw histories out of handoffs.
 
 The task and capability policy in the [host routing adapter](../.agents/skills/cost-efficient-orchestration/host-model-routing.md#canonical-task-kind-matrix)
 is the single model/effort starting policy. Code mapping, general evidence, and

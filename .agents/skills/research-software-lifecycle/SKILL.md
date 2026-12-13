@@ -1,15 +1,11 @@
 ---
 name: research-software-lifecycle
-description: Grow research analyses into an evolving software container through accepted baselines, bounded capability increments, reviewed frame migrations, and proportionate tooling. Use when starting, extending, reshaping, hardening, auditing, or releasing research software; not for ordinary edits with no lifecycle decision.
+description: Plan and verify research software baselines, capability increments, migrations and releases. Skip routine fixes with no lifecycle decision.
 ---
 
 # Research software lifecycle
 
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
-
 Treat research software as a living container for validated capabilities, not as a package created only after the research is finished. Start with the smallest useful frame, extend it one accepted increment at a time, and reshape the frame only through an explicit migration.
-
-This Skill owns the software-evolution method. Chief remains the only dispatcher and retains the final execution contract, model, delegation, assurance, and acceptance decisions.
 
 ## Select the entry
 
@@ -32,16 +28,6 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 
 HPC or pipeline is an execution shape, not a higher maturity tier. Public release is a reuse and maintenance commitment, not a reason to add every possible tool.
 
-## Work-unit guidance
-
-| Work unit | Starting execution contract | Capability lane |
-| --- | --- | --- |
-| Inventory the current baseline, interfaces, environments, history, and possible tool fit | Scout | Fast and economical |
-| Add one frozen, local capability or hardening change | Coder | Fast and economical |
-| Establish an initial multi-file frame, coordinate a cross-module increment, or execute a reviewed migration | Builder | Balanced |
-| Decide ambiguous product boundaries, migration tradeoffs, or consequential release claims | Chief, direct; Reviewer only when independence is required | Strong reasoning |
-
-The word “software” and the age of a project do not justify a stronger model. Match capability to the bounded work unit, then apply S0–S4 assurance separately. Use the general orchestration route only for work not covered here.
 
 ## Workflow
 
@@ -57,6 +43,8 @@ The word “software” and the age of a project do not justify a stronger model
 10. Update the baseline, frame version when applicable, compatibility and provenance receipt, bounded research lineage, known limits, and next pressure.
 
 ## Required return
+
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
 
 - selected entry and reason;
 - purpose/reuse and execution-shape decisions;
@@ -83,13 +71,4 @@ The word “software” and the age of a project do not justify a stronger model
 - Do not add hosted services, publish releases, or mutate external systems without the required authority.
 - Do not create a second Chief, standing software crew, persistent agent runtime, or competing S0–S4 system.
 
-## Upstream adoption
-
-- **Selected:** the research-compendium view of a repository as a durable research container; template identity, diff, and reviewed update concepts; small persistent research state; bounded plan–implement–validate–handoff increments; proportionate maturity; and optional execution or data-lineage adapters.
-- **Not selected now:** one mandatory scaffold, automatic template merging, a large `.research/` state machine, standing agents, a duplicate evidence database, or mandatory package, public-release, FAIR, container, workflow, data-version, or HPC machinery.
-
-The source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed by [rrtools](https://github.com/benmarwick/rrtools), [Copier](https://github.com/copier-org/copier), [Cruft](https://github.com/cruft/cruft), [research-lab-notebook](https://github.com/osteele/agent-skills), [UW-SSEC RSE plugins](https://github.com/uw-ssec/rse-plugins), [scientific-agents](https://github.com/K-Dense-AI/scientific-agents), [The Turing Way](https://github.com/the-turing-way/the-turing-way), and the optional tools listed in the reference. Their software and templates are not bundled. See [ecosystem, influences, and credits](../../../docs/ecosystem-and-credits.md).
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

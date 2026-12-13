@@ -419,6 +419,12 @@ if command -v python3 >/dev/null 2>&1; then
     fail "focused task-resource snapshot tests pass without skips"
   fi
   pass "focused task-resource snapshot tests pass without skips"
+  timing_helper="$all_root/.agents/skills/cost-efficient-orchestration/scripts/verify-timing-runtime.py"
+  TIMING_RUNTIME_HELPER="$timing_helper" python3 "$repo_root/scripts/test-verify-timing-runtime.py" > "$test_root/timing-runtime.out" 2>&1 || {
+    cat "$test_root/timing-runtime.out" >&2
+    fail "installed timing and runtime verification"
+  }
+  pass "installed timing and runtime verification"
 else
   skip "python3 is unavailable for task-resource snapshot tests"
 fi
@@ -460,7 +466,7 @@ SQL
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID="$invoking_thread" sh "$installed_runtime_probe" --expect-pair historical-test-model/medium > "$test_root/runtime-pair.out"
   assert_contains '"scope":"current-thread","model":"historical-test-model","reasoning_effort":"medium"' "$test_root/runtime-pair.out" "installed pair check reads the invoking worker"
   assert_contains '"pair_check":"match"' "$test_root/runtime-pair.out" "exact runtime pair passes"
-  for wrong_pair in wrong-model/medium historical-test-model/high; do
+  for wrong_pair in wrong-model/medium historical-test-model/high historical-test-model/persistent; do
     pair_status=0
     CODEX_HOME="$runtime_root" CODEX_THREAD_ID="$invoking_thread" sh "$installed_runtime_probe" --expect-pair "$wrong_pair" > "$test_root/runtime-pair.out" || pair_status=$?
     [ "$pair_status" -eq 1 ] || fail "runtime pair mismatch exits nonzero"

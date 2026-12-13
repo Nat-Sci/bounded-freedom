@@ -1,11 +1,9 @@
 ---
 name: paper-code-reproduction
-description: Map scientific paper claims to code, identify the implementation source, and run staged reproduction work. Use to understand paper-code correspondence, perform a low-cost smoke run, repair or reimplement a method, or test a named claim; not to equate runnable code with reproduced findings.
+description: Trace a published claim to its implementation, select a reproduction target and test protocol fidelity or agreement with the reported result.
 ---
 
 # Paper-code reproduction
-
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
 
 Trace a claim from paper text to executable behavior and report the strongest status actually demonstrated.
 
@@ -32,16 +30,6 @@ Read [references/reproduction-contract.md](references/reproduction-contract.md) 
 
 Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the target comes from an evidence map or hypothesis record, or when the result will feed a finding, figure, manuscript, or software artifact. Preserve incoming claim, hypothesis, prediction, and study IDs rather than recreating them.
 
-## Work-unit model guidance
-
-| Work unit | Execution contract | Capability lane |
-| --- | --- | --- |
-| Paper and repository discovery, source checks, claim mapping, and dependency inventory | Scout | Fast and economical |
-| Frozen environment, config, or smoke-script fixes | Coder | Fast and economical |
-| Coordinated adaptation, reimplementation, or claim-level run construction across files | Builder | Balanced |
-| Protocol equivalence, implicit assumptions, unexplained discrepancy, or claim judgment | Chief, direct; Reviewer when independence is required | Strong reasoning |
-
-Running longer or using more compute is not a reason to raise model capability. Escalate when mapping, implementation, or scientific interpretation exceeds the current lane. Use the general orchestration route for work not listed here.
 
 ## Freeze the target
 
@@ -69,6 +57,8 @@ Progress does not imply a claim result. `mismatched` requires a sufficiently mat
 
 ## Required return
 
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+
 - frozen target, implementation source, and evidence depth;
 - claim-to-code map with exact source locations;
 - implementation requirements, reference evidence, and unresolved assumptions;
@@ -93,15 +83,5 @@ Progress does not imply a claim result. `mismatched` requires a sufficiently mat
 - A failed reproduction does not by itself refute the paper; distinguish mismatch, missing information, environment failure, and genuine contradictory evidence.
 - Do not tune toward reported values or silently downscale a retained claim. Change the target explicitly or report it as blocked.
 - A reproduction finding may update confidence in a bounded claim, but successful execution or software tests do not create new scientific evidence by themselves.
-- These rows are starting points. Chief retains the final model, delegation, and S0–S4 decisions.
 
-## Upstream adoption
-
-- **Selected:** separate implementation-source and evidence-depth axes, claim-to-code requirements, source and repair records, frozen identities, resource gates, stable upstream IDs, run and finding receipts, a cost ladder, explicit comparison states, and independent grading for consequential claims.
-- **Not selected now:** automatic paper-to-code generation as proof, a bundled reproduction runtime, automatic claim extraction, required knowledge-graph infrastructure, benchmark-specific adapters, or a single score that hides failure type.
-
-The full source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed by [research-paper-code-study](https://github.com/baizhanxu/research-paper-code-study-codex-skill) for understanding and mapping, [ReproAgent](https://arxiv.org/abs/2608.24291) for persistent implementation requirements and separate reference evidence, and [Veritas](https://github.com/ChicagoHAI/veritas) and [PaperBench](https://github.com/openai/frontier-evals/tree/main/project/paperbench) for execution and grading boundaries. No upstream implementation is bundled. See [ecosystem, influences, and credits](../../../docs/ecosystem-and-credits.md).
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

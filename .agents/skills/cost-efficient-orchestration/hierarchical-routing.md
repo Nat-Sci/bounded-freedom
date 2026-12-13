@@ -1,6 +1,6 @@
 # Hierarchical routing and calibration
 
-Read for substantial implementation/delegation, multi-phase or strong/frontier work, or optional calibration; no standing hierarchy is required.
+Use for substantial implementation, delegation or multiple phases. The name of the current model alone does not trigger this procedure.
 
 ## Phase control
 
@@ -12,7 +12,7 @@ Each phase carries frozen objective/permissions, active rules, bounded files/evi
 
 Load only the rules needed for the active phase. Give compact fresh workers the accepted boundary and minimal evidence pointers or deltas, not full history. Batch independent checks, avoid polling unchanged state, and consolidate independent feedback against one coherent candidate. Wording with no behavioral impact does not need extensive review reruns; retain applicable assurance gates. Preserve useful context across milestones. Change the workflow when evidence shows duplicated work, avoidable Chief interruptions, or rework. Cache counts serve only as usage telemetry. Start a fresh task only on explicit request and model authorization, carrying the decisions and evidence needed to continue.
 
-Choose the least costly adequate available lane: fast mechanical/repeated work; balanced ordinary reasoning/coordinated units; strong justified interacting constraints/review; frontier exceptional coherence or documented lower-lane shortfall. Quota blocks remove options without proving reasoning shortfall. Escalate on observable difficulty and return stable work down. Frontier must produce a frozen decision/interface/evidence boundary/implementation contract, not absorb routine edits/testing.
+Choose the least costly adequate available lane: fast mechanical/repeated work; balanced ordinary reasoning/coordinated units; strong justified interacting constraints/review; frontier exceptional coherence or documented lower-lane shortfall. Quota blocks remove options without proving reasoning shortfall. Escalate on observable difficulty and return stable work down. A frontier consultation returns a bounded decision or interface for the following work.
 
 Select an early minimal check through the actual production entry point. Toy-engine, scaffold, or helper-only success is not integration evidence. [Operations](operations-and-lifecycle.md) owns roster/ownership/budgets; entry owns receipts.
 
@@ -32,9 +32,9 @@ Chief binds evidence to actual scope and version, inspects a consequential slice
 
 Before non-review strong or frontier execution, start balanced when work is reversible/bounded, interfaces/evidence stable, acceptance observable, failure detectable before consequential use, and unresolved science/architecture stays with Chief. Keep mechanical volume fast; no model-share target or separate allowance consumption.
 
-Name the actual edit-test-repair owner before substantial implementation. Recommendations/analysis alone are not implementation offload. Strong/frontier Chief freezes and routes predictable objectively verifiable units to fitting Coder (narrow loop) or Builder (coupled integration). Retiring context suffices; concurrent Chief work is unnecessary.
+Name the actual edit-test-repair owner for substantial implementation. Delegate a stable, substantial, verifiable unit when it saves context or time even if no parallel work exists. Coder owns narrow loops and Builder owns coupled integration. Advice alone is not implementation.
 
-Known commands/genuine micro-edits stay direct. A concrete handoff, tool, control, or availability cost may justify direct implementation for one bounded unit; record it and reassess at the next safe boundary when work expands into sustained implementation/repair. Scope knowledge or phase labels are not exceptions/model changes. A failed command alone does not mandate spawning. Historical missed-offload claims stay conditional without established launch support/handoff cost.
+Run known commands and bounded fixes with an obvious local check directly when a handoff would duplicate the work. If implementation grows into a sustained loop, reassess at the next safe boundary. Document actual permission, context or capacity constraints for substantial direct exceptions. A failed command alone does not justify another worker.
 
 Ordinary repair stays with the fitting writer. Explicit ownership transfer requires artifact/worker-state inspection and [lifecycle controls](operations-and-lifecycle.md#worker-lifecycle). Where workers may author permitted patches and Chief applies them, distinguish author/applicator, preserve sandbox, and never bypass rejected writes or claim protected-source mutation. Apply and production-check the exact authored diff before acceptance.
 
@@ -42,7 +42,7 @@ Returns identify artifacts/version or fingerprint when practical, checks/outcome
 
 Final review/acceptance binds one coherent artifact state and checks. Review during editing is advisory. Changes reopen affected conclusions/checks/review only; preserve unaffected evidence and independent Reviewer/S3–S4 gates.
 
-Chief is not an overflow worker: substantive mapping/log reading, coordination, implementation/test loops, and independent review leave Chief when fitting roles/controls exist. After returns/material changes retain accepted evidence, current artifacts, unresolved choices, verification, next action; reopen full worker context only for concrete evidence gaps.
+Preserve the accepted artifact, evidence, unresolved choices and next action. Reopen detailed context only for a concrete gap. Delegate substantial mapping or implementation when eligible. Independent review must remain independent even if capacity is limited.
 
 ## Calibration
 

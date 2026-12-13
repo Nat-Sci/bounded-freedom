@@ -1,11 +1,9 @@
 ---
 name: evidence-review
-description: Search, screen, read, and synthesize scientific literature for rapid scans, bounded evidence maps, systematic reviews, or novelty checks. Use when an answer depends on the research landscape rather than one supplied paper.
+description: Find, screen and synthesize research literature for a rapid scan, systematic review, evidence map or bounded novelty check. Use study design for new hypotheses.
 ---
 
 # Evidence review
-
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
 
 Produce a review whose conclusion is no broader than its search and evidence.
 
@@ -21,16 +19,6 @@ Read [references/search-and-citation.md](references/search-and-citation.md) when
 
 Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the review will feed hypothesis design, reproduction, writing, figures, software, or a durable project knowledge network. Use stable source, evidence, and claim IDs without requiring a graph database.
 
-## Work-unit model guidance
-
-| Work unit | Execution contract | Capability lane |
-| --- | --- | --- |
-| Query expansion, metadata, citation retrieval, deduplication, screening, and fixed-field extraction | Scout | Fast and economical |
-| Domain profile, seed calibration, and search-repair diagnosis within a frozen boundary | Direct or Scout for a bounded read-only return | Balanced |
-| Full-text evidence tables, method comparison, and stable synthesis | Direct or Scout for a bounded read-only return | Balanced |
-| Novelty judgment, causal or statistical interpretation of reviewed evidence, and unresolved conflicting evidence | Chief, direct; Reviewer when independence is required | Strong reasoning |
-
-A large corpus calls for bounded Scout work, not an automatic model upgrade. Escalate only for missed dependencies, unstable inclusion decisions, unresolved evidence conflict, or insufficient judgment. Use the general orchestration route for work not listed here.
 
 ## Freeze before searching
 
@@ -61,6 +49,8 @@ If the boundary is supplied by the user, preserve it. If it is inferred, label i
 
 ## Required return
 
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+
 - review mode and frozen boundary;
 - search log and corpus counts appropriate to that mode;
 - seed, citation-search, and repair ledgers when those methods affected the corpus;
@@ -85,15 +75,5 @@ If the boundary is supplied by the user, preserve it. If it is inferred, label i
   problem-mapping stage.
   Evidence review still owns corpus boundaries and source support; the
   mathematical Skill does not reopen the search by itself.
-- These rows are starting points. Chief retains the final model, delegation, and S0–S4 decisions.
 
-## Upstream adoption
-
-- **Selected:** progressive skim-to-deep-read, tiered review modes, a frozen search boundary, domain profiles, labeled seed calibration, supplementary citation searching, versioned search repair, auditable screening, claim-level evidence links, bounded gap records, contradiction checks, and explicit stopping conditions.
-- **Not selected now:** a default comprehensive review, a bundled database, knowledge-graph, or paper-QA service, citation-only completeness claims, automatic query expansion without a change log, autonomous inclusion decisions, or treating retrieval from an available corpus as proof of completeness or novelty.
-
-The full source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed especially by [scientific-research-skills](https://github.com/jxtse/scientific-research-skills) and the [systematic literature review Skill](https://github.com/yananlong/codex-skills/blob/main/research/research-systematic-literature-review/SKILL.md), together with established review guidance. It does not bundle either project. See [ecosystem, influences, and credits](../../../docs/ecosystem-and-credits.md).
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

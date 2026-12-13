@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 POLICY = Path(__file__).resolve().parent.parent / "model-routing.json"
-EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
+EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra", "persistent")
 
 
 def exact_pair(value):
@@ -40,7 +40,7 @@ def main():
         policy = json.loads(POLICY.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         raise SystemExit("could not read model-routing policy") from None
-    if policy["schema_version"] != 1:
+    if policy["schema_version"] != 2:
         raise SystemExit("unsupported model-routing policy version")
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -91,6 +91,8 @@ def main():
 
     if args.frontier_approved and task["role"] == "Reviewer" and not args.review_shortfall:
         return finish("unavailable", "independent_review_shortfall_required")
+    if args.effort == "persistent" and not args.frontier_approved:
+        return finish("unavailable", "persistent_requires_frontier_approval")
     if args.effort is not None and args.effort != effort:
         if not args.depth_approved or EFFORTS.index(args.effort) < EFFORTS.index(effort):
             return finish("unavailable", "requested_effort_outside_approved_route")

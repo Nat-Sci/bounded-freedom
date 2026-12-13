@@ -1,11 +1,9 @@
 ---
 name: scientific-figure
-description: Design, create, revise, rebuild, or audit scientific figures and figure suites when scientific meaning, provenance, editability, captioning, or visual verification matters; not for general promotional artwork.
+description: Create, revise or audit scientific figures for faithful encoding, provenance, anatomical orientation, editable sources and rendered quality.
 ---
 
 # Scientific figure
-
-Tool use or worker participation, including status, requires one final `TASK RESOURCE SNAPSHOT`; `worker=0` requires confirmation, missing usage is unknown. Pure text without either needs no receipt or contract read. Follow the [per-turn resource receipt contract](../cost-efficient-orchestration/resource-receipt.md).
 
 A scientific figure is a visual argument. Freeze what the figure must communicate before choosing how to draw it.
 
@@ -47,18 +45,12 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 6. End each required QA layer with `pass`, `fail`, or `unverified`. Visual QA must inspect the final render at full and smallest intended viewing size; missing evidence is never a pass.
 7. Bind every non-decorative label, icon, legend key, and connector to a stable semantic object ID. One label has one target by default; shared labels, multi-target connectors, and intentionally unlabeled objects require an explicit exception. Proximity, numbering, or visual similarity alone is not a binding.
 
-## Work-unit model guidance
 
-| Work unit | Execution contract | Capability lane |
-| --- | --- | --- |
-| Locate data, plotting code, labels, assets, and provenance | Scout | Fast and economical |
-| Make a narrow edit after design and ownership are frozen | Coder | Fast and economical |
-| Build or rebuild a coordinated multi-panel figure and its editable sources | Builder | Balanced |
-| Resolve ambiguous scientific meaning, misleading encoding, anatomy, or statistical conflict | Chief, direct; Reviewer when independence is required | Strong reasoning |
-
-Deterministic manifest, file, format, and render checks should run as tools rather than consume strong-model judgment. An image model is a drawing tool, not a reasoning lane. Use the general orchestration route for work not listed here.
+Use tools for manifest, file and render checks. Verify generated visual elements against the accepted meaning.
 
 ## Required return
+
+For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
 
 - selected entry and frozen or unresolved design contract;
 - panel manifest, selected route, editable source, and rendered artifact;
@@ -80,15 +72,5 @@ Deterministic manifest, file, format, and render checks should run as tools rath
 - Consume accepted equations, model properties, and loss definitions from the
   relevant mathematical Skill. Figure work may visualize or typeset them, but
   it must not silently repair, simplify, or invent their scientific meaning.
-- Chief retains final model, delegation, S0-S4, and acceptance decisions.
 
-## Upstream adoption
-
-- **Selected:** claim-first design, two-stage design/build separation, five operation entries, panel manifests, stable semantic object and label/icon/connector bindings, dual authorities, reproducible rebuilds, editable vector sources, Figure 1-N semantic contracts, separated change scopes, three-state QA, and domain checks.
-- **Not selected now:** a standing figure-agent crew, one mandatory authoring format, PDF as the only source, bundled plotting runtimes or templates, pixel similarity as scientific validity, or image models inventing values, anatomy, labels, and topology.
-
-The source-by-source decision is in the [adoption ledger](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill).
-
-## Influences and credits
-
-This Skill is an original synthesis informed by [Scientific Figure Design](https://github.com/qhy991/Scientific-Figure-Design), [SciPlot](https://github.com/SciToolsmith/sci-plot), [scientific-figure-skills](https://github.com/adjurtime/scientific-figure-skills), [FigRecipe](https://github.com/scitex-ai/figrecipe), [PaperVizAgent](https://github.com/google-research/papervizagent), [AutoFigure-Edit](https://github.com/ResearAI/AutoFigure-Edit), and established domain libraries. These remain references or optional routes, not bundled dependencies. See [ecosystem, influences, and credits](../../../docs/ecosystem-and-credits.md).
+[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

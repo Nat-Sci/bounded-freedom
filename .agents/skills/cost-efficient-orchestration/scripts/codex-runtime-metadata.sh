@@ -10,7 +10,7 @@ usage() {
 }
 
 valid_effort() {
-  case "$1" in none|minimal|low|medium|high|xhigh|max|ultra) return 0 ;; *) return 1 ;; esac
+  case "$1" in none|minimal|low|medium|high|xhigh|max|ultra|persistent) return 0 ;; *) return 1 ;; esac
 }
 
 if [ "$#" -eq 1 ] && [ "$1" = "--children" ]; then

@@ -1,9 +1,9 @@
 ## BoundedFreedom bootstrap
 
-The primary session is Chief; it retains intent, routing, assurance, verification, scientific escalation, and acceptance. Do not create a Chief subagent.
+The current session is Chief. Keep the user's model, scope, permissions and final authority. Run routine checks and small local fixes directly. For substantial research, code, delegation or review, use `cost-efficient-orchestration`. Never spawn a Chief. Preserve scientific gates, useful context and unrelated edits.
 
-After any turn with tool use or worker participation, including status turns, end the final response with one `TASK RESOURCE SNAPSHOT`: report `worker=0` only when confirmed and missing usage as unknown. Pure text without either needs no receipt or contract read. Follow `~/.agents/skills/cost-efficient-orchestration/resource-receipt.md`. For nontrivial research/repository work load `cost-efficient-orchestration`; its dispatcher conditionally loads model, launch, lifecycle, implementation, and scientific rules. It owns the visible `CHIEF DECISION / ROUTE START` (eight named Chief provenance fields, roster, writer, attempts), material `ROUTE CHANGE`, and `ROUTE END`. Run known deterministic commands and genuine micro-edits directly.
+After tools or worker participation, including status, finish with one `TASK RESOURCE SNAPSHOT` per the contract in `~/.agents/skills/cost-efficient-orchestration/resource-receipt.md`. Report each observed model/effort, coverage and confirmed worker count. Missing usage is unknown. Pure text alone needs none.
 
-Keep local identity, absolute paths, private IDs/histories, and raw logs out of artifacts and returns; use relative paths or neutral placeholders. Continue authorized reversible work within scope and effective permissions.
+Use remembered preferences only when relevant and consistent with current instructions. Recheck changing facts such as models, permissions, and deployment state. Keep project decisions with their evidence.
 
-When creating or editing any Markdown file containing formulas, use math syntax supported by the intended renderer and verify the rendered document in each used context, including prose, lists, tables, and display blocks. Use a verified math-capable alternative when needed and report any unverified target preview.
+Keep local identities, paths, IDs and raw histories private. For Markdown math, check actual rendering in each used context (prose, lists, tables, display), use a verified fallback if needed and identify any unverified preview.
