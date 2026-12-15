@@ -28,8 +28,7 @@ For example, `author code, repaired + smoke` and `independent implementation + c
 
 Read [references/reproduction-contract.md](references/reproduction-contract.md) before mutation, execution, or a claim-level result.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the target comes from an evidence map or hypothesis record, or when the result will feed a finding, figure, manuscript, or software artifact. Preserve incoming claim, hypothesis, prediction, and study IDs rather than recreating them.
-
+For retained inputs or outputs, preserve original claim, hypothesis, prediction and study links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Freeze the target
 
@@ -55,9 +54,11 @@ Record the paper version, candidate and selected repositories, source evidence, 
 
 Progress does not imply a claim result. `mismatched` requires a sufficiently matched protocol; missing data or an unresolved identity is `blocked` or `indeterminate`, not evidence that the paper is false.
 
+For a matching headline metric, check one hidden protocol difference such as split membership or aggregation. Bound the claim if equivalence is unknown.
+
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - frozen target, implementation source, and evidence depth;
 - claim-to-code map with exact source locations;

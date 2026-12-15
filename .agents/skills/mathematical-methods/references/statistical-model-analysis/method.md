@@ -21,16 +21,9 @@ The parent Skill supplies the accepted problem map, bounded lineage slice, execu
 - **Design:** compare candidate model families against a frozen question and data contract before confirmatory outcome inspection.
 - **Audit:** test whether the implemented model, diagnostics, uncertainty, and stated conclusion agree with the frozen design and observed data structure.
 
-## Work-unit guidance
+## Check a rival explanation
 
-| Work unit | Starting execution contract | Capability lane |
-| --- | --- | --- |
-| Inventory analysis files, variables, model calls, and fixed output fields | Scout | Fast and economical |
-| Reconstruct or compare a stable bounded model specification | Direct or Scout for a bounded read-only return | Balanced |
-| Run an existing frozen model check or diagnostic | Direct tool call | No separate model required |
-| Implement a frozen model check or diagnostic | Coder when narrow; Builder when coordinated | Fast code or balanced |
-| Resolve estimand ambiguity, model incompatibility, missingness assumptions, or consequential interpretation | Chief, direct; Reviewer when assurance requires independence | Strong reasoning |
-| Independently audit inference that may alter a retained scientific conclusion | Reviewer | Strong reasoning and independent |
+Separate within-person change from differences between people. A cross-sectional age slope can coexist with flat individual trajectories. Where relevant check a paired contrast or sensitivity to follow-up selection. If the data cannot distinguish explanations, narrow the claim.
 
 An S3 inference requires independent review because of consequence, not because a particular model family is prestigious or complex.
 

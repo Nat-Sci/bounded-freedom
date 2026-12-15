@@ -5,7 +5,8 @@ Local only. Keep one compact record for significant work. Omit unused fields and
 ## Decision
 
 - Intent, non-goals, accepted inputs and unresolved choices
-- Scope, method, risk and acceptance checks, owner, permissions and stop conditions
+- Scope, method, risk, owner, permissions and stop conditions
+- Plausible false success, discriminating check, expected result and acceptance authority
 - Actual model/effort, freshness and evidence. Add the planned lane, pair, metadata source, service tier or host limits when relevant
 
 ## Delegation or audit only
@@ -18,7 +19,8 @@ Local only. Keep one compact record for significant work. Omit unused fields and
 ## Outcome and next action
 
 - Changed artifacts, evidence and limits, privacy check, verification against the actual entry
-- Required comparisons, independent review and human decisions
+- Expected versus observed, required evidence met/total, independent findings and human decision
+- First-pass acceptance, same-defect rework and known escapes. For [comparisons](../.agents/skills/cost-efficient-orchestration/quality.md) add seven-day follow-up, elapsed time, Chief calls and measured cost where available
 - Accepted scope, remaining questions and next safe step. Reopen affected claims only
 - For milestones, retain decisions and reusable tools. Leave changing facts scoped to their source and date
 - Reference the turn's usage receipt. Keep unknown coverage explicit

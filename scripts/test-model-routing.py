@@ -100,6 +100,38 @@ class CurrentRoutingTests(unittest.TestCase):
             with self.subTest(task=task, subtype=subtype):
                 self.assert_route(self.route(task, "--subtype", subtype), *expected)
 
+    def test_quality_routes_require_the_exact_effort(self):
+        for task, subtype, role in (("code-edit", "complex-algorithm", "Coder"),
+                                    ("coordinated-build", "cross-module", "Builder"),
+                                    ("bounded-synthesis", "mathematical-trace", "Scout")):
+            with self.subTest(task=task):
+                self.assert_route(self.route(task, "--subtype", subtype), role, "strong", SOL, "high")
+                self.route(task, "--subtype", subtype, available=[f"{SOL}/medium"], ok=False)
+
+    def test_review_focus_is_not_an_automatic_upgrade(self):
+        catalog = [f"{SOL}/high", f"{SOL}/max", f"{ASTRA}/medium"]
+        for task in ("routine-review", "consequential-review"):
+            self.assert_route(self.route(task, available=catalog), "Reviewer", "review", SOL, "high")
+            for focus in ("method", "counterexample"):
+                with self.subTest(task=task, focus=focus):
+                    args = (task, "--subtype", focus)
+                    denied = self.route(*args, available=catalog, ok=False)
+                    self.assertEqual("review_depth_approval_required", denied["reason"])
+                    deep = self.route(*args, "--depth-approved", available=catalog)
+                    self.assert_route(deep, "Reviewer", "review-depth", SOL, "max")
+                    self.assertEqual(focus, deep["subtype"])
+                    self.route(*args, "--depth-approved", available=[f"{SOL}/high"], ok=False)
+                    self.route(*args, "--depth-approved", "--effort", "high", available=catalog, ok=False)
+                    self.route(*args, "--depth-approved", "--effort", "ultra",
+                               available=[f"{SOL}/ultra"], ok=False)
+                    for flags in ([], ["--depth-approved"]):
+                        blocked = self.route(*args, "--frontier-approved", "--review-shortfall",
+                                             *flags, available=catalog, ok=False)
+                        self.assertEqual("separate_frontier_consultation_required", blocked["reason"])
+                        self.assertIsNone(blocked["model"])
+            separate = self.route(task, "--frontier-approved", "--review-shortfall", available=catalog)
+            self.assert_route(separate, "Reviewer", "frontier", ASTRA, "medium")
+
     def test_missing_empty_and_wrong_effort_fail_closed(self):
         cases = [(None, "unknown", "missing_launch_evidence"),
                  ([], "unavailable", "empty_launch_catalog"),
@@ -308,6 +340,53 @@ class CurrentRoutingTests(unittest.TestCase):
         version = (ROOT / "VERSION").read_text().strip()
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertIn(f"Current package: **v{version} ", (ROOT / "README.md").read_text())
+
+
+class QualitySummaryTests(unittest.TestCase):
+    def report(self, rows, valid=True):
+        run = subprocess.run([sys.executable, str(RESOLVER.with_name("quality-summary.py"))],
+                             input=json.dumps(rows) if not isinstance(rows, str) else rows,
+                             capture_output=True, text=True)
+        self.assertEqual(0 if valid else 1, run.returncode, run.stderr)
+        self.assertEqual("", run.stderr)
+        self.assertEqual(1, len(run.stdout.splitlines()))
+        return json.loads(run.stdout)
+
+    def test_independent_denominators_and_followup(self):
+        result = self.report([
+            dict(case=1, outcome="first", review="clear", rework=False, days=7, recurred=True,
+                 evidence=[2, 2], chief_calls=4, cost=1),
+            dict(case=2, outcome="later", review="finding", rework=True, days=6, recurred=False,
+                 evidence=[1, 2], chief_calls=6, cost=3),
+            dict(case=3, outcome="rejected", review="pending", evidence=[0, 1], cost=2),
+            dict(case=4, outcome="pending", chief_calls=80, cost=0)])
+        self.assertEqual(1 / 3, result["first_pass"]["rate"])
+        self.assertEqual(0.5, result["same_defect_rework"]["rate"])
+        self.assertEqual(0.5, result["review_with_finding"]["rate"])
+        self.assertEqual(1, result["recurrence_7d"]["rate"])
+        self.assertEqual(1, result["followup_unknown_or_pending"])
+        self.assertEqual(3 / 5, result["required_evidence"]["rate"])
+        self.assertEqual(1, result["accepted_with_known_gaps"])
+        self.assertEqual(5, result["chief_calls"]["median"])
+        self.assertIsNone(result["cost_per_acceptance"])
+
+    def test_cost_needs_all_resolved_attempts_and_unknown_is_not_zero(self):
+        rows = [dict(case=1, outcome="later", cost=0, elapsed_s=0), dict(case=2, outcome="rejected")]
+        r = self.report(rows)
+        self.assertIsNone(r["cost_per_acceptance"])
+        self.assertIsNone(r["recurrence_7d"]["rate"])
+        self.assertIsNone(r["review_with_finding"]["rate"])
+        self.assertEqual(0, r["elapsed_s"]["median"])
+        rows[1]["cost"] = 5
+        self.assertEqual(5, self.report(rows)["cost_per_acceptance"])
+
+    def test_invalid_or_identifying_data_is_rejected_without_echo(self):
+        row = dict(case=1, outcome="first")
+        for other in ([], [row, row], [dict(row, rework=True)], [dict(row, cost=float("nan"))],
+                      [dict(row, evidence=[2, 1])], [dict(row, case=True)],
+                      [dict(row, notes="private-sentinel")], '{"case":1,"case":2}'):
+            with self.subTest(rows=other):
+                self.assertEqual({"error": "invalid_cohort"}, self.report(other, valid=False))
 
 
 class MarkdownSourceChecks(unittest.TestCase):

@@ -197,7 +197,7 @@ pass "installer has valid POSIX shell syntax"
 dry_root="$test_root/dry-run"
 "$installer" --host all --target-root "$dry_root" --dry-run > "$test_root/dry-run.out"
 assert_path_absent "$dry_root" "dry-run makes no changes"
-assert_contains "BoundedFreedom package: v$package_version (Astra Edition)" "$test_root/dry-run.out" "dry-run reports the package version and edition"
+assert_contains "BoundedFreedom package: v$package_version (Quality First)" "$test_root/dry-run.out" "dry-run reports the package version and edition"
 assert_contains "dry-run complete; no files were changed" "$test_root/dry-run.out" "dry-run reports completion"
 
 all_root="$test_root/all-hosts"
@@ -260,7 +260,7 @@ assert_not_contains "portable Skill mathematical-problem-mapping: linked" "$test
 assert_not_contains "portable Skill statistical-model-analysis: linked" "$test_root/all-status.out" "status omits the former statistical Skill"
 assert_not_contains "portable Skill neural-network-mathematical-analysis: linked" "$test_root/all-status.out" "status omits the former network Skill"
 assert_not_contains "portable Skill loss-objective-optimization: linked" "$test_root/all-status.out" "status omits the former loss Skill"
-assert_contains "BoundedFreedom package: v$package_version (Astra Edition)" "$test_root/all-status.out" "status reports the package version and edition"
+assert_contains "BoundedFreedom package: v$package_version (Quality First)" "$test_root/all-status.out" "status reports the package version and edition"
 assert_contains "Codex config.toml: managed block present" "$test_root/all-status.out" "status reports the Codex managed block"
 for role_file_name in $codex_role_files; do
   role_label=${role_file_name%.toml}

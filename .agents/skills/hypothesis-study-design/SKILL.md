@@ -13,8 +13,7 @@ Record the observation or problem, the available evidence, the target population
 
 Read [references/study-card.md](references/study-card.md) when a study, experiment, preregistration, or statistical analysis plan is required.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when hypotheses will be updated by data or handed to literature review, reproduction, project execution, writing, figures, or software. Do not copy the full evidence corpus into the hypothesis record.
-
+When updating or handing off a hypothesis, link the relevant evidence and predictions. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Workflow
 
@@ -28,9 +27,11 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 8. Mark the human freeze point for hypotheses, exclusions, outcomes, and analysis choices.
 9. Emit bounded next actions: a missing-evidence query, a claim or method reproduction target, or a frozen study and implementation contract. Let Chief route each action separately.
 
+If two mechanisms predict the same observation, identify the smallest contrast where they disagree. If none is feasible, leave the mechanism unresolved.
+
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - observation and evidence status;
 - lineage boundary and the claim, gap, and observation IDs used;

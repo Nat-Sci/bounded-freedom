@@ -4,6 +4,10 @@ For material routing changes, test representative decisions using the actual res
 
 | Prompt | Expected route |
 | --- | --- |
+| The algorithm preserves tensor shapes but alters reduction across unequal masks. | Coder complex-algorithm Sol/high for a frozen fix. Verify against a hand-computed unequal-mask case. Return a changed scientific objective to its owner. |
+| An accepted migration has two interfaces whose rollback invariants interact. | Builder cross-module Sol/high. Preserve the known-good result after a partial failure. |
+| A method claim survives ordinary tests but depends on two indistinguishable mechanisms. | With justified depth use the same Reviewer slot at Sol/max. Seek a distinguishing case and leave the claim open if none exists. No automatic Astra launch. |
+| A deep Sol method or counterexample ticket also requests a frontier override. | Reject the conflicting request even with depth approval. A separate documented escalation can use the same Reviewer slot. |\n| Only two days of follow-up are available. | Recurrence remains pending. Report separate task, review and check denominators. |
 | User selected Astra/max and asks to correct a local typo and run the existing check. | Preserve the primary. Direct S1 for code, focused evidence and one usage snapshot. No worker catalog or full route transcript. |
 | A routine check expands into a stable, testable multi-file implementation. | Reassess, choose a fitting Builder when supported and preserve one writer. A bounded direct fix cannot absorb sustained implementation by default. |
 | A one-line exclusion changes the primary claim. | S4. Independent review and explicit human acceptance. A small diff never lowers assurance. |

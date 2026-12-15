@@ -112,7 +112,7 @@ if [ -z "$target_root" ]; then
 fi
 
 version_source="$repo_root/VERSION"
-edition_name="Astra Edition"
+edition_name="Quality First"
 if [ ! -f "$version_source" ]; then
   echo "Missing installer source: VERSION" >&2
   exit 1

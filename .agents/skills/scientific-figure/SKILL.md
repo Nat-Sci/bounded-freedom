@@ -33,7 +33,7 @@ Preserve two authorities when they differ: data and analysis code own values and
 
 Read [suite manifest and QA](references/suite-manifest-and-qa.md) when tracking panels, revisions, rebuilds, shared Figure 1-N semantics, or machine checks.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when a figure communicates a retained claim or finding. Pass only the IDs and records the figure actually uses.
+For retained findings, link only the records used in this figure. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Required controls
 
@@ -45,12 +45,13 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 6. End each required QA layer with `pass`, `fail`, or `unverified`. Visual QA must inspect the final render at full and smallest intended viewing size; missing evidence is never a pass.
 7. Bind every non-decorative label, icon, legend key, and connector to a stable semantic object ID. One label has one target by default; shared labels, multi-target connectors, and intentionally unlabeled objects require an explicit exception. Proximity, numbering, or visual similarity alone is not a binding.
 
-
 Use tools for manifest, file and render checks. Verify generated visual elements against the accepted meaning.
+
+For a consequential panel, trace one easily swapped label, direction or scale back to source values and verify it in the final render.
 
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - selected entry and frozen or unresolved design contract;
 - panel manifest, selected route, editable source, and rendered artifact;

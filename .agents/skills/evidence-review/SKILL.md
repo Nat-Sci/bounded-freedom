@@ -17,8 +17,7 @@ Read [references/modes-and-schema.md](references/modes-and-schema.md) before sys
 
 Read [references/search-and-citation.md](references/search-and-citation.md) when using seed papers, citation searching, a domain-specific search profile, or search repair. It defines how those methods are calibrated, logged, repaired, and stopped.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the review will feed hypothesis design, reproduction, writing, figures, software, or a durable project knowledge network. Use stable source, evidence, and claim IDs without requiring a graph database.
-
+For downstream work or durable reviews, preserve source and claim links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Freeze before searching
 
@@ -47,9 +46,11 @@ If the boundary is supplied by the user, preserve it. If it is inferred, label i
 10. Record bounded gaps only after checking whether they reflect missing retrieval, inaccessible evidence, inconsistent findings, weak measurement, an untested mechanism, or limited transfer to the target population or setting.
 11. State the supported conclusion, its boundary, confidence, unresolved conflicts, and remaining retrieval risk.
 
+For a disputed claim, seek a contrary result and check whether apparent replication reuses the same cohort. State what evidence could change the conclusion.
+
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - review mode and frozen boundary;
 - search log and corpus counts appropriate to that mode;

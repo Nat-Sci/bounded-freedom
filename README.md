@@ -2,9 +2,9 @@
 
 > **Boundaries turn capability into reliable action.**
 
-Current package: **v0.10.0 — Astra Edition**.
+Current package: **v0.11.0 — Quality First**.
 
-Version 0.10.0 keeps the selected Chief, including GPT-6.3 Astra. Run a focused check or small fix directly. Delegate substantial separable work, retain required independent review, and load only the method needed. The v2 routing file names the optional Sol launcher `sol_entry`. Update the resolver and policy together.
+For substantial work, name one plausible way a result could look correct while the claim is false. Choose the smallest check that could expose it. Keep quick fixes quick. Preserve the selected Chief, four role slots and eight Skill entries.
 
 ![BoundedFreedom research cover showing MRI anatomy, cortical networks, evidence verification, and human judgment](docs/assets/bounded-freedom-neuro-research-cover.png)
 
@@ -119,9 +119,13 @@ For substantial work show a short route, report material changes and close with 
 - [Implementation ownership, direct exceptions, targeted production verification and artifact-state review](.agents/skills/cost-efficient-orchestration/hierarchical-routing.md#balanced-gate-and-direct-work).
 - [Scientific assurance](.agents/skills/cost-efficient-orchestration/scientific-risk.md).
 
-## Astra Edition: a thin frontier and a strong middle
+## Quality First
 
-Route phases by their bounded output and least adequate capability, then return stable work down. The [host routing policy](.agents/skills/cost-efficient-orchestration/host-model-routing.md) owns current model policies and the [frontier boundary](.agents/skills/cost-efficient-orchestration/host-model-routing.md#frontier-boundary); these starting policies make no measured savings or quality claim. Host controls cannot be replaced by routing prose.
+A green build checks execution. Test the behavior that matters, including an example where a wrong implementation would fail. For research, compare the proposed explanation with a plausible rival. Report unresolved claims when evidence cannot distinguish them.
+
+Use the [routing matrix](.agents/skills/cost-efficient-orchestration/host-model-routing.md#canonical-task-kind-matrix) for delegated work. Ordinary review stays at Sol/high. A justified method or counterexample review can use Sol/max in that same slot. Escalate to Astra only for a documented integration conflict. Preserve mandatory independent review and human acceptance.
+
+[Compare outcomes](.agents/skills/cost-efficient-orchestration/quality.md) on comparable tasks with unchanged acceptance criteria. Use the optional local summary for first-pass acceptance, rework, confirmed reviewer findings, recurrence, evidence, effort and cost. Keep routine answers free of scorecards.
 
 ## Seal milestones: turn history into reusable assets
 

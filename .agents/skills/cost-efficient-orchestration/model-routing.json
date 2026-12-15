@@ -44,7 +44,8 @@
       "role": "Scout",
       "default": ["grounded", "medium"],
       "visual": ["grounded", "medium"],
-      "interdependent": ["balanced", "medium"]
+      "interdependent": ["balanced", "medium"],
+      "mathematical-trace": ["strong", "high"]
     },
     "code-edit": {
       "role": "Coder",
@@ -53,21 +54,27 @@
       "straightforward": ["mechanical", "medium"],
       "interdependent": ["balanced", "medium"],
       "invariant-sensitive": ["balanced", "medium"],
-      "interacting-invariants": ["strong", "high"]
+      "interacting-invariants": ["strong", "high"],
+      "complex-algorithm": ["strong", "high"]
     },
     "coordinated-build": {
       "role": "Builder",
       "default": ["balanced", "medium"],
       "frozen-template": ["mechanical", "medium"],
-      "stateful-recovery": ["strong", "high"]
+      "stateful-recovery": ["strong", "high"],
+      "cross-module": ["strong", "high"]
     },
     "routine-review": {
       "role": "Reviewer",
-      "default": ["review", "high"]
+      "default": ["review", "high"],
+      "method": ["review-depth", "max"],
+      "counterexample": ["review-depth", "max"]
     },
     "consequential-review": {
       "role": "Reviewer",
-      "default": ["review", "high"]
+      "default": ["review", "high"],
+      "method": ["review-depth", "max"],
+      "counterexample": ["review-depth", "max"]
     }
   }
 }

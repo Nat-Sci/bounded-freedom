@@ -7,7 +7,7 @@ description: Map existing claims, equations, code and data. Analyze statistical 
 
 Recover the mathematical problem defined by existing artifacts, then apply one bounded mathematical method. Keep source statements, executable behavior, analyst derivation, and proposed changes distinguishable.
 
-This is the only discoverable entry to the mathematical-method layer. The files below are on-demand references, not independently discoverable Skills and not recursive agents.
+Use this single entry. Load only the relevant reference.
 
 ## Start with the problem map
 
@@ -32,16 +32,15 @@ Stop after the problem map if it answers the user's question. Otherwise, after C
 
 An optional next-module recommendation does not authorize executing it. If a further question remains and none matches, return to project authority or another discoverable Skill. If strict or machine-checked proof is required, record `formal-proof-gap`; `formal-proof-verification` remains Future Work.
 
-Use one primary module at a time. A larger request may change modules only after Chief accepts a compact checkpoint containing the map identity, source anchors, frozen definitions, accepted findings, unresolved issue, next verification, and stop condition. Do not load all module bodies into standing context.
+Switch modules only after accepting a checkpoint with the source map, definitions, findings, open question, next check and stop condition.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the work consumes or produces retained source, claim, hypothesis, study, run, finding, or artifact records. Pass only the bounded lineage slice.
+For retained inputs or results, carry only the relevant source and claim links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
-
-Use shape, dimensional and numerical checks where they can disprove a proposed correspondence.
+For a disputed mechanism, identify a rival mathematical explanation. Specify one counterexample or minimal comparison, the predictions under both explanations and what remains unidentified.
 
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - selected stage and, when applicable, one primary method module;
 - frozen source, version, question or claim, permitted inference, and evidence boundary;

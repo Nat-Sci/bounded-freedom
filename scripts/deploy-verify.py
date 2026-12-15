@@ -45,9 +45,9 @@ def inventory(host):
 
 
 def contract(host, skills, roles, version):
-    required = {f"BoundedFreedom package: v{version} (Astra Edition)"}
+    required = {f"BoundedFreedom package: v{version} (Quality First)"}
     optional = set()
-    apply_lines = {f"BoundedFreedom package: v{version} (Astra Edition)",
+    apply_lines = {f"BoundedFreedom package: v{version} (Quality First)",
                    "installation complete",
                    "role file installation does not verify live role launch or model selection"}
     for prefix in (["portable"] + (["Claude"] if host in ("claude", "all") else [])):

@@ -46,4 +46,4 @@ Preserve the accepted artifact, evidence, unresolved choices and next action. Re
 
 ## Calibration
 
-Optional bounded calibration uses actual accepted work: balanced-eligible starts, first-pass acceptance, evidence coverage, rework/retries/escalation, elapsed time, authoritative billed cost/quota or unknown. Promote only evidence-preserving routes improving expected cost per accepted unit. No compulsory extra work, model shares, quota consumption, inferred billing, or causal claims from counts/tokens.
+Use [comparable outcomes](quality.md) for calibration. Promote a route only with preserved assurance and evidence of better accepted work. A small pilot informs the next test. Model shares, spare quota and token counts cannot establish quality or billing.

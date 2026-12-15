@@ -11,7 +11,7 @@ The project owns scientific meaning, cohort rules, instruments, privacy policy, 
 
 Read [references/data-quality-contract.md](references/data-quality-contract.md) for the required fields, leakage questions, lineage states, and output templates. Use the smallest sections needed by the task.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) when the audited data or transformations feed a retained study, run, finding, or figure. Pass only identifiers and evidence needed by the next method.
+For downstream work, link only the audited data, transformations and evidence used. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Select the entry
 
@@ -21,7 +21,6 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 - **exclusions:** audit inclusion/exclusion rules, counts, reasons, order, and reversibility against the frozen study or project contract.
 - **leakage:** inspect train/test, temporal, group, entity, outcome, preprocessing, feature-selection, and augmentation boundaries.
 - **lineage:** map each retained dataset to source identity, ordered transformations, parameters, code or query identity, and validation evidence.
-
 
 ## Workflow
 
@@ -35,9 +34,11 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 8. Classify each issue as `pass`, `warning`, `fail`, or `unknown`. A warning accepted for one purpose remains visible and does not become a pass.
 9. Return the bounded contract and uncertainty. Handoff to project analysis, study design, reproduction, figure, or software work only after Chief accepts the quality gate.
 
+Where rows can repeat across visits or sites, check held-out independence at the intended unit. Trace fitted transforms back to the training split.
+
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - selected entry, dataset boundary, purpose, unit of analysis, and source identities;
 - **data contract:** expected fields, types, units, allowed values or ranges, keys, missing-value rules, and project authority;

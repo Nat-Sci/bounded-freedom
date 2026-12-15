@@ -61,7 +61,7 @@ def main():
     parser.add_argument("--frontier-approved", action="store_true",
                         help="attest Chief accepted evidence under the frontier decision gate")
     parser.add_argument("--review-shortfall", action="store_true",
-                        help="attest documented independent Sol/high shortfall for frontier review")
+                        help="attest an independent Sol review coherence shortfall at high or above")
     args = parser.parse_args()
     if args.cli_catalog is not None and args.surface != "cli":
         parser.error("--cli-catalog requires --surface cli")
@@ -71,7 +71,8 @@ def main():
         parser.error("unknown subtype for this task")
 
     lane, effort = task[args.subtype]
-    if args.frontier_approved:
+    deep_review = lane == "review-depth"
+    if args.frontier_approved and not deep_review:
         lane = policy["frontier"]["lane"]
         effort = policy["frontier"]["effort"]
     result = {
@@ -89,6 +90,13 @@ def main():
         print(json.dumps(dict(result, status=status, reason=reason)))
         return 0 if status == "selected" else 1
 
+    if deep_review:
+        if args.frontier_approved:
+            return finish("unavailable", "separate_frontier_consultation_required")
+        if not args.depth_approved:
+            return finish("unavailable", "review_depth_approval_required")
+        if args.effort and args.effort != effort:
+            return finish("unavailable", "deep_review_effort_mismatch")
     if args.frontier_approved and task["role"] == "Reviewer" and not args.review_shortfall:
         return finish("unavailable", "independent_review_shortfall_required")
     if args.effort == "persistent" and not args.frontier_approved:

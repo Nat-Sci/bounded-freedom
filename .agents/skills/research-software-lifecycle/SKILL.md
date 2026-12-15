@@ -17,7 +17,7 @@ Treat research software as a living container for validated capabilities, not as
 
 Read [references/maturity-contract.md](references/maturity-contract.md) for the persistent container fields, baseline and increment states, migration checks, proportionate maturity requirements, and optional tool routes. Load the sections needed by the selected entry rather than treating every route as required work.
 
-Read the shared [research-lineage contract](../cost-efficient-orchestration/research-lineage.md) only when the software implements retained methods or studies, produces identified runs or findings, or ships with a paper. Preserve the bounded links; do not make the software repository a second evidence database.
+Link retained methods, studies, runs and publications without duplicating their evidence. [Lineage](../cost-efficient-orchestration/research-lineage.md)
 
 ## Keep four decisions separate
 
@@ -27,7 +27,6 @@ Read the shared [research-lineage contract](../cost-efficient-orchestration/rese
 4. **Next increment:** the one proposed change and the evidence required to accept it.
 
 HPC or pipeline is an execution shape, not a higher maturity tier. Public release is a reuse and maintenance commitment, not a reason to add every possible tool.
-
 
 ## Workflow
 
@@ -42,9 +41,11 @@ HPC or pipeline is an execution shape, not a higher maturity tier. Public releas
 9. Mark the increment `accepted` only when its frozen evidence passes; otherwise retain the prior baseline and report `failed`, `blocked`, or `unverified` honestly.
 10. Update the baseline, frame version when applicable, compatibility and provenance receipt, bounded research lineage, known limits, and next pressure.
 
+For a risky change, exercise the public entry on an edge or failure case. Verify both the reported status and the retained state, including recovery when relevant.
+
 ## Required return
 
-For a focused question, return the relevant finding, evidence and limits. For a full handoff include the following.
+For focused questions give findings, evidence and limits. For a full handoff include
 
 - selected entry and reason;
 - purpose/reuse and execution-shape decisions;

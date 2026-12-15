@@ -30,10 +30,14 @@ Keep planned, configured and observed speed separate. Use `unknown` when a launc
 
 [model-routing.json](model-routing.json) defines task and subtype → contract, lane and effort → ordered candidate models. Classify by bounded output. Apply this matrix only to delegated work.
 
-- Use Scout `inventory`, `evidence-map` or default `code-map` for bounded light discovery. Resolve the exact pair on the intended surface. Prefer supported Luna, then Terra. State the availability or task-complexity reason when picking Sol. Use `code-map --subtype interacting` or `system-map` for interacting systems. Use `bounded-synthesis` for supplied materials, `--subtype visual` for visual work, and `--subtype interdependent` when relationships require complex reasoning. Office and application visual work stays within read access and the authorized scope.
-- Coder uses `code-edit` for scoped frozen fixes. Use `fixed-transform` or `straightforward` for fully specified mechanical/local edits, `interdependent` or `invariant-sensitive` for edits requiring coordinated reasoning, and `interacting-invariants` for justified high effort.
-- Builder uses `coordinated-build` for ordinary coupled work. Use `frozen-template` only with accepted interface mappings, dependencies, steps and checks. Use `stateful-recovery` for agreed interacting state, checkpoints or recovery.
-- Reviewer uses `routine-review` for objective independent engineering checks and `consequential-review` for S3/S4 or similarly demanding judgments. High is the starting floor. GPT-6.1 Sol/high is the automatic same-family alternate when the current pair is absent or explicitly blocked. An explicit GPT-6.1 Sol/high selection is valid when the host can bind it and the pair is eligible.
+| Role | Default | Select only for the stated work |
+| --- | --- | --- |
+| Scout | `inventory`, `evidence-map`, `code-map` prefer Luna then Terra | Interacting code or `system-map` uses Sol/medium. For `bounded-synthesis` use Terra for supplied or visual material, Sol/medium for interdependent material and `mathematical-trace` (Sol/high) to reconcile existing equations with coupled code. Read only. |
+| Coder | `code-edit` uses Terra/medium | Fixed transforms or straightforward changes use the mechanical lane. Interdependent or invariant-sensitive changes use Sol/medium. Choose `complex-algorithm` or `interacting-invariants` for coupled numerical, gradient or state constraints (Sol/high). |
+| Builder | `coordinated-build` uses Sol/medium | Use `frozen-template` for exact mechanical mappings. Choose `cross-module` for interacting interface contracts or `stateful-recovery` for coupled recovery (Sol/high). File count alone is insufficient. |
+| Reviewer | `routine-review` for engineering, `consequential-review` for S3/S4. Both default to Sol/high | Choose [method or counterexample](quality.md) for a justified deep review in this same slot. Use `--subtype method` or `--subtype counterexample` with `--depth-approved` for current Sol/max. Never silently reduce depth. |
+
+Sol/high review permits an explicit previous Sol/high or automatic fallback at that effort. Deep review requires current Sol/max. If escalation is warranted, request a separate consultation in the same Reviewer slot with the default subtype, `--frontier-approved` and `--review-shortfall`. Mixing a deep subtype with frontier flags fails closed.
 
 For ordinary balanced and strong work, GPT-6.1 Sol is the automatic fallback when the current Sol pair is absent or explicitly blocked at the required effort. In mechanical and grounded work, the previous Sol generation is the last eligible substitute after the preferred capability choices.
 
@@ -56,7 +60,7 @@ Omit the catalog argument when evidence is missing. An explicitly empty catalog 
 
 The compact JSON is a plan. A selected pair exits 0. Unknown or unavailable exits 1 with the reason. An automatic fallback names the preferred model and why earlier candidates were skipped. Preserve an explicit user pair with `--model` and `--effort`. A supported, eligible in-lane model selection reports `explicit_model` and carries no automatic fallback. If the request falls outside the approved route or its exact pair is unavailable, report the boundary to Chief.
 
-A raised effort requires `--depth-approved` under the applicable gate. Frontier requires `--frontier-approved` and, for Reviewer, `--review-shortfall`. These flags record Chief's prior decisions. Before launch, verify the planned exact pair, permissions and role with the actual controls.
+Raising effort or selecting a deep Sol review requires `--depth-approved`. Frontier requires `--frontier-approved` and, for Reviewer, `--review-shortfall`. These flags record Chief's prior decisions. Before launch, verify the planned exact pair, permissions and role with the actual controls.
 
 ## Launch capability and quota evidence
 
@@ -132,15 +136,15 @@ After freezing the unit and checking inputs, apply these in order:
 1. Run a known cheap check first if it decides the issue. Missing evidence or permissions, an ordinary defect, or broken control calls for gathering or repair; a human-owned choice goes to the human. Do not escalate around the gap.
 2. Route separable pieces to lower capable bounded units, even when numerous; consider only the inseparable residual. Keep the existing roles, permissions, writer and budget.
 3. Deep reasoning means coherent assumptions need more reasoning within the same well-defined unit; it is distinct from the verified joint contradiction in step 4. For demonstrated depth use supported Terra/max for a suitable scoped unit or Sol/max for interdependent reasoning, within the fitting role. Explicit user requests may select supported max for a unit; do not exhaust a trial ladder. Starting matrix pairs still fit ordinary work.
-4. For a new Astra worker, admission requires documented, verified constraints from different tools or domains that are inseparable, plus a concrete integration contradiction or failed end-to-end check/counterexample, one bounded question, and a discriminating check and stop. Existing Sol/max Chief evidence or verified comparable Sol evidence at intake can qualify without a duplicate worker or trial launch. Reviewer additionally requires documented independent Sol/high coherence shortfall.
+4. For a new Astra worker, admission requires documented, verified constraints from different tools or domains that are inseparable, plus a concrete integration contradiction or failed end-to-end check/counterexample, one bounded question, and a discriminating check and stop. Existing Sol/max Chief evidence or verified comparable Sol evidence at intake can qualify without a duplicate worker or trial launch. Reviewer additionally requires a documented independent Sol coherence shortfall at high or above.
 
-For one admitted frontier consultation, use an existing role and the first available Astra/medium in the matrix (6.3, then 6.2, then 6). Report a fallback. Require separate justification for more depth. Return the question, checked constraints, counterexample, discriminating check and conclusion to the original Chief. Preserve independence, scope and budget. An already selected Astra Chief handles its own decisions without a trial worker.
+For one admitted frontier consultation, use an existing role and the first available Astra/medium in the matrix (6.3, then 6.2, then 6). Report a fallback. Require separate justification for more depth. Return the question, checked constraints, counterexample, discriminating check and conclusion to the original Chief. Preserve independence, scope and budget. An active Astra Chief handles its own decisions without a trial worker.
 
 Sol/medium is balanced; justified Sol/high is strong. Before non-review strong or frontier execution apply the [balanced gate](hierarchical-routing.md#balanced-gate-and-direct-work) to eligible work, without mandatory trial launches. S3/S4 retain review/human gates and do not themselves select Astra.
 
 ## Frontier boundary
 
-Frontier is not a fifth contract and expands no scope, authority, permissions, roster, assurance, or acceptance. Apply the [decision gate](#capability-gates). Reviewer starts Sol/high and remains independent; no `AstraReviewer` role. Astra Chief self-review is not independent; S3/S4 review and S4 human acceptance remain required.
+Frontier is not a fifth contract and expands no scope, authority, permissions, roster, assurance, or acceptance. Apply the [decision gate](#capability-gates). Reviewer defaults to Sol/high and remains independent, no `AstraReviewer` role. Astra Chief self-review is not independent; S3/S4 review and S4 human acceptance remain required.
 
 [Calibration](hierarchical-routing.md#calibration) is optional.
 

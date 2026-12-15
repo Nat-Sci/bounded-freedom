@@ -12,16 +12,9 @@ The parent Skill supplies the accepted problem and network maps, bounded lineage
 - **Audit:** test a named claim about gradients, balance, robustness, calibration, convergence behavior, or mechanism against the effective objective.
 - **Design:** propose the smallest objective-level change for a frozen target, with explicit alternatives, failure cases, and acceptance checks.
 
-## Work-unit guidance
+## Check a rival explanation
 
-| Work unit | Starting execution contract | Capability lane |
-| --- | --- | --- |
-| Locate loss modules, weights, schedules, reductions, detach points, and optimizer configuration | Scout | Fast and economical |
-| Reconstruct a stable objective | Direct or Scout for a bounded read-only return | Balanced |
-| Run existing frozen gradient and limiting-case probes | Direct tool call | No separate model required |
-| Write a new frozen gradient or limiting-case probe | Coder when narrow; Builder when coordinated | Fast code or balanced |
-| Resolve surrogate alignment, coupled objectives, degeneracy, unstable optimization, or consequential method claims | Chief, direct; Reviewer when assurance requires independence | Strong reasoning |
-| Implement one frozen objective change and its tests | Coder when narrow; Builder when coordinated | Fast code or balanced |
+Test whether lower loss reflects the intended improvement or a shortcut. For a masked objective, hold valid errors fixed and add masked entries. Predict the change under each proposed denominator. Check the scalar, gradients and a degenerate solution against the actual contract.
 
 Keep network-wide architectural redesign in the [neural-network mathematical analysis module](../neural-network-mathematical-analysis/method.md). This module may freeze the loss-facing interface a later network unit must preserve.
 

@@ -14,16 +14,9 @@ The parent Skill supplies the accepted problem map, bounded lineage slice, execu
 - **Analyze:** evaluate a named property, mechanism, information path, optimization behavior, or discrepancy without changing the model.
 - **Redesign:** propose the smallest architecture-level change that addresses a frozen mathematical deficiency, with a falsifiable acceptance contract.
 
-## Work-unit guidance
+## Check a rival explanation
 
-| Work unit | Starting execution contract | Capability lane |
-| --- | --- | --- |
-| Locate modules, tensor paths, shapes, parameter sharing, and configuration anchors | Scout | Fast and economical |
-| Reconstruct a stable bounded network | Direct or Scout for a bounded read-only return | Balanced |
-| Run existing deterministic shape and gradient probes | Direct tool call | No separate model required |
-| Write a new frozen shape or gradient probe | Coder when narrow; Builder when coordinated | Fast code or balanced |
-| Analyze ambiguous mechanisms, invariance, identifiability, stability, or theorem-like claims | Chief, direct; Reviewer when assurance requires independence | Strong reasoning |
-| Implement a frozen architectural change and its tests | Coder when narrow; Builder when coordinated | Fast code or balanced |
+Challenge a representation claim with the smallest counterexample. For suspected shortcuts, vary the nuisance while holding content fixed, then vary content with nuisance fixed. Compare the predicted responses and check whether the intervention itself breaks the assumptions.
 
 Do not escalate because the network is large. Reduce it to the smallest subgraph, equation, or synthetic case that can answer the target question.
 

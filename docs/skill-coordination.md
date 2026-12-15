@@ -39,7 +39,7 @@ When instructions disagree, follow the Constitution first, then the project-owne
 
 ## Phase hierarchy and compact handoffs
 
-The Astra Edition keeps one Chief while allowing a long request to move through lower-cost phases:
+Quality First keeps one Chief while allowing a long request to move through lower-cost phases:
 
 ```text
 admit and bound
@@ -72,10 +72,7 @@ authoritative quota evidence only when available for a supported candidate; a
 known applicable limit blocks it, while missing telemetry remains `unknown` and
 does not preemptively block it. Confirm terminal state and inspect side effects
 before a same-role replacement; neither quota evidence nor a timeout creates
-another simultaneous slot. The maintained Codex Reviewer route starts at GPT-6.2
-Sol/high for routine and consequential review, with Astra reserved for a documented Sol/high coherence
-shortfall; ordinary defects, missing evidence, profile mismatch, or `BLOCK`
-return to repair first. The four-role policy maximum is reduced to the actual
+another simultaneous slot. The same Reviewer can check implementation, challenge a method or seek a counterexample. Use the [quality rules](../.agents/skills/cost-efficient-orchestration/quality.md) for depth and the [host gate](../.agents/skills/cost-efficient-orchestration/host-model-routing.md#capability-gates) for escalation. Ordinary defects, missing evidence and profile mismatches require repair. The four-role policy maximum is reduced to the actual
 host worker limit when known; queue dependencies and reserve feasible review
 rather than moving substantive work into Chief.
 
