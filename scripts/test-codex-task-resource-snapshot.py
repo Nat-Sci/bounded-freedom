@@ -597,6 +597,7 @@ class TaskResourceSnapshotTest(unittest.TestCase):
     def test_unknown_when_data_missing(self):
         home = mk_home()
         output = run_snapshot(home, "missing-thread", "2026-01-08T00:00:00Z")
+        self.assertNotIn("known_token_subtotal", output)
         self.assertEqual("unknown", output["status"])
         self.assertTrue(any("unavailable" in reason.lower() or "missing" in reason.lower() for reason in output["reasons"]))
 
@@ -816,6 +817,7 @@ class ReceiptContractTest(unittest.TestCase):
         self.assertEqual("unknown", rows["other"]["token_coverage"])
         self.assertEqual(1, rows["other"]["observed_workers"])
         self.assertIsNone(output["observed_tokens"]["input_tokens"])
+        self.assertEqual(0, output["known_token_subtotal"]["input_tokens"])
         self.assertEqual("partial", output["status"])
         text = run_snapshot(home, "chief", "2026-01-01T00:10:00Z", "text", workers=1)
         self.assertIn("input=unknown", text)
@@ -833,6 +835,7 @@ class ReceiptContractTest(unittest.TestCase):
         output = run_snapshot(home, "chief", "2026-01-01T00:10:00Z", workers=0)
         self.assertEqual(10, output["results"][0]["input_tokens"])
         self.assertIsNone(output["results"][0]["output_tokens"])
+        self.assertIsNone(output["known_token_subtotal"]["output_tokens"])
         self.assertEqual("partial", output["status"])
 
     def test_shared_pair_retains_known_contributions(self):
@@ -851,8 +854,12 @@ class ReceiptContractTest(unittest.TestCase):
         row = output["results"][0]
         self.assertIsNone(row["input_tokens"])
         self.assertEqual(10, row["known_tokens"]["input_tokens"])
+        self.assertIsNone(output["observed_tokens"]["total_tokens"])
+        self.assertEqual(13, output["known_token_subtotal"]["total_tokens"])
         self.assertEqual("partial", output["status"])
         self.assertIn("known contributions (partial; additional usage unknown)",
+                      run_snapshot(home, "chief", "2026-01-01T00:10:00Z", "text", workers=1))
+        self.assertIn("Known token subtotal (partial): total=13",
                       run_snapshot(home, "chief", "2026-01-01T00:10:00Z", "text", workers=1))
 
     def test_reused_worker_counted_once_across_pairs(self):
@@ -873,10 +880,34 @@ class ReceiptContractTest(unittest.TestCase):
                      [("child", child.name, "model-a", "low", "Coder")])
         output = run_snapshot(home, "chief", "2026-01-01T00:10:00Z", workers=1)
         self.assertEqual("observed", output["status"])
+        self.assertNotIn("known_token_subtotal", output)
         rows = {r["model"]: r for r in output["results"]}
         self.assertEqual(1, rows["model-a"]["observed_workers"])
         self.assertEqual(1, rows["model-b"]["observed_workers"])
         self.assertNotIn("child", json.dumps(output))
+
+    def test_subtotal_sums_pairs_without_double_counting(self):
+        home = mk_home()
+        chief, child, missing = (home / name for name in ("chief.jsonl", "child.jsonl", "missing.jsonl"))
+        write_rollout(chief, [session_meta("chief", "2026-01-01T00:00:00Z"),
+            turn_context("2026-01-01T00:00:00Z", "c"),
+            token_count("2026-01-01T00:01:00Z", 10, 2, 3, 1, 13),
+            task_complete("2026-01-01T00:02:00Z", "c", 1000)])
+        write_rollout(child, [session_meta("child", "2026-01-01T00:00:00Z"),
+            turn_context("2026-01-01T00:03:00Z", "w"),
+            token_count("2026-01-01T00:04:00Z", 5, 1, 1, 0, 6),
+            task_complete("2026-01-01T00:05:00Z", "w", 1000)])
+        write_rollout(missing, [session_meta("missing", "2026-01-01T00:00:00Z"),
+            turn_context("2026-01-01T00:06:00Z", "m"),
+            task_complete("2026-01-01T00:07:00Z", "m", 1000)])
+        write_sqlite(home / "state_1.sqlite", "chief", chief.name,
+                     [("child", child.name, "other", "low", "Coder"),
+                      ("missing", missing.name, "other", "low", "Coder")])
+        output = run_snapshot(home, "chief", "2026-01-01T00:10:00Z", workers=2)
+        self.assertIsNone(output["observed_tokens"]["total_tokens"])
+        self.assertEqual(19, output["known_token_subtotal"]["total_tokens"])
+        self.assertEqual(15, output["known_token_subtotal"]["input_tokens"])
+        self.assertNotIn("child.jsonl", json.dumps(output))
 
     def test_complete_zero_and_unknown_identity_elapsed(self):
         home = mk_home()
@@ -890,6 +921,7 @@ class ReceiptContractTest(unittest.TestCase):
         write_sqlite(db, "chief", chief.name, [])
         complete = run_snapshot(home, "chief", "2026-01-01T00:10:00Z", workers=0)
         self.assertEqual("observed", complete["status"])
+        self.assertNotIn("known_token_subtotal", complete)
         self.assertEqual(0, complete["results"][0]["total_tokens"])
         self.assertEqual("observed", complete["results"][0]["token_coverage"])
         with sqlite3.connect(db) as conn:

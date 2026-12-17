@@ -33,8 +33,8 @@ Keep planned, configured and observed speed separate. Use `unknown` when a launc
 | Role | Default | Select only for the stated work |
 | --- | --- | --- |
 | Scout | `inventory` Luna/low, `evidence-map` and `code-map` Luna/medium | `bounded-trace` follows a named path across stable interfaces on Terra/medium. Interacting code or `system-map` uses Sol/medium. For `bounded-synthesis` use Terra for supplied or visual material, Sol/medium for interdependent material and `mathematical-trace` (Sol/high) for coupled equations and code. Read only. |
-| Coder | `code-edit` Terra/medium | `fixed-transform` Luna/low, `straightforward` Luna/medium with frozen behavior and a failing test. Interdependent or invariant-sensitive edits use Sol/medium. Choose `complex-algorithm` or `interacting-invariants` for coupled numerical, gradient or state constraints (Sol/high). |
-| Builder | `coordinated-build` Sol/medium | `frozen-template` Luna/medium for exact mappings. `bounded-integration` Terra/medium for wiring stable interfaces with a discriminating integration check. Interacting contracts (`cross-module`) or coupled recovery (`stateful-recovery`) require Sol/high. |
+| Coder | `code-edit` Terra/medium | `fixed-transform` and `straightforward` use Terra/medium with frozen behavior and a failing test. Interdependent or invariant-sensitive edits use Sol/medium. Choose `complex-algorithm` or `interacting-invariants` for coupled numerical, gradient or state constraints (Sol/high). |
+| Builder | `coordinated-build` Sol/medium | `frozen-template` and `bounded-integration` use Terra/medium for exact mappings or wiring stable interfaces with a discriminating integration check. Interacting contracts (`cross-module`) or coupled recovery (`stateful-recovery`) require Sol/high. |
 | Reviewer | `routine-review` for engineering, `consequential-review` for S3/S4. Both default to Sol/high | Choose [method or counterexample](quality.md) for a justified deep review in this same slot. Use `--subtype method` or `--subtype counterexample` with `--depth-approved` for current Sol/max. Never silently reduce depth. |
 
 Sol/high review permits an explicit previous Sol/high or automatic fallback at that effort. Deep review requires current Sol/max. If escalation is warranted, request a separate consultation in the same Reviewer slot with the default subtype, `--frontier-approved` and `--review-shortfall`. Mixing a deep subtype with frontier flags fails closed.
@@ -58,7 +58,7 @@ Use `--cli-catalog -` to read a snapshot from stdin. CLI catalog ingestion requi
 
 Omit the catalog argument when evidence is missing. An explicitly empty catalog is unavailable. Use `--exclude MODEL/EFFORT ...` for explicit applicable blocks, or omit blocked pairs when supplying exact pairs.
 
-The JSON plan reports `role`, `task`, `subtype`, `lane`, `model`, `effort` and `fallback`. Check `evidence` (`supplied_exact_pairs`, `supplied_cli_catalog` or `missing`). A selected pair exits 0. Unknown or unavailable exits 1 with the reason. Preserve explicit choices via `--model` and `--effort`. A supported in-lane choice reports `explicit_model`. Return any conflict to Chief.
+The JSON plan reports `role`, `task`, `subtype`, `lane`, `model`, `effort` and `fallback`. Selected implementation plans also report `implementation_loop` with `owner: selected_worker` and `return: compact_evidence`, separate from launch arguments. Rejected and frontier consultation plans omit it. Frontier consultations are strictly non-writing even when using a writer role slot. Luna and Astra never own writing loops. Check `evidence` (`supplied_exact_pairs`, `supplied_cli_catalog` or `missing`). A selected pair exits 0. Unknown or unavailable exits 1 with the reason. Preserve explicit choices via `--model` and `--effort`. A supported in-lane choice reports `explicit_model`. Return any conflict to Chief.
 
 Raising effort or selecting a deep Sol review requires `--depth-approved`. Frontier requires `--frontier-approved` and, for Reviewer, `--review-shortfall`. These flags record Chief's prior decisions. Before launch, verify the planned exact pair, permissions and role with the actual controls.
 
@@ -81,7 +81,7 @@ Verify exact model AND effort controls, required permissions, and fork support f
 
 Use authoritative quota only for supported candidates; retain source/freshness, applicable windows, decision. Block only explicit applicable reached flags or numeric usage ≥100%; absent/incomplete/failed telemetry is `unknown`, not blocked. Unknown must not prevent otherwise supported selection. No reset redemption, capacity purchases, or monitoring without separate authorization.
 
-[Lifecycle](operations-and-lifecycle.md#worker-lifecycle) owns replacement/terminal/side-effect checks. When a role is unavailable, continue authorized direct work within the same scope where independence is unnecessary. Preserve required review and never relabel another role or use prose as a model change. Optimize expected cost per accepted unit including context/handoff/rework/verification; counts, unused quota, incomplete token counters prove neither savings nor global optimality.
+[Lifecycle](operations-and-lifecycle.md#worker-lifecycle) owns replacement, terminal and side-effect checks. When a required writer is unavailable, return the code-work decision to Chief for an explicit exception. Continue authorized direct non-code work where independence is unnecessary. Preserve required review and never relabel another role or use prose as a model change. Optimize expected cost per accepted unit including context, handoff, rework and verification. Counts, unused quota and incomplete token counters prove neither savings nor global optimality.
 
 ## Effort and escalation
 
@@ -95,7 +95,7 @@ Reserve `persistent` for an expressly requested, supported frontier pair with de
 
 Use the [decision gate](#capability-gates) for depth and frontier admission. File count, history length, novelty, unused quota, S level, or simple failure does not justify escalation. Re-evaluate stable next work down.
 
-Preserve user-selected Chief settings. Skills/tables do not switch active Chief or implement hard scheduling; use real authorized controls and disclose direct expensive-Chief work as such.
+Preserve user-selected Chief settings. Skills and tables do not switch active Chief or implement hard scheduling. Use real authorized controls. Disclose explicitly excepted direct Chief code work as such.
 
 ## Codex launch adapters
 
@@ -114,7 +114,7 @@ The [role manifest](../../../install/codex-role-files.txt) defines install/updat
 2. Resolve the plan using [exact advertised pairs](#resolve-on-the-intended-launch-surface). Verify effective permission overrides and fork controls, then pass both actual launch arguments. Stale fixed profiles cannot honor conflicting values.
 3. Enforce actual sandbox and ownership. Complete the [effective read-only permissions gate](#effective-read-only-permissions) before starting a native Scout or Reviewer. Full-history may forbid overrides. Use a supported compact fresh launch when needed.
 4. Require startup contract/kind/profile, configured pair/source, runtime receipt or unknown. Stop on observed mismatch; do not rewrite the planned model/effort to fit it. A fresh declared route needs fresh work; mismatched attempts consume budget and fail original review. Unknown is not a verified match.
-5. Absent controls are unsupported, distinct from quota. A separately justified supported pair still needs enforceable permissions/independence; otherwise report the boundary or do minimal safe direct work. No cheap untyped S3/S4 review or claimed live switch from source edits.
+5. Absent controls are unsupported, distinct from quota. A separately justified supported pair still needs enforceable permissions and independence. Otherwise report the boundary. Return required code work to Chief for an explicit exception. No cheap untyped S3/S4 review or claimed live switch from source edits.
 
 For Codex independent review, run [the runtime probe](scripts/codex-runtime-metadata.sh) with `--expect-pair MODEL/EFFORT` in the Reviewer's own context at startup, using the exact eligible launch pair. A zero exit and `pair_check=match` attest the invoking thread's pair. Mismatch or unknown evidence leaves the independent review gate unsatisfied. Chief ties the receipt to the observed launch and uses it once at acceptance. Parent or historical child summaries cannot stand in for the invoking Reviewer. Policy freshness, permissions, and the applicable review floor remain separate checks.
 
@@ -138,7 +138,7 @@ Coder owns frozen narrow edit-test-repair with stable interface/checks, observab
 
 An advertised profile is not a launch receipt. For unavailable-agent errors distinguish rejection from unknown/running child; no unchanged blind retry or timeout replacement. Codex may display symlinked TOMLs yet require secure-readable regular files: use managed copies, never disable safe loading. Skill links differ.
 
-If repair is out of scope, a supported unpinned fallback must retain frozen ownership, explicit pair, permissions, independence, remaining same-role budget. Otherwise report unmet control/review gates; safe direct continuation discloses actual Chief route.
+If repair is out of scope, a supported unpinned fallback must retain frozen ownership, explicit pair, permissions, independence and remaining same-role budget. Otherwise report unmet control and review gates. Return required code work to Chief for an explicit exception.
 
 Separate installation, successful child start, configured/observed pair match. Verify changed adapters on the next suitable real unit outside this source repository (local profiles may mask broken installation), without artificial allowance use. Partial linked-Skill updates without refreshed profiles are not complete deployment. See [installer](../../../scripts/install-global.sh).
 

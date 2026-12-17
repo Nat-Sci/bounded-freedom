@@ -40,6 +40,46 @@ class CurrentRoutingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.text = (SKILL / "host-model-routing.md").read_text()
 
+    def test_implementation_loop_routes_and_ownership(self):
+        for task, subtype in (("code-edit", "default"), ("code-edit", "fixed-transform"),
+                              ("code-edit", "straightforward"), ("coordinated-build", "frozen-template"),
+                              ("coordinated-build", "bounded-integration")):
+            with self.subTest(task=task, subtype=subtype):
+                args = (task, "--subtype", subtype)
+                selected = self.route(*args, available=CLI)
+                self.assertEqual((TERRA, "medium"), (selected["model"], selected["effort"]))
+                self.assertEqual({"owner": "selected_worker", "return": "compact_evidence"}, selected["implementation_loop"])
+                self.assertNotIn("implementation_loop", selected["launch"])
+                fallback = self.route(*args, available=[f"{SOL}/medium"])
+                self.assertEqual(SOL, fallback["model"])
+                blocked = self.route(*args, available=[f"{LUNA}/medium", f"{ASTRA}/medium"], ok=False)
+                self.assertNotIn("implementation_loop", blocked)
+                rejected = self.route(*args, "--model", LUNA, available=CLI, ok=False)
+                self.assertNotIn("implementation_loop", rejected)
+                consultation = self.route(*args, "--frontier-approved", available=[f"{ASTRA}/medium"])
+                self.assertNotIn("implementation_loop", consultation)
+
+    def test_nonwriters_never_claim_implementation_loop(self):
+        for task in ("inventory", "routine-review"):
+            self.assertNotIn("implementation_loop", self.route(task))
+
+    def test_direct_work_excludes_code_changes(self):
+        skill = (SKILL / "SKILL.md").read_text()
+        hierarchy = (SKILL / "hierarchical-routing.md").read_text()
+        cases = (SKILL / "routing-evals.md").read_text()
+        readme = (ROOT / "README.md").read_text()
+        entries = ((ROOT / "AGENTS.md").read_text(), (ROOT / "install/global-agents.md").read_text())
+        self.assertIn("Freeze scope, inputs and a failure test for every code change", skill)
+        self.assertIn("Route code changes to a fitting writer, including straightforward fixes", hierarchy)
+        self.assertIn("return the decision to Chief for an explicit exception", hierarchy)
+        self.assertNotIn("Direct if trivial", cases)
+        self.assertNotIn("Direct S1 for code", cases)
+        self.assertIn("hands each code implementation loop to a fitting writer", readme)
+        for entry in entries:
+            self.assertIn("substantial work and every code change", entry)
+            self.assertIn("One Terra or Sol Coder or Builder owns each complete code loop", entry)
+            self.assertIn("Chief decomposes, decides and accepts", entry)
+
     def route(self, task, *args, surface="app-worker", available=DESKTOP, stdin=None, ok=True):
         with tempfile.TemporaryDirectory() as cwd:
             cmd = [sys.executable, str(RESOLVER), task, "--surface", surface, *args]
@@ -93,12 +133,12 @@ class CurrentRoutingTests(unittest.TestCase):
             ("bounded-synthesis", "visual", "Scout", "grounded", TERRA, "medium"),
             ("bounded-synthesis", "interdependent", "Scout", "balanced", SOL, "medium"),
             ("code-edit", "default", "Coder", "grounded", TERRA, "medium"),
-            ("code-edit", "fixed-transform", "Coder", "mechanical", TERRA, "low"),
-            ("code-edit", "straightforward", "Coder", "mechanical", TERRA, "medium"),
+            ("code-edit", "fixed-transform", "Coder", "grounded", TERRA, "medium"),
+            ("code-edit", "straightforward", "Coder", "grounded", TERRA, "medium"),
             ("code-edit", "interdependent", "Coder", "balanced", SOL, "medium"),
             ("code-edit", "invariant-sensitive", "Coder", "balanced", SOL, "medium"),
             ("code-edit", "interacting-invariants", "Coder", "strong", SOL, "high"),
-            ("coordinated-build", "frozen-template", "Builder", "mechanical", TERRA, "medium"),
+            ("coordinated-build", "frozen-template", "Builder", "grounded", TERRA, "medium"),
             ("coordinated-build", "bounded-integration", "Builder", "grounded", TERRA, "medium"),
             ("coordinated-build", "default", "Builder", "balanced", SOL, "medium"),
             ("coordinated-build", "stateful-recovery", "Builder", "strong", SOL, "high"),
@@ -108,8 +148,8 @@ class CurrentRoutingTests(unittest.TestCase):
                 self.assert_route(self.route(task, "--subtype", subtype), *expected)
 
     def test_separable_work_before_stronger_routes(self):
-        for task, subtype, model in (("code-edit", "straightforward", LUNA),
-                                     ("coordinated-build", "frozen-template", LUNA),
+        for task, subtype, model in (("code-edit", "straightforward", TERRA),
+                                     ("coordinated-build", "frozen-template", TERRA),
                                      ("code-map", "bounded-trace", TERRA),
                                      ("coordinated-build", "bounded-integration", TERRA)):
             self.assertEqual(model, self.route(task, "--subtype", subtype, available=CLI)["model"])

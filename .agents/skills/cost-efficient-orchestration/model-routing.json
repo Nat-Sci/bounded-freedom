@@ -51,8 +51,8 @@
     "code-edit": {
       "role": "Coder",
       "default": ["grounded", "medium"],
-      "fixed-transform": ["mechanical", "low"],
-      "straightforward": ["mechanical", "medium"],
+      "fixed-transform": ["grounded", "medium"],
+      "straightforward": ["grounded", "medium"],
       "interdependent": ["balanced", "medium"],
       "invariant-sensitive": ["balanced", "medium"],
       "interacting-invariants": ["strong", "high"],
@@ -61,7 +61,7 @@
     "coordinated-build": {
       "role": "Builder",
       "default": ["balanced", "medium"],
-      "frozen-template": ["mechanical", "medium"],
+      "frozen-template": ["grounded", "medium"],
       "bounded-integration": ["grounded", "medium"],
       "stateful-recovery": ["strong", "high"],
       "cross-module": ["strong", "high"]

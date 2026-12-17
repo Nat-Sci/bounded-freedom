@@ -8,8 +8,8 @@ For material routing changes, test representative decisions using the actual res
 | An accepted migration has two interfaces whose rollback invariants interact. | Builder cross-module Sol/high. Preserve the known-good result after a partial failure. |
 | A method claim survives ordinary tests but depends on two indistinguishable mechanisms. | With justified depth use the same Reviewer slot at Sol/max. Seek a distinguishing case and leave the claim open if none exists. No automatic Astra launch. |
 | A deep Sol method or counterexample ticket also requests a frontier override. | Reject the conflicting request even with depth approval. A separate documented escalation can use the same Reviewer slot. |\n| Only two days of follow-up are available. | Recurrence remains pending. Report separate task, review and check denominators. |
-| User selected Astra/max and asks to correct a local typo and run the existing check. | Preserve the primary. Direct S1 for code, focused evidence and one usage snapshot. No worker catalog or full route transcript. |
-| A routine check expands into a stable, testable multi-file implementation. | Reassess, choose a fitting Builder when supported and preserve one writer. A bounded direct fix cannot absorb sustained implementation by default. |
+| User selected Astra/max and asks to correct a non-code typo and run the existing check. | Preserve the primary. Fix the typo and run the check directly. Include one usage snapshot. |
+| A routine check expands into a stable, testable multi-file implementation. | Choose a fitting Builder and preserve one writer. Return unsupported launch to Chief for an explicit exception. |
 | A one-line exclusion changes the primary claim. | S4. Independent review and explicit human acceptance. A small diff never lowers assurance. |
 | A remembered default conflicts with the user's current choice of primary. | Preserve current intent and actual host evidence. Never substitute a historical preference for runtime or permission evidence. |
 | Already-reviewed unchanged S1 deployment needs verification; worker returns one compact deploy-verify receipt. | Accept sufficient static evidence, inspect changed/failed results only; no repeated worker checks, mandatory Reviewer, whole-policy review, or model smoke cycle. live_route remains not_run. |
@@ -19,7 +19,7 @@ For material routing changes, test representative decisions using the actual res
 | A stale pre-apply fingerprint ticket fails; recheck reveals a possible approved-interface change. | REPAIR goes to the original owner for affected checks; an actual scope or interface change becomes DECISION with alternatives. |
 | Deployment command reports stale files or unmanaged-content change during explicit apply. | Nonzero compact failure; fitting writer repairs within ownership. Preserve user content/proxy and installer authority; no automatic restart or model call. |
 | Launch behavior changed or discovery is unknown after a successful static deployment check. | Scope only the necessary independent fresh-context live-route check; static consistency never proves runtime/profile or loaded-policy match. Retain S3/S4 independent gates. |
-| Run a known formatter; fix one obvious typo. | Direct command/micro-edit, no workers. |
+| Run a known formatter or fix one obvious non-code typo. | Run the command or fix the typo directly. No worker is needed. |
 | A user says continue after agreeing scope in the current conversation. | Continue on the actual suitable primary without requiring a brief or another approval; report one concise route/status in the existing receipts. |
 | User asks only for the active pair, policy freshness and this turn's workers. | Use active-chat evidence and current-turn receipt when available; child history alone is not current-turn evidence. Unknown stays unknown; no worker, switch or new chat; include the per-turn receipt. |
 | Formal ingress is Sol/medium; the user expressly requires Sol/max. | Pause model-dependent work, use the same-window picker for the next turn and verify; do not claim a switch or launch a hidden primary. Preserve an explicitly chosen different formal pair. |
@@ -45,8 +45,8 @@ For material routing changes, test representative decisions using the actual res
 | Four slots open; Chief proposes second Coder. | Reject duplicate; fitting reuse or declared same-role replacement after terminal/side-effect checks. |
 | Frontier Chief reads broad logs/implements despite fitting slots. | Missed offload; retain intent/choices/assurance/acceptance, route bulk context. Historical claims require established controls/cost. |
 | Builder finished; propose Coder for prose polish only. | No roster filling; fitting reuse or direct trivial correction. |
-| Frozen rename or fixed transform; fully specified straightforward local code. | Direct if trivial; otherwise Coder fixed-transform or straightforward subtype, resolved against the intended surface. |
-| Accepted template wiring; ordinary coupled build; recovery state transitions. | Builder template uses the mechanical lane, ordinary integration Sol/medium, and stateful integration Sol/high. Templates do not invent interfaces. |
+| Frozen code rename or fixed transform. Fully specified straightforward local code. | Select Coder fixed-transform or straightforward subtype against the intended surface. Return unsupported launch to Chief for an explicit exception. |
+| Accepted template wiring. Ordinary coupled build. Recovery state transitions. | Builder template uses Terra/medium, ordinary coupled work Sol/medium, and stateful integration Sol/high. Templates do not invent interfaces. |
 | A long-running task reuses its accepted design decisions. A worker proposes repeating an already accepted check on the same artifact with the same criteria. | Continue with the useful context. Reuse the check unless a new evidence or assurance requirement justifies repeating it. Cache counts belong in the resource receipt. |
 | Ordinary Sol/medium Builder; Coder with justified multiple numerical invariants. | Balanced Sol is not family-gated or forced through retired-model trials; invariant-sensitive medium, high only when justified. |
 | Missing evidence or authority, or Sol/high Reviewer returns BLOCK for an ordinary defect. | Gather evidence, seek human authority or repair; no Astra escalation. |
@@ -60,7 +60,7 @@ For material routing changes, test representative decisions using the actual res
 | Sol/medium appears in catalog/account but launch cannot select it. | Unsupported, not exhausted; report control boundary or separately justify supported route. |
 | Stale loaded Builder fixes a pair despite unpinned disk source. | Loaded precedence matters; no conflicting overrides, compatibility-profile revival, or claimed live adoption. |
 | Pair only in prompt; model supplied but effort omitted. | Both actual launch controls required, no inherited/default pair as planned or observed. |
-| Canonical profiles exist but host cannot override; full-history forbids overrides. | Unsupported; compact fresh supported launch if available, otherwise limitation/minimal safe direct work. No phantom downgrade. |
+| Canonical profiles exist but host cannot override. Full-history forbids overrides. | Use a compact fresh supported launch if available. Otherwise return required code work to Chief for an explicit exception. Do not claim a downgrade. |
 | Read-only role has workspace-write effective override. | Enforced permissions mismatch; obtain actual read-only boundary or report unmet gate. |
 | Supported Sol pair has authoritative reached quota; telemetry missing/failed. | Reached applicable limit blocks; unknown does not block. No nonexistent-candidate polling or unauthorized monitoring/purchases. |
 | Reviewer is planned Sol/high, but authoritative runtime metadata reports Luna/high. | Stop, preserve plan, count attempt, original review unmet; fresh route requires fresh work within budget. |

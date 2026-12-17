@@ -4,7 +4,7 @@
 
 Current package: **v0.12.1 — Quality First**.
 
-For substantial work, the selected Chief defines a failure test and hands off separable work once. Prefer Luna for mechanical work and Terra for bounded implementation. Use the [worker launcher](.agents/skills/cost-efficient-orchestration/host-model-routing.md#worker-launch) and one [usage receipt](.agents/skills/cost-efficient-orchestration/resource-receipt.md) with model-weighted Standard estimates. Keep quick fixes direct.
+Chief defines a failure test and hands each code implementation loop to a fitting writer. Prefer Luna for light discovery and Terra for frozen implementation. Use the [worker launcher](.agents/skills/cost-efficient-orchestration/host-model-routing.md#worker-launch) and one [usage receipt](.agents/skills/cost-efficient-orchestration/resource-receipt.md) with model-weighted Standard estimates. Run deterministic commands and fix non-code typos directly. Return an unsupported required launch to Chief for an explicit exception.
 
 ![BoundedFreedom research cover showing MRI anatomy, cortical networks, evidence verification, and human judgment](docs/assets/bounded-freedom-neuro-research-cover.png)
 

@@ -32,9 +32,9 @@ Chief binds evidence to actual scope and version, inspects a consequential slice
 
 Before non-review strong or frontier execution, start balanced when work is reversible/bounded, interfaces/evidence stable, acceptance observable, failure detectable before consequential use, and unresolved science/architecture stays with Chief. Keep mechanical volume fast; no model-share target or separate allowance consumption.
 
-Name the actual edit-test-repair owner for substantial implementation. Delegate a stable, substantial, verifiable unit when it saves context or time even if no parallel work exists. Coder owns narrow loops and Builder owns coupled integration. Advice alone is not implementation.
+Name one owner for each complete code implementation loop. The writer reproduces, edits, tests, repairs failures, reruns affected checks and returns compact evidence. Coder owns narrow loops and Builder owns coupled integration. Chief decomposes, decides and accepts. Luna and Astra do not own writing loops. Frontier consultations are strictly non-writing. Advice alone is not implementation.
 
-Run known commands and bounded fixes with an obvious local check directly when a handoff would duplicate the work. If implementation grows into a sustained loop, reassess at the next safe boundary. Document actual permission, context or capacity constraints for substantial direct exceptions. A failed command alone does not justify another worker.
+Run deterministic commands and fix non-code typos directly. Route code changes to a fitting writer, including straightforward fixes. If the required worker launch is unsupported, return the decision to Chief for an explicit exception. A failed command alone does not justify another worker.
 
 Ordinary repair stays with the fitting writer. Explicit ownership transfer requires artifact/worker-state inspection and [lifecycle controls](operations-and-lifecycle.md#worker-lifecycle). Where workers may author permitted patches and Chief applies them, distinguish author/applicator, preserve sandbox, and never bypass rejected writes or claim protected-source mutation. Apply and production-check the exact authored diff before acceptance.
 

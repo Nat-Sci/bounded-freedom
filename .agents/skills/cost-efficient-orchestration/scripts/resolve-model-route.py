@@ -87,6 +87,8 @@ def main():
         result["evidence"] = "supplied_cli_catalog"
 
     def finish(status, reason):
+        if status == "selected" and task["role"] in ("Coder", "Builder") and lane != "frontier":
+            result["implementation_loop"] = {"owner": "selected_worker", "return": "compact_evidence"}
         if status == "selected" and args.surface == "app-worker":
             result["launch"] = dict(agent_type=result["role"], model=result["model"],
                                     reasoning_effort=result["effort"], fork_turns="none")

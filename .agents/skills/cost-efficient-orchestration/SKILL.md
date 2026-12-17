@@ -1,6 +1,6 @@
 ---
 name: cost-efficient-orchestration
-description: Coordinate substantial repository or research work, worker routing, scientific risk, independent review and deployment. Routine checks and small local fixes can run directly.
+description: Coordinate repository and research work, worker routing, scientific risk, independent review and deployment. Routine checks and non-code typos can run directly.
 ---
 
 # Chief-first orchestration
@@ -9,8 +9,8 @@ The current session owns intent, unresolved decisions, routing, evidence and acc
 
 ## Choose the shortest sufficient path
 
-- **Direct.** Answer a focused question, run known checks or fix a small local issue with an obvious test. No planning ceremony, worker search or model catalog. Preserve the applicable checks and final usage receipt.
-- **Substantial.** Freeze scope, inputs and a failure test. Before bulk reads or an edit loop, hand off separable work once. Prefer Luna for mechanical discovery or edits, Terra for bounded traces, fixes or integration. Use the [launcher](host-model-routing.md#worker-launch). Chief decides from the receipt and checks gaps. Name the constraint if retaining eligible work.
+- **Direct.** Answer a focused question, run deterministic commands or fix a non-code typo. Preserve applicable checks and the final usage receipt.
+- **Implementation.** Freeze scope, inputs and a failure test for every code change. Give each loop to one Coder or Builder. The writer reproduces, edits, tests, repairs and reruns checks before one compact return. Return ordinary rejection to that writer. Prefer Luna for light discovery, Terra/medium for frozen implementation and Sol for interacting work. Chief decides and accepts. Use the [launcher](host-model-routing.md#worker-launch). If a required launch is unsupported, return the decision to Chief for an explicit exception.
 - **Risk gates.** Code, configuration, routing and executable changes require at least S1 behavior checks. Apply [scientific gates](scientific-risk.md) first. S2 adds a comparison, S3/S4 independent review, S4 human acceptance. No shortcut waives these gates.
 
 ## Dispatch only the needed rules

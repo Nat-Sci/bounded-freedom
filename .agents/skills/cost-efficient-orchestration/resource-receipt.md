@@ -8,6 +8,7 @@ For a single-turn substantive task, use [`--record-turn`](quality.md#local-compa
 
 - One row per observed runtime model/effort. Label roles and shared pairs, input, cached and uncached input, output, reasoning and total. Cache is part of input, reasoning part of output.
 - Report worker count, coverage (observed, partial or unknown), scope and gaps. Missing data is unknown, including launched workers with no usage. Plans and historical threads cannot establish current usage.
+- When token coverage is incomplete, the known-token subtotal sums known contributions by model/effort. Strict observed totals remain unknown where any selected contribution is missing. A missing subtotal field remains unknown. An observed zero remains zero. Cached input and reasoning output are included in their respective totals.
 - Separate wall time from overlapping active times. `pre-final-checkpoint` excludes the final reply and later events. `chief_usage_events` counts positive input deltas. Only independent call evidence can establish `chief_calls`.
 
 ## CLI workers

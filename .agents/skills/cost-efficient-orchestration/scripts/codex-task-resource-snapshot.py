@@ -162,6 +162,15 @@ def aggregate_tokens(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
     return result
 
 
+def known_token_subtotal(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
+    subtotal = {}
+    for field in (*TOKEN_FIELDS, "uncached_input_tokens"):
+        values = [int(row["known_tokens"][field]) for row in rows
+                  if row["known_tokens"][field] is not None]
+        subtotal[field] = sum(values) if values else None
+    return subtotal
+
+
 def format_optional_int(value: object) -> str:
     return "unknown" if value is None else format_int(int(value))
 
@@ -796,6 +805,13 @@ def format_text(rows: List[Dict[str, object]], wall_time_ms: Optional[int], stat
             f"output={format_optional_int(observed['output_tokens'])} "
             f"reasoning={format_optional_int(observed['reasoning_output_tokens'])}"
         )
+        if any(value is None for value in observed.values()):
+            subtotal = known_token_subtotal(rows)
+            lines.append("Known token subtotal (partial): " + " ".join(
+                f"{label}={format_optional_int(subtotal[field])}" for label, field in (
+                    ("total", "total_tokens"), ("input", "input_tokens"),
+                    ("cached", "cached_input_tokens"), ("uncached", "uncached_input_tokens"),
+                    ("output", "output_tokens"), ("reasoning", "reasoning_output_tokens"))))
     lines.append(
         "Source: local-codex-event-telemetry | Coverage: pre-final-checkpoint "
         "(final response and later telemetry are excluded)"
@@ -847,6 +863,10 @@ def format_json(rows: List[Dict[str, object]], wall_time_ms: Optional[int], stat
         "reference_cost": cost_summary(rows, status),
         "results": rows,
     }
+    if any(value is None for value in observed.values()) and any(
+        int(row.get("observed_token_turn_count") or 0) for row in rows
+    ):
+        payload["known_token_subtotal"] = known_token_subtotal(rows)
     if reason_lines:
         payload["reasons"] = reason_lines
     return json.dumps(payload, indent=2, sort_keys=True)
