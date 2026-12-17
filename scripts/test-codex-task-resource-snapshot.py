@@ -8,6 +8,7 @@ import importlib.util
 import os
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -697,6 +698,40 @@ class TaskResourceSnapshotTest(unittest.TestCase):
 
 
 class ReceiptContractTest(unittest.TestCase):
+    def test_single_turn_quality_uses_only_chief_deltas_and_keeps_receipt_on_error(self):
+        with tempfile.TemporaryDirectory() as root:
+            home = Path(root)
+            stamp = "2026-01-01T00:00:00Z"
+            write_rollout(home / "chief.jsonl", [
+                session_meta("chief", stamp), turn_context(stamp, "old"),
+                token_count(stamp, 200, 180, 10, 5, 210),
+                turn_context("2026-01-01T00:01:00Z", "new"),
+                token_count("2026-01-01T00:01:01Z", 300, 250, 11, 5, 311),
+                token_count("2026-01-01T00:01:02Z", 300, 250, 11, 5, 311),
+                {"type": "event_msg", "payload": {"type": "token_count", "info": None}},
+            ])
+            write_sqlite(home / "state_1.sqlite", "chief", "chief.jsonl", [])
+            env = dict(os.environ, HOME=root)
+            cohort = ["release", "S1", "0.12.0", "refreshed"]
+            cmd = [sys.executable, str(SCRIPT), "--thread-id", "chief", "--codex-home", root,
+                   "--now", "2026-01-01T00:01:30Z", "--workers", "0", "--record-turn", *cohort]
+            for expected, extra in (("recorded", {}), ("unchanged", {}), ("unconfirmed", {"elapsed_s": 3}),
+                                    ("unconfirmed", {"note": "secret"})):
+                record = json.dumps(dict(case=1, outcome="first", **extra))
+                result = subprocess.run(cmd, env=env, text=True, input=record, capture_output=True)
+                self.assertEqual(result.returncode, int(expected == "unconfirmed"), result.stderr)
+                self.assertNotIn("secret", result.stdout + result.stderr)
+                receipt = json.loads(result.stdout)
+                self.assertEqual(receipt["quality_record"], expected)
+                self.assertEqual(receipt["results"][0]["uncached_input_tokens"], 30)
+            report = json.loads(subprocess.check_output(
+                [sys.executable, str(SCRIPT.with_name("quality-summary.py")), "--summary", *cohort], env=env))
+            self.assertEqual(1, report["tasks"])
+            self.assertEqual(30, report["elapsed_s"]["median"])
+            self.assertEqual(30, report["uncached_input"]["median"])
+            self.assertEqual(1, report["chief_usage_events"]["median"])
+            self.assertIsNone(report["chief_calls"]["median"])
+
     def test_worker_confirmation_and_missing_host(self):
         home = mk_home()
         unknown = run_snapshot(home, "missing", "2026-01-01T00:10:00Z")

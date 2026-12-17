@@ -73,7 +73,7 @@ def contract(host, skills, roles, version):
         apply_lines.update(("create directory: Codex agents", f"policy state ok: v{version}",
                             f"install managed Codex policy state: v{version}",
                             "POLICY RELOAD REQUIRED: existing/open tasks do not adopt this deployment",
-                            "start or fork a new task before claiming current-policy routing or usage",
+                            "at a safe boundary run codex-runtime-metadata.sh --checkpoint for scoped adoption, or start a fresh task",
                             "policy deployment is unchanged; existing tasks retain their original instruction chain",
                             "role file installation does not verify live role launch or model selection"))
     if host in ("claude", "all"):

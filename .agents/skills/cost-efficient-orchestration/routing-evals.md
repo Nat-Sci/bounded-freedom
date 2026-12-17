@@ -75,6 +75,8 @@ For material routing changes, test representative decisions using the actual res
 | Builder unavailable with no child; untyped fallback starts for S3 review. | Diagnose secure profile loading; no unchanged retry. Fallback needs pair/permissions/independence/budget; untyped Terra does not satisfy consequential review. |
 | Personal installer status passes; claim existing projects route correctly. | Files only; real bounded outside-source launch plus configured/runtime match and permissions required. |
 | Policy update while tasks open, status current, application restarted. | Predating start stale, missing evidence unknown; neither status nor restart proves reload. Fresh task/fork verifies current policy. |
+| An old session has a running writer when the package changes. | Settle the writer first. Reconcile at the next checkpoint, retain the task and report refreshed scope separately. A different thread, lost context or redeployment needs a new read. |
+| Several fixed checks belong to one accepted unit. | Use one validator receipt. Reopen only failed or insufficient evidence. Count one outcome, keep missing usage unknown. |
 | Stale/unknown Chief launches post-deployment Sol child with runtime match. | Actual launch but mixed attribution, no parent-adoption proof. |
 | All-machine usage has no project filter. | Label host/machine scope, filter/cohort/deployment/launch evidence, internal auto-review, token coverage; counts are not consumption/cost. |
 | UI selection exists without runtime receipt; probe instead reports host current pair. | Keep provenance in the record when needed, UI separate/unknown runtime, or authoritative runtime source. Explicit continuation may plan observed pair, never recover original intent/backend/billing. |

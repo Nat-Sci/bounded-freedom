@@ -938,7 +938,7 @@ else
   echo "installation complete"
   if [ "$use_codex" -eq 1 ] && [ "$policy_state_changed" -eq 1 ]; then
     echo "POLICY RELOAD REQUIRED: existing/open tasks do not adopt this deployment"
-    echo "start or fork a new task before claiming current-policy routing or usage"
+    echo "at a safe boundary run codex-runtime-metadata.sh --checkpoint for scoped adoption, or start a fresh task"
   elif [ "$use_codex" -eq 1 ]; then
     echo "policy deployment is unchanged; existing tasks retain their original instruction chain"
   fi

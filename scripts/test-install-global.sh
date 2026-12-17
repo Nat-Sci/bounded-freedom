@@ -203,7 +203,7 @@ assert_contains "dry-run complete; no files were changed" "$test_root/dry-run.ou
 all_root="$test_root/all-hosts"
 "$installer" --host all --target-root "$all_root" --install > "$test_root/all-install.out"
 assert_contains "POLICY RELOAD REQUIRED: existing/open tasks do not adopt this deployment" "$test_root/all-install.out" "installation warns that existing tasks remain stale"
-assert_contains "start or fork a new task before claiming current-policy routing or usage" "$test_root/all-install.out" "installation gives an actionable current-policy boundary"
+assert_contains "codex-runtime-metadata.sh --checkpoint" "$test_root/all-install.out" "installation gives an actionable safe checkpoint"
 assert_contains "package_version=$package_version" "$all_root/.codex/bounded-freedom-policy.state" "installation records the managed policy version"
 assert_contains "policy_fingerprint=" "$all_root/.codex/bounded-freedom-policy.state" "installation records the managed policy fingerprint"
 # Reference checksum stream includes the routing registry and preserves order/hash semantics.
@@ -430,6 +430,10 @@ else
 fi
 CODEX_HOME="$test_root/runtime-missing" CODEX_THREAD_ID= CODEX_SESSION_ID= sh "$runtime_probe" > "$test_root/runtime-missing.out"
 assert_contains '"status":"unknown"' "$test_root/runtime-missing.out" "runtime probe fails closed without a thread identifier"
+if CODEX_HOME="$test_root/runtime-missing" CODEX_THREAD_ID= CODEX_SESSION_ID= sh "$runtime_probe" --checkpoint > "$test_root/no-task.out"; then
+  fail "missing task accepted a policy update"
+fi
+assert_contains '"checkpoint":"unverified"' "$test_root/no-task.out" "missing task cannot claim a refresh"
 if command -v sqlite3 >/dev/null 2>&1; then
   runtime_root="$test_root/runtime-metadata"
   mkdir -p "$runtime_root"
@@ -460,6 +464,35 @@ SQL
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID='11111111-1111-1111-1111-111111111111' sh "$installed_runtime_probe" > "$test_root/runtime-installed-stale.out"
   assert_file_unchanged "$test_root/runtime-chief.out" "$test_root/runtime-installed-stale.out" "installed Skill symlink reports pre-deployment stale task"
   assert_contains '"policy_evidence":"managed-install-marker+task-start"' "$test_root/runtime-installed-stale.out" "installed stale task retains task-start provenance"
+  checkpoint_probe() {
+    CODEX_HOME="$runtime_root" CODEX_THREAD_ID="$1" sh "$installed_runtime_probe" --checkpoint "${2:-}"
+  }
+  old_task=11111111-1111-1111-1111-111111111111
+  assert_contains 'run --checkpoint' "$test_root/runtime-chief.out" "legacy callers can discover the checkpoint"
+  cp "$runtime_root/bounded-freedom-policy.state" "$test_root/marker-before"
+  checkpoint_probe "$old_task" > "$test_root/checkpoint"
+  assert_contains '"checkpoint":"read_and_reconcile"' "$test_root/checkpoint" "old session receives the current entry"
+  assert_contains '"policy_freshness":"stale"' "$test_root/checkpoint" "reading does not claim host reload"
+  assert_not_contains "$old_task" "$test_root/checkpoint" "checkpoint does not publish the task identifier"
+  tail -n +3 "$test_root/checkpoint" > "$test_root/checkpoint-rules"
+  cat "$repo_root/install/global-agents.md" "$orchestration_skill" > "$test_root/expected-rules"
+  assert_file_unchanged "$test_root/expected-rules" "$test_root/checkpoint-rules" "checkpoint supplies the actual managed rules and dispatcher"
+  key=$(sed -n '1s/.*"checkpoint_key":"\([0-9a-f]*\)".*/\1/p' "$test_root/checkpoint")
+  checkpoint_probe "$old_task" "$key" > "$test_root/ack"
+  assert_contains '"checkpoint":"ack_matched"' "$test_root/ack" "same-session acknowledgement saves a reread"
+  assert_not_contains 'BoundedFreedom bootstrap' "$test_root/ack" "acknowledged checkpoint is compact"
+  checkpoint_probe 33333333-3333-3333-3333-333333333333 > "$test_root/fresh"
+  assert_file_unchanged "$test_root/runtime-current.out" "$test_root/fresh" "fresh session needs no reload"
+  checkpoint_probe 22222222-2222-2222-2222-222222222222 > "$test_root/tied"
+  assert_contains '"checkpoint":"read_and_reconcile"' "$test_root/tied" "same-second deployment cannot prove task freshness"
+  assert_file_unchanged "$test_root/marker-before" "$runtime_root/bounded-freedom-policy.state" "checkpoint never mutates the deployment marker"
+  sed 's/installed_at_epoch=2/installed_at_epoch=5/' "$test_root/marker-before" > "$runtime_root/bounded-freedom-policy.state"
+  checkpoint_probe "$old_task" "$key" > "$test_root/redeploy"
+  assert_contains '"checkpoint":"read_and_reconcile"' "$test_root/redeploy" "redeployment invalidates prior acknowledgement"
+  other_key=$(sed -n '1s/.*"checkpoint_key":"\([0-9a-f]*\)".*/\1/p' "$test_root/redeploy")
+  checkpoint_probe 33333333-3333-3333-3333-333333333333 "$other_key" > "$test_root/other-task"
+  assert_contains '"checkpoint":"read_and_reconcile"' "$test_root/other-task" "acknowledgements cannot migrate between sessions"
+  cp "$test_root/marker-before" "$runtime_root/bounded-freedom-policy.state"
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID='11111111-1111-1111-1111-111111111111' sh "$runtime_probe" --children > "$test_root/runtime-child.out"
   assert_contains '"scope":"child","role":"Coder","model":"historical-test-model","reasoning_effort":"medium","lifecycle":"open"' "$test_root/runtime-child.out" "runtime probe preserves a historical host-recorded child pair"
   invoking_thread='22222222-2222-2222-2222-222222222222'
@@ -520,6 +553,11 @@ SQL
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID='33333333-3333-3333-3333-333333333333' sh "$runtime_probe" > "$test_root/runtime-source-drift.out"
   assert_contains '"policy_freshness":"stale"' "$test_root/runtime-source-drift.out" "post-deployment task with source drift is stale"
   assert_contains '"policy_evidence":"managed-install-marker+source-mismatch"' "$test_root/runtime-source-drift.out" "source drift retains distinct freshness provenance"
+  if checkpoint_probe "$old_task" "$key" > "$test_root/checkpoint-drift"; then
+    fail "source drift must block checkpoint adoption"
+  fi
+  assert_contains '"checkpoint":"unverified"' "$test_root/checkpoint-drift" "old acknowledgement cannot mask changed source"
+  assert_not_contains 'BoundedFreedom bootstrap' "$test_root/checkpoint-drift" "no unverified instructions are supplied"
   CODEX_HOME="$runtime_root" CODEX_THREAD_ID='33333333-3333-3333-3333-333333333333' sh "$installed_runtime_probe" > "$test_root/runtime-installed-drift.out"
   assert_file_unchanged "$test_root/runtime-source-drift.out" "$test_root/runtime-installed-drift.out" "installed Skill symlink detects genuine source mismatch"
   assert_not_contains "$runtime_root" "$test_root/runtime-installed-drift.out" "installed probe output omits private state path"

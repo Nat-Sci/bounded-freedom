@@ -3,9 +3,11 @@
 set -eu
 
 scope=chief
+checkpoint=0
+ack=
 
 usage() {
-  echo "usage: codex-runtime-metadata.sh [--children | --expect-pair MODEL/EFFORT]" >&2
+  echo "usage: codex-runtime-metadata.sh [--checkpoint [ACK] | --children | --expect-pair MODEL/EFFORT]" >&2
   exit 2
 }
 
@@ -13,7 +15,11 @@ valid_effort() {
   case "$1" in none|minimal|low|medium|high|xhigh|max|ultra|persistent) return 0 ;; *) return 1 ;; esac
 }
 
-if [ "$#" -eq 1 ] && [ "$1" = "--children" ]; then
+if [ "$#" -ge 1 ] && [ "$1" = "--checkpoint" ]; then
+  [ "$#" -le 2 ] || usage
+  checkpoint=1
+  ack=${2:-}
+elif [ "$#" -eq 1 ] && [ "$1" = "--children" ]; then
   scope=children
 elif [ "$#" -eq 2 ] && [ "$1" = "--expect-pair" ]; then
   scope=current-thread
@@ -29,6 +35,10 @@ fi
 unknown() {
   pair_field=
   exit_status=0
+  if [ "$checkpoint" = 1 ]; then
+    pair_field=',"checkpoint":"unverified"'
+    exit_status=1
+  fi
   if [ "$scope" = current-thread ]; then
     pair_field=',"pair_check":"unknown"'
     exit_status=1
@@ -112,6 +122,19 @@ if [ "$scope" != "children" ]; then
     if [ -n "$script_repo_root" ] && [ -f "$script_repo_root/VERSION" ]; then
       source_version=$(sed -n '1p' "$script_repo_root/VERSION")
     fi
+    # Capture the entry before verifying the source. Never send changed or
+    # unverified instructions, or edit the host's task/deployment metadata.
+    entry= key=
+    # At one-second resolution a tie cannot establish which event came first.
+    if [ "$checkpoint" = 1 ] && [ "$thread_created_at" -le "$policy_installed_at" ]; then
+      # An opaque replay guard for a caller's local acknowledgement, never
+      # proof that Codex reloaded its instruction chain. Fail open to rereading.
+      key=$(printf '%s\n' "$thread_id" "$thread_created_at" "$policy_installed_at" "$installed_fingerprint" |
+        python3 -I -c 'import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:24])' 2>/dev/null) || key=
+      if [ -z "$key" ] || [ "$ack" != "$key" ]; then
+        entry=$(cat "$script_repo_root/install/global-agents.md" "$script_directory/../SKILL.md" 2>/dev/null) || entry=
+      fi
+    fi
     source_fingerprint=
     if [ -n "$script_repo_root" ]; then
       source_fingerprint=$(compute_policy_fingerprint "$script_repo_root" 2>/dev/null) || source_fingerprint=
@@ -122,7 +145,7 @@ if [ "$scope" != "children" ]; then
       || [ "$installed_fingerprint" != "$source_fingerprint" ]; then
       policy_freshness=stale
       policy_evidence=managed-install-marker+source-mismatch
-    elif [ "$thread_created_at" -ge "$policy_installed_at" ]; then
+    elif [ "$thread_created_at" -gt "$policy_installed_at" ]; then
       policy_freshness=current
     else
       policy_freshness=stale
@@ -131,6 +154,24 @@ if [ "$scope" != "children" ]; then
 
   pair_field=
   exit_status=0
+  if [ "$scope" = chief ]; then
+    case "$policy_freshness/$policy_evidence" in
+      current/*) pair_field=',"checkpoint":"current"' ;;
+      stale/managed-install-marker+task-start)
+        if [ "$checkpoint" = 0 ]; then
+          pair_field=',"checkpoint":"run --checkpoint at the next safe boundary"'
+        elif [ -n "$key" ] && [ "$ack" = "$key" ]; then
+          pair_field=',"checkpoint":"ack_matched"'
+        elif [ -n "$entry" ]; then
+          pair_field=',"checkpoint":"read_and_reconcile","checkpoint_key":"'"$key"'"'
+        else
+          pair_field=',"checkpoint":"unverified"'
+          exit_status=1
+        fi ;;
+      *) pair_field=',"checkpoint":"unverified"'
+         exit_status=$checkpoint ;;
+    esac
+  fi
   if [ "$scope" = current-thread ]; then
     if [ "$model" = "$expected_model" ] && [ "$effort" = "$expected_effort" ]; then
       pair_field=',"pair_check":"match"'
@@ -140,6 +181,9 @@ if [ "$scope" != "children" ]; then
     fi
   fi
   printf '{"status":"observed","scope":"%s","model":"%s","reasoning_effort":"%s","metadata_source":"runtime","policy_freshness":"%s","policy_version":"%s","policy_evidence":"%s"%s}\n' "$scope" "$model" "$effort" "$policy_freshness" "$policy_version" "$policy_evidence" "$pair_field"
+  if [ "$checkpoint" = 1 ] && [ "$exit_status" = 0 ] && [ -n "${entry:-}" ]; then
+    printf '\n%s\n' "$entry"
+  fi
   exit "$exit_status"
 fi
 

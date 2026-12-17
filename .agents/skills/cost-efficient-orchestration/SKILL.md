@@ -10,7 +10,7 @@ The current session owns intent, unresolved decisions, routing, evidence and acc
 ## Choose the shortest sufficient path
 
 - **Direct.** Answer a focused question, run known checks or fix a small local issue with an obvious test. No planning ceremony, worker search or model catalog. Preserve the applicable checks and final usage receipt.
-- **Substantial.** Freeze the goal, limits, owner, inputs and acceptance check. Name a plausible false success and the smallest test that could expose it. Reuse sound evidence. Delegate before duplicating separable work when it saves effort or needs independence. Scout discovers, Coder edits, Builder integrates. Close one method before switching.
+- **Substantial.** Freeze the goal, limits, owner, inputs and a check that can expose a plausible failure. Before opening more files, assign each separable unit once. A tool runs fixed checks, Scout finds facts, Coder edits and tests, Builder integrates, Reviewer challenges. Chief decides and inspects gaps. Keep a small direct check direct.
 - **Risk gates.** Code, configuration, routing and executable changes require at least S1 behavior checks. Apply [scientific gates](scientific-risk.md) first. S2 adds a comparison, S3/S4 independent review, S4 human acceptance. No shortcut waives these gates.
 
 ## Dispatch only the needed rules
@@ -19,16 +19,16 @@ The current session owns intent, unresolved decisions, routing, evidence and acc
 - New chat or primary model → [single-Chief protocol](host-model-routing.md#single-chief-cross-entry). Otherwise continue here.
 - Multi-phase implementation → [phase control](hierarchical-routing.md). Resume, retry, external changes or handoff → [lifecycle](operations-and-lifecycle.md). Never retry an ambiguous mutation. Seal accepted milestones with compact evidence.
 - Research → [lineage](research-lineage.md). Review or outcome comparison → [quality checks](quality.md). Policy tests → [routing cases](routing-evals.md). Markdown math → [verify rendering](../../../docs/markdown-math.md#verify-the-render-and-copy).
-- Group fixed reads, calculations, waiting and checks into [one terminal receipt](operations-and-lifecycle.md#one-terminal-receipt). Use [paired timings and runtime](timing-runtime.md), [deployment](../../../scripts/deploy-verify.py) or [staged release](../../../README.md#staged-package-release) only for the corresponding task. Act only within authorization. Recheck affected evidence when inputs change.
+- Group verification and waiting into [one terminal receipt](operations-and-lifecycle.md#one-terminal-receipt). Prefer the project's validator, [timing](timing-runtime.md), [deployment](../../../scripts/deploy-verify.py) or [release](../../../README.md#staged-package-release). Reopen only failed, missing or invalidated evidence.
 
 ## One visible start receipt
 
-For substantial work give one concise `CHIEF DECISION / ROUTE START` with goal, risk, owner, runtime model/effort, policy freshness and check. Probe once on Codex with [runtime metadata](scripts/codex-runtime-metadata.sh). Mark unverified values unknown. For delegation, mismatches or audit requests retain planned lane/model/effort, observed pair, metadata source, freshness and evidence in the ticket or record. Include roster, writer, attempt budget and ready units there. Configuration and UI selection cannot prove runtime. Installing files does not reload sessions.
+At substantial start or safe resumption after an update, run the Codex [runtime probe](scripts/codex-runtime-metadata.sh) with `--checkpoint` once. If this entry arrived from that probe, use its receipt. Follow the [refresh rules](operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) on an old session. Give one `CHIEF DECISION / ROUTE START` with goal, risk, owner, observed model/effort, freshness and check. Mark missing evidence unknown. Keep planned versus observed routes, permissions, roster, writer and attempt budget in the ticket.
 
 Report material changes via `ROUTE CHANGE`. Close routed work with `ROUTE END` covering actual owners, decision, evidence and gaps. Distinguish tests passing from acceptance. Keep local identities, paths and raw histories private.
 
 ## Pre-final resource receipt
 
-After any tool or worker activity, including status, follow the [resource receipt contract](resource-receipt.md). On Codex run its adapter last. End with one `TASK RESOURCE SNAPSHOT` at the pre-final checkpoint, excluding the final reply and later events. Pure text alone needs none.
+For substantial tasks [record one anonymous outcome](quality.md#local-comparison) where permitted. After tools or workers, including status, run the [resource adapter](resource-receipt.md) last on Codex. End with one `TASK RESOURCE SNAPSHOT` at the pre-final checkpoint. Pure text needs none.
 
 [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

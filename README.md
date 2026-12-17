@@ -2,7 +2,7 @@
 
 > **Boundaries turn capability into reliable action.**
 
-Current package: **v0.11.0 — Quality First**.
+Current package: **v0.12.0 — Quality First**.
 
 For substantial work, name one plausible way a result could look correct while the claim is false. Choose the smallest check that could expose it. Keep quick fixes quick. Preserve the selected Chief, four role slots and eight Skill entries.
 
@@ -125,7 +125,9 @@ A green build checks execution. Test the behavior that matters, including an exa
 
 Use the [routing matrix](.agents/skills/cost-efficient-orchestration/host-model-routing.md#canonical-task-kind-matrix) for delegated work. Ordinary review stays at Sol/high. A justified method or counterexample review can use Sol/max in that same slot. Escalate to Astra only for a documented integration conflict. Preserve mandatory independent review and human acceptance.
 
-[Compare outcomes](.agents/skills/cost-efficient-orchestration/quality.md) on comparable tasks with unchanged acceptance criteria. Use the optional local summary for first-pass acceptance, rework, confirmed reviewer findings, recurrence, evidence, effort and cost. Keep routine answers free of scorecards.
+[Record outcomes](.agents/skills/cost-efficient-orchestration/quality.md#local-comparison) once per substantial task when permitted. The final Codex receipt can also save the anonymous observation locally. Compare like tasks by version and adoption, including first-pass acceptance, rework, confirmed findings, evidence and seven-day recurrence. Keep routine answers free of scorecards.
+
+Give one owner each separable search, edit or review. Let a project validator or the [batch helper](.agents/skills/cost-efficient-orchestration/operations-and-lifecycle.md#one-terminal-receipt) handle fixed checks and waiting. Chief reads one result and reopens only missing, failed or changed evidence.
 
 ## Seal milestones: turn history into reusable assets
 
@@ -249,7 +251,13 @@ unchanged, already-reviewed S1 deployment needs no mandatory Reviewer or model
 smoke cycle; changed launch behavior or unknown discovery may need a separately
 scoped fresh-context live-route check. S3/S4 review gates still apply.
 
-> **Policy reload required after an update.** Installed files do not reload open tasks. Start/fork a new task after deployment; [freshness/cohort rules](.agents/skills/cost-efficient-orchestration/operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) distinguish current, stale, unknown, and mixed usage.
+> **Open tasks keep their original host instructions.** At the next safe boundary, run the checkpoint below in that session. A window that still follows old instructions may need one explicit request to do this. Keep the task and context. Never interrupt running work to refresh.
+
+```sh
+sh "$HOME/.agents/skills/cost-efficient-orchestration/scripts/codex-runtime-metadata.sh" --checkpoint
+```
+
+For `read_and_reconcile`, read the supplied rules and reconcile the active method before reporting `host=stale / phase=refreshed`. Reuse the acknowledgement only in the same retained context. [Checkpoint rules](.agents/skills/cost-efficient-orchestration/operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) distinguish a scoped refresh from a fresh task or host reload. Unverified deployments cannot supply refresh instructions.
 
 If `codex doctor` reports that HTTPS works but the Responses WebSocket times out while macOS has an active manual HTTP(S) proxy, preview and then import that proxy into a marked Codex `.env` block:
 

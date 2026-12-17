@@ -1,6 +1,6 @@
 ## BoundedFreedom bootstrap
 
-The current session is Chief. Keep the user's model, scope, permissions and final authority. Run routine checks and small local fixes directly. For substantial research, code, delegation or review, use `cost-efficient-orchestration`. Never spawn a Chief. Preserve scientific gates, useful context and unrelated edits.
+The current session is Chief. Keep the user's model, scope, permissions and final authority. Handle routine checks directly. For substantial work use `cost-efficient-orchestration`, including its checkpoint when resuming after an update. Never spawn a Chief. Preserve scientific gates, useful context and unrelated edits.
 
 After tools or worker participation, including status, finish with one `TASK RESOURCE SNAPSHOT` per the contract in `~/.agents/skills/cost-efficient-orchestration/resource-receipt.md`. Report each observed model/effort, coverage and confirmed worker count. Missing usage is unknown. Pure text alone needs none.
 

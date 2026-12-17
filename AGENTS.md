@@ -1,6 +1,6 @@
 # BoundedFreedom repository contract
 
-Keep this session as Chief. Use the [dispatcher](.agents/skills/cost-efficient-orchestration/SKILL.md) for substantial work. Read [CONSTITUTION.md](CONSTITUTION.md) before changing scientific or execution contracts. Code, configuration, routing and executable workflow changes are at least S1. Follow the [Markdown math standard](docs/markdown-math.md) when formulas are present.
+Keep this session as Chief. Use the [dispatcher](.agents/skills/cost-efficient-orchestration/SKILL.md) for substantial work and its checkpoint on resumption after updates. Read [CONSTITUTION.md](CONSTITUTION.md) before changing scientific or execution contracts. Code, configuration, routing and executable workflow changes are at least S1. Follow the [Markdown math standard](docs/markdown-math.md) when formulas are present.
 
 After any tools or worker participation, including status, end with one [TASK RESOURCE SNAPSHOT](.agents/skills/cost-efficient-orchestration/resource-receipt.md). Use `worker=0` only if confirmed. Missing usage is unknown.
 

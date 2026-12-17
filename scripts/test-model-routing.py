@@ -342,24 +342,60 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assertIn(f"Current package: **v{version} ", (ROOT / "README.md").read_text())
 
 
+class BatchChecks(unittest.TestCase):
+    def test_one_receipt_stop_on_failure_and_validate_before_launch(self):
+        with tempfile.TemporaryDirectory() as root:
+            script = RESOLVER.with_name("check-batch.py")
+            def check(rows, status):
+                p = subprocess.run([sys.executable, str(script)], cwd=root, text=True,
+                                   capture_output=True, input=json.dumps(rows), timeout=10)
+                self.assertEqual(p.returncode, int(status != "READY"))
+                self.assertEqual(p.stderr, "")
+                self.assertNotIn("private-sentinel", p.stdout)
+                self.assertEqual(1, len(p.stdout.splitlines()))
+                data = json.loads(p.stdout)
+                self.assertEqual(status, data["status"])
+                return data
+
+            ok = [sys.executable, "-c", "print('private-sentinel')"]
+            fail = [sys.executable, "-c", "raise SystemExit(4)"]
+            later = [sys.executable, "-c", "open('unexpected', 'w').close()"]
+            self.assertEqual(2, check([ok, ok], "READY")["passed"])
+            self.assertEqual(2, check([ok, fail, later], "REPAIR")["check"])
+            for rows in ([], [later, "invalid"], [later, ["bad\0arg"]], [["no-private-sentinel"], later]):
+                check(rows, "DECISION")
+            self.assertFalse((Path(root) / "unexpected").exists())
+
+
 class QualitySummaryTests(unittest.TestCase):
-    def report(self, rows, valid=True):
-        run = subprocess.run([sys.executable, str(RESOLVER.with_name("quality-summary.py"))],
+    COHORT = ("code-edit", "S1", "0.11.0", "current")
+
+    def setUp(self):
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        self.home = Path(home.name)
+        self.store = self.home / ".bounded-freedom"
+
+    def report(self, rows=None, *args, valid=True):
+        run = subprocess.run([sys.executable, str(RESOLVER.with_name("quality-summary.py")), *args],
                              input=json.dumps(rows) if not isinstance(rows, str) else rows,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, timeout=10, env=dict(os.environ, HOME=str(self.home)))
         self.assertEqual(0 if valid else 1, run.returncode, run.stderr)
         self.assertEqual("", run.stderr)
         self.assertEqual(1, len(run.stdout.splitlines()))
-        return json.loads(run.stdout)
+        result = json.loads(run.stdout)
+        if not valid:
+            self.assertEqual({"error": "invalid_cohort"}, result)
+        return result
 
     def test_independent_denominators_and_followup(self):
         result = self.report([
             dict(case=1, outcome="first", review="clear", rework=False, days=7, recurred=True,
-                 evidence=[2, 2], chief_calls=4, cost=1),
+                 evidence=[2, 2], chief_calls=4, cost=1, uncached_input=100, chief_usage_events=2),
             dict(case=2, outcome="later", review="finding", rework=True, days=6, recurred=False,
-                 evidence=[1, 2], chief_calls=6, cost=3),
+                 evidence=[1, 2], chief_calls=6, cost=3, uncached_input=0),
             dict(case=3, outcome="rejected", review="pending", evidence=[0, 1], cost=2),
-            dict(case=4, outcome="pending", chief_calls=80, cost=0)])
+            dict(case=4, outcome="pending", chief_calls=80, cost=0, uncached_input=500, chief_usage_events=4)])
         self.assertEqual(1 / 3, result["first_pass"]["rate"])
         self.assertEqual(0.5, result["same_defect_rework"]["rate"])
         self.assertEqual(0.5, result["review_with_finding"]["rate"])
@@ -368,6 +404,8 @@ class QualitySummaryTests(unittest.TestCase):
         self.assertEqual(3 / 5, result["required_evidence"]["rate"])
         self.assertEqual(1, result["accepted_with_known_gaps"])
         self.assertEqual(5, result["chief_calls"]["median"])
+        self.assertEqual({"observed": 2, "median": 50}, result["uncached_input"])
+        self.assertEqual({"observed": 1, "median": 2}, result["chief_usage_events"])
         self.assertIsNone(result["cost_per_acceptance"])
 
     def test_cost_needs_all_resolved_attempts_and_unknown_is_not_zero(self):
@@ -384,9 +422,100 @@ class QualitySummaryTests(unittest.TestCase):
         row = dict(case=1, outcome="first")
         for other in ([], [row, row], [dict(row, rework=True)], [dict(row, cost=float("nan"))],
                       [dict(row, evidence=[2, 1])], [dict(row, case=True)],
+                      [dict(row, uncached_input=-1)], [dict(row, uncached_input=7.0)],
+                      [dict(row, chief_usage_events=True)],
                       [dict(row, notes="private-sentinel")], '{"case":1,"case":2}'):
             with self.subTest(rows=other):
-                self.assertEqual({"error": "invalid_cohort"}, self.report(other, valid=False))
+                self.report(other, valid=False)
+
+    def test_persistent_cohorts_isolate_and_preserve_records(self):
+        row = dict(case=1, outcome="first", evidence=[1, 1], uncached_input=200, chief_usage_events=2)
+        self.assertEqual(0, self.report(None, "--summary", *self.COHORT)["tasks"])
+        self.assertFalse(self.store.exists())
+        self.assertEqual({"status": "recorded"}, self.report(row, "--record", *self.COHORT))
+        original, = self.store.glob("*.json")
+        self.assertEqual(0o700, self.store.stat().st_mode & 0o777)
+        self.assertEqual(0o600, original.stat().st_mode & 0o777)
+        data = original.read_bytes()
+        self.assertEqual({"status": "unchanged"}, self.report(row, "--record", *self.COHORT))
+        self.report(dict(row, uncached_input=300), "--record", *self.COHORT, valid=False)
+        self.assertEqual(data, original.read_bytes())
+        other = ("research", "S3", "0.12.0", "mixed")
+        self.report(dict(case=1, outcome="pending"), "--record", *other)
+        summary = self.report("ignored stdin", "--summary", *self.COHORT)
+        self.assertEqual(self.report([row]), summary)
+        self.assertEqual(0, self.report(None, "--summary", *other)["accepted"])
+        groups = self.report(None, "--summary")["cohorts"]
+        self.assertEqual({self.COHORT, other}, {tuple(row["group"]) for row in groups})
+        self.assertNotIn('"case"', json.dumps(groups))
+        self.assertEqual([0, 1], sorted(row["accepted"] for row in groups))
+
+    def test_follow_up_preserves_finalized_observations_and_original_replay(self):
+        row = dict(case=1, outcome="later", days=1)
+        self.report(row, "--record", *self.COHORT)
+        self.report(dict(case=2, outcome="rejected"), "--record", *self.COHORT)
+        for payload in (dict(case=2, days=7, recurred=False), dict(case=3, days=7, recurred=False),
+                        dict(case=1, days=2, recurred=None), dict(case=1, days=0, recurred=False),
+                        dict(case=1, days=True, recurred=False),
+                        dict(case=1, days=6, recurred=False, notes="private-sentinel")):
+            self.report(payload, "--follow-up", *self.COHORT, valid=False)
+        early = dict(case=1, days=6, recurred=True)
+        self.assertEqual({"status": "updated"}, self.report(early, "--follow-up", *self.COHORT))
+        self.assertEqual(0, self.report(None, "--summary", *self.COHORT)["recurrence_7d"]["eligible"])
+        self.report(dict(early, days=7, recurred=False), "--follow-up", *self.COHORT, valid=False)
+        final = dict(early, days=7)
+        self.assertEqual({"status": "updated"}, self.report(final, "--follow-up", *self.COHORT))
+        self.assertEqual({"status": "unchanged"}, self.report(final, "--follow-up", *self.COHORT))
+        self.report(early, "--follow-up", *self.COHORT, valid=False)
+        self.assertEqual({"status": "unchanged"}, self.report(row, "--record", *self.COHORT))
+        stable = dict(case=4, outcome="first", days=7, recurred=False)
+        self.report(stable, "--record", *self.COHORT)
+        self.report(dict(case=4, days=8, recurred=True), "--follow-up", *self.COHORT, valid=False)
+        self.assertEqual(0.5, self.report(None, "--summary", *self.COHORT)["recurrence_7d"]["rate"])
+
+    def test_private_store_rejects_unsafe_paths_and_invalid_inputs(self):
+        row = dict(case=1, outcome="first")
+        for cohort in (("private-sentinel", *self.COHORT[1:]), ("code-edit", "S0", *self.COHORT[2:]),
+                       (*self.COHORT[:2], "../private-sentinel", "mixed"),
+                       (*self.COHORT[:3], "private-sentinel")):
+            self.report(row, "--record", *cohort, valid=False)
+        self.report(dict(row, notes="private-sentinel"), "--record", *self.COHORT, valid=False)
+        self.report('{"case":1,"case":2,"outcome":"first"}', "--record", *self.COHORT, valid=False)
+        self.assertFalse(self.store.exists())
+        outside = self.home / "private-sentinel"
+        outside.mkdir(mode=0o700)
+        self.store.symlink_to(outside, target_is_directory=True)
+        self.report(row, "--record", *self.COHORT, valid=False)
+        self.assertEqual([], list(outside.iterdir()))
+        self.store.unlink()
+        self.store.mkdir(mode=0o755)
+        self.report(row, "--record", *self.COHORT, valid=False)
+        self.store.chmod(0o700)
+        self.report(row, "--record", *self.COHORT)
+        store_file, = self.store.glob("*.json")
+        original = store_file.read_bytes()
+        target = outside / "data"
+        target.write_bytes(original)
+        target.chmod(0o600)
+        store_file.unlink()
+        for link in (store_file.symlink_to, lambda source: os.link(source, store_file)):
+            link(target)
+            self.report(dict(row, case=2), "--record", *self.COHORT, valid=False)
+            self.assertEqual(original, target.read_bytes())
+            store_file.unlink()
+        store_file.write_text('{"private-sentinel":true}')
+        store_file.chmod(0o600)
+        self.report(dict(row, case=2), "--record", *self.COHORT, valid=False)
+        self.assertEqual('{"private-sentinel":true}', store_file.read_text())
+
+    def test_concurrent_recorders_commit_each_case_once(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        rows = [dict(case=case, outcome="first") for case in (1, 1, 2, 3, 4, 5, 6, 7)]
+        with ThreadPoolExecutor(max_workers=len(rows)) as workers:
+            results = list(workers.map(lambda row: self.report(row, "--record", *self.COHORT), rows))
+        self.assertEqual(1, results.count({"status": "unchanged"}))
+        self.assertEqual(7, self.report(None, "--summary", *self.COHORT)["tasks"])
 
 
 class MarkdownSourceChecks(unittest.TestCase):

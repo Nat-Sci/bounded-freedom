@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import os
 import re
+import runpy
 import sqlite3
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
@@ -40,6 +41,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--thread-id", dest="thread_id", default=None, help="Chief thread identifier.")
     parser.add_argument("--workers", type=nonnegative_int, default=None,
                         help="Independently confirmed number of actual workers this turn.")
+    parser.add_argument("--record-turn", nargs=4, metavar=("KIND", "RISK", "VERSION", "ADOPTION"),
+                        help="Record one single-turn task from anonymous outcome JSON on stdin.")
     parser.add_argument(
         "--now",
         default=None,
@@ -312,6 +315,7 @@ def parse_rollout_turns(
             "uncached": 0,
             "uncached_seen": False,
             "uncached_valid": True,
+            "usage_events": 0,
         }
         for turn_id in selected_turns
     }
@@ -449,6 +453,9 @@ def parse_rollout_turns(
             state["uncached_seen"] = True
             if valid:
                 state["uncached"] += input_delta - cached_delta
+                # Count distinct positive input deltas, never quota heartbeats or
+                # repeated cumulative totals. These are not verified model calls.
+                state["usage_events"] += int(input_delta > 0)
             else:
                 state["uncached_valid"] = False
         previous_pair_valid = pair_valid
@@ -479,6 +486,7 @@ def parse_rollout_turns(
                           for field, value in state["added"].items()},
                 "worker_id": thread_id if is_child else None,
                 "uncached_input_tokens": state["uncached"] if state["uncached_seen"] and state["uncached_valid"] else None,
+                "usage_events": state["usage_events"] if state["uncached_seen"] and state["uncached_valid"] else None,
             }
         )
     return parsed
@@ -559,6 +567,11 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
     except OSError:
         add_reason(reasons, "chief rollout unreadable")
         return "unknown", now_ms - latest_turn_start_ms, [], reasons
+
+    # Preserve the Chief before workers with the same model/effort are grouped.
+    if worker_observation is not None and len(selected_turns) == 1:
+        worker_observation["uncached_input"] = selected_turns[0]["uncached_input_tokens"]
+        worker_observation["chief_usage_events"] = selected_turns[0]["usage_events"]
 
     for child in children:
         child_id = child.get("id")
@@ -778,64 +791,43 @@ def format_json(rows: List[Dict[str, object]], wall_time_ms: Optional[int], stat
 def main() -> int:
     args = parse_args()
     codex_home = resolve_codex_home(args.codex_home)
-    if codex_home is None:
-        reasons = ["codex home unavailable"]
-        if args.workers:
-            add_reason(reasons, "confirmed worker usage coverage unknown")
-        output = (
-            format_text([], None, "unknown", reasons, args.workers)
-            if args.format == "text"
-            else format_json([], None, "unknown", reasons, args.workers)
-        )
-        print(output)
-        return 0
-
-    thread_id = (
-        args.thread_id
-        or os.environ.get("CODEX_THREAD_ID")
-        or os.environ.get("CODEX_SESSION_ID")
-    )
-    if not thread_id:
-        reasons = ["thread id unavailable"]
-        if args.workers:
-            add_reason(reasons, "confirmed worker usage coverage unknown")
-        output = (
-            format_text([], None, "unknown", reasons, args.workers)
-            if args.format == "text"
-            else format_json([], None, "unknown", reasons, args.workers)
-        )
-        print(output)
-        return 0
-
+    thread_id = args.thread_id or os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
     now = parse_utc_timestamp(args.now) if args.now else dt.datetime.now(tz=UTC)
-    if now is None:
-        reasons = ["invalid --now timestamp"]
+    observation = {}
+    if codex_home is None or not thread_id or now is None:
+        status, wall_time_ms, rows = "unknown", None, []
+        reasons = ["codex home unavailable" if codex_home is None else
+                   "thread id unavailable" if not thread_id else "invalid --now timestamp"]
         if args.workers:
             add_reason(reasons, "confirmed worker usage coverage unknown")
-        output = (
-            format_text([], None, "unknown", reasons, args.workers)
-            if args.format == "text"
-            else format_json([], None, "unknown", reasons, args.workers)
-        )
-        print(output)
-        return 0
+    else:
+        status, wall_time_ms, rows, reasons = snapshot(codex_home, thread_id, now, observation)
+        if args.workers is None:
+            add_reason(reasons, "current-turn worker count not independently confirmed")
+        elif args.workers != observation.get("count", 0):
+            add_reason(reasons, "confirmed worker count differs from native telemetry; worker usage coverage unknown")
+        if status == "observed" and args.workers != observation.get("count", 0):
+            status = "partial"
 
-    worker_observation = {}
-    status, wall_time_ms, rows, reasons = snapshot(codex_home, thread_id, now, worker_observation)
-    observed_workers = worker_observation.get("count", 0)
-    if args.workers is None:
-        add_reason(reasons, "current-turn worker count not independently confirmed")
-        if status == "observed":
-            status = "partial"
-    elif args.workers != observed_workers:
-        add_reason(reasons, "confirmed worker count differs from native telemetry; worker usage coverage unknown")
-        if status == "observed":
-            status = "partial"
-    output = (
-        format_text(rows, wall_time_ms, status, reasons, args.workers)
-        if args.format == "text"
-        else format_json(rows, wall_time_ms, status, reasons, args.workers)
-    )
+    render = format_text if args.format == "text" else format_json
+    output = render(rows, wall_time_ms, status, reasons, args.workers)
+    if args.record_turn:
+        measures = {key: observation.get(key) for key in ("uncached_input", "chief_usage_events")}
+        measures["elapsed_s"] = wall_time_ms / 1000 if wall_time_ms is not None else None
+        try:
+            record = runpy.run_path(str(Path(__file__).with_name("quality-summary.py")))["main"]
+            quality = record(["--record", *args.record_turn], measures)["status"]
+        except (KeyError, ValueError, OverflowError, RecursionError, OSError, RuntimeError, ImportError):
+            quality = "unconfirmed"
+        events = measures["chief_usage_events"]
+        if args.format == "text":
+            output += f"\nLocal quality record: {quality} | Chief usage events: {format_optional_int(events)}"
+        else:
+            output = json.dumps({**json.loads(output), "quality_record": quality,
+                                 "chief_usage_events": events}, indent=2)
+        if quality == "unconfirmed":
+            print(output)
+            return 1
     print(output)
     return 0
 

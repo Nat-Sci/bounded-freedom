@@ -20,7 +20,7 @@ Local only. Keep one compact record for significant work. Omit unused fields and
 
 - Changed artifacts, evidence and limits, privacy check, verification against the actual entry
 - Expected versus observed, required evidence met/total, independent findings and human decision
-- First-pass acceptance, same-defect rework and known escapes. For [comparisons](../.agents/skills/cost-efficient-orchestration/quality.md) add seven-day follow-up, elapsed time, Chief calls and measured cost where available
+- [Anonymous outcome](../.agents/skills/cost-efficient-orchestration/quality.md#local-comparison) and local case number, kind, risk, version, host freshness, phase adoption and coverage. Record first pass, rework, escapes and observed seven-day follow-up. Keep measured calls distinct from usage events
 - Accepted scope, remaining questions and next safe step. Reopen affected claims only
 - For milestones, retain decisions and reusable tools. Leave changing facts scoped to their source and date
 - Reference the turn's usage receipt. Keep unknown coverage explicit

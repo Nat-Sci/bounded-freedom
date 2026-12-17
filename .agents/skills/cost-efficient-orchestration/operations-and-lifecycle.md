@@ -30,14 +30,16 @@ When new evidence/version invalidates a premise, explicitly reopen only the affe
 
 ## Policy freshness and usage cohorts
 
-File deployment and loaded policy differ:
+At a safe boundary, settle any writer, outstanding side effect and mandatory review first. Preserve the original goal, constraints, context, accepted evidence, pending decisions and next action. Never interrupt a run, restart a host or replay a mutation to refresh policy.
 
-- `current`: task/run started after accepted managed deployment, or authoritative host reload receipt.
-- `stale`: the source fingerprint differs or the task predates deployment. Distinguish these causes in the report.
-- `unknown`: deployment/start evidence unavailable.
-- `mixed`: post-deployment child of stale or unknown Chief; observed runtime activity does not prove parent-policy adoption.
+Use [the probe](scripts/codex-runtime-metadata.sh) with `--checkpoint`. The first line is runtime JSON. Handle the result once.
 
-Report freshness with the substantial-task route. Current files/status, application restart, linked Skill update, planned routing, or child launch alone do not prove reload. Start/fork a new task after deployment for portable current-policy verification; do not call stale/unknown work a current-policy test.
+- `current` means the task started under the matching deployment. Keep the receipt. An authoritative host reload can also establish currency.
+- `read_and_reconcile` supplies the deployed bootstrap and dispatcher for older tasks, including same-second starts. Read them and reopen only the active method and affected controls. Check conflicts with higher-priority instructions, existing ownership, permissions and scientific gates before the next unit. If compatible, record version, scope, decision and the local checkpoint key, then report `host=stale / phase=refreshed`. Hold conflicting work for resolution.
+- For the same retained decision use `--checkpoint "$ack"` with that local key. `ack_matched` skips reprinting the entry. It checks the caller's acknowledgement against thread, start, deployment and source. It cannot prove a host reload. Drop the key if the decision or context was lost.
+- `unverified` or missing evidence leaves adoption unknown. Source drift stays stale. Do not apply an unverified update. Keep existing safe work and resolve deployment separately. A new child alone cannot refresh its parent.
+
+Count a task spanning different policies or a new child of an unverified parent as `mixed`. Keep refreshed phases separate from fresh starts. Never backdate adoption.
 
 Usage comparisons declare machine/host scope, project filter, deployment boundary, cohort, actual-launch evidence, internal auto-review separately, and token coverage. Planned/attempted/rejected/blocked routes are not actual launches; launch counts are not token use. Historical tokens/cost stay unavailable without full privacy-safe authoritative ledger coverage.
 
@@ -64,6 +66,10 @@ After interruption/compaction re-read applicable instructions/record; inspect ac
 Use [targeted acceptance/rechecks](hierarchical-routing.md#balanced-gate-and-direct-work). Finish when meaningful planned verification answers the claim; no wording-mirror checks or unchanged reruns without evidence need. Authorized in-scope work needs no fresh conversational permission; sandbox escalation still applies.
 
 ## One terminal receipt
+
+Before a second inspection of the same unit, identify the missing decision. Route a separable search, edit or review to one owner. Give them the boundary, artifact and failing condition. Accept one return with the version, observation, coverage and unresolved decision. Do not repeat their full search or tests.
+
+If the project lacks a combined validator, feed an approved JSON array of foreground argument arrays to [check-batch.py](scripts/check-batch.py) on stdin. Use only trusted, bounded, repeatable checks whose exit code asserts the expected behavior. No shell text, untrusted manifests, writes to production, interactive commands or background work. The helper inherits caller permissions, suppresses command output and stops at the first failure. Use the returned one-based index to inspect only that check. A lost receipt requires the usual side-effect check. Keep claim-specific evidence when exit codes alone are insufficient.
 
 - Give fixed tests, remote confirmation, installation and file verification to the native tool. Use the [staged release](../../../README.md#staged-package-release) for the authorized actions and affected suites. If review or measurement must precede publication, freeze the tree first and reuse its passing evidence at publication. The installer suite already exercises the routing and resource tests. Publish and confirm the remote before applying a requested local update.
 - Combine evidence lookup, computation and live checks for one decision. Preserve the minimum per-run evidence in an approved local artifact at measurement time. Index its relative location, variant labels, operation, units, repeat count and digest. Resume from those inputs and the project's trusted checker. Keep raw records, attempted locations and intermediate diagnostics inside the tool. For paired preview measurements use the [timing and runtime verifier](timing-runtime.md). Report historical and live versions separately. Missing or conflicting evidence returns one incomplete result with the affected check identified. Startup probes and resource accounting have their own receipts.

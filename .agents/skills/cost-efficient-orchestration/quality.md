@@ -16,16 +16,24 @@ Keep known checks direct. Use Sol/high for ordinary independent review. When int
 
 Record confirmed findings separately from open concerns. A failed required check blocks the affected claim. Report test results, review and the authorized acceptance decision separately.
 
-## Optional local comparison
+## Local comparison
 
-Use the same task kind, risk, acceptance criteria and follow-up rules across cohorts. Record actual outcomes in the [local task record](../../../tasks/TEMPLATE.md). For a comparison, pass one anonymous JSON array per cohort to [quality-summary.py](scripts/quality-summary.py) on standard input. Supply one row per task including failed attempts in its totals. Do not include identifiers, paths or prose.
+Keep one anonymous row per substantive task where local writes are allowed. Use the same kind, risk, acceptance criteria and follow-up rules for comparisons. Keep a unique positive case number in the [local record](../../../tasks/TEMPLATE.md). Include failed attempts in totals. Never infer acceptance, review or recurrence from exit codes. Omit unavailable fields. No identifiers, paths or prose.
 
-```json
-[
-  {"case":1,"outcome":"first","rework":false,"review":"clear","evidence":[2,2],"days":7,"recurred":false,"elapsed_s":50,"chief_calls":3},
-  {"case":2,"outcome":"later","rework":true,"review":"finding","evidence":[3,3],"days":2}
-]
+For single-turn Codex work, include the outcome in the final resource command. Example from the Skill directory with a confirmed zero workers and two met checks.
+
+```sh
+printf '%s\n' '{"case":1,"outcome":"first","rework":false,"evidence":[2,2]}' |
+  python3 scripts/codex-task-resource-snapshot.py --workers 0 --format text --record-turn code-edit S1 0.12.0 refreshed
 ```
+
+The adapter supplies elapsed seconds, Chief uncached input and positive input-delta events before grouping workers. Repeated totals do not add events. `chief_usage_events` is a proxy. Supply `chief_calls` only with independent call evidence. Keep task totals separate from partial-turn readings.
+
+Use [quality-summary.py](scripts/quality-summary.py) with the same four arguments after the operation. Choose a routing kind or `engineering`, `research`, `release`, `audit`, then risk S1–S4, policy version and [adoption](operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) (`current`, `refreshed`, `stale`, `mixed`, `unknown`).
+
+- `--record` takes one object on stdin for multi-turn or other-host work. Supply only measured totals. Exact replays are harmless. A conflicting case fails.
+- `--summary` with no group returns one report per local cohort in a single read. Supply the four arguments to select one. `--follow-up` takes e.g. `{"case":1,"days":7,"recurred":false}` on stdin after actual follow-up. Never assume silence means no recurrence.
+- Storage stays private under `~/.bounded-freedom` on POSIX. Without arguments the tool summarizes a supplied JSON array in memory, including on hosts without local persistence.
 
 - Require a unique positive local ordinal `case` and `outcome` of first acceptance, later acceptance, rejection or undecided (`first`, `later`, `rejected`, `pending`). Only resolved tasks enter first-pass and rework rates.
 - Optional fields may be null. `rework` means a return for the same defect before acceptance. `review` is `finding` for at least one confirmed actionable finding, `clear` for none after review or `pending` while unresolved. Omit if unreviewed. Report the share of assessed reviews with findings, never reward finding volume.
