@@ -32,9 +32,9 @@ Keep planned, configured and observed speed separate. Use `unknown` when a launc
 
 | Role | Default | Select only for the stated work |
 | --- | --- | --- |
-| Scout | `inventory`, `evidence-map`, `code-map` prefer Luna then Terra | Interacting code or `system-map` uses Sol/medium. For `bounded-synthesis` use Terra for supplied or visual material, Sol/medium for interdependent material and `mathematical-trace` (Sol/high) to reconcile existing equations with coupled code. Read only. |
-| Coder | `code-edit` uses Terra/medium | Fixed transforms or straightforward changes use the mechanical lane. Interdependent or invariant-sensitive changes use Sol/medium. Choose `complex-algorithm` or `interacting-invariants` for coupled numerical, gradient or state constraints (Sol/high). |
-| Builder | `coordinated-build` uses Sol/medium | Use `frozen-template` for exact mechanical mappings. Choose `cross-module` for interacting interface contracts or `stateful-recovery` for coupled recovery (Sol/high). File count alone is insufficient. |
+| Scout | `inventory` Luna/low, `evidence-map` and `code-map` Luna/medium | `bounded-trace` follows a named path across stable interfaces on Terra/medium. Interacting code or `system-map` uses Sol/medium. For `bounded-synthesis` use Terra for supplied or visual material, Sol/medium for interdependent material and `mathematical-trace` (Sol/high) for coupled equations and code. Read only. |
+| Coder | `code-edit` Terra/medium | `fixed-transform` Luna/low, `straightforward` Luna/medium with frozen behavior and a failing test. Interdependent or invariant-sensitive edits use Sol/medium. Choose `complex-algorithm` or `interacting-invariants` for coupled numerical, gradient or state constraints (Sol/high). |
+| Builder | `coordinated-build` Sol/medium | `frozen-template` Luna/medium for exact mappings. `bounded-integration` Terra/medium for wiring stable interfaces with a discriminating integration check. Interacting contracts (`cross-module`) or coupled recovery (`stateful-recovery`) require Sol/high. |
 | Reviewer | `routine-review` for engineering, `consequential-review` for S3/S4. Both default to Sol/high | Choose [method or counterexample](quality.md) for a justified deep review in this same slot. Use `--subtype method` or `--subtype counterexample` with `--depth-approved` for current Sol/max. Never silently reduce depth. |
 
 Sol/high review permits an explicit previous Sol/high or automatic fallback at that effort. Deep review requires current Sol/max. If escalation is warranted, request a separate consultation in the same Reviewer slot with the default subtype, `--frontier-approved` and `--review-shortfall`. Mixing a deep subtype with frontier flags fails closed.
@@ -58,9 +58,22 @@ Use `--cli-catalog -` to read a snapshot from stdin. CLI catalog ingestion requi
 
 Omit the catalog argument when evidence is missing. An explicitly empty catalog is unavailable. Use `--exclude MODEL/EFFORT ...` for explicit applicable blocks, or omit blocked pairs when supplying exact pairs.
 
-The compact JSON is a plan. A selected pair exits 0. Unknown or unavailable exits 1 with the reason. An automatic fallback names the preferred model and why earlier candidates were skipped. Preserve an explicit user pair with `--model` and `--effort`. A supported, eligible in-lane model selection reports `explicit_model` and carries no automatic fallback. If the request falls outside the approved route or its exact pair is unavailable, report the boundary to Chief.
+The JSON plan reports `role`, `task`, `subtype`, `lane`, `model`, `effort` and `fallback`. Check `evidence` (`supplied_exact_pairs`, `supplied_cli_catalog` or `missing`). A selected pair exits 0. Unknown or unavailable exits 1 with the reason. Preserve explicit choices via `--model` and `--effort`. A supported in-lane choice reports `explicit_model`. Return any conflict to Chief.
 
 Raising effort or selecting a deep Sol review requires `--depth-approved`. Frontier requires `--frontier-approved` and, for Reviewer, `--review-shortfall`. These flags record Chief's prior decisions. Before launch, verify the planned exact pair, permissions and role with the actual controls.
+
+## Worker launch
+
+For native workers use the selected plan's `launch` arguments with one task name and bounded ticket. The host performs the launch after the [permission checks](#effective-read-only-permissions). Keep the actual worker receipt separate from this plan.
+
+For an authorized fresh CLI Scout or Reviewer use [codex-worker.py](scripts/codex-worker.py) from the installed Skill. Preview the CLI catalog choice first when needed. Only `--run` executes a worker.
+
+```sh
+python3 scripts/codex-worker.py evidence-map
+python3 scripts/codex-worker.py evidence-map --risk S1 --run < ticket.md
+```
+
+One ticket (up to 16 KiB) starts at most one read-only worker with approvals disabled. Its first action checks effective permissions and the runtime pair. The tool waits for one return, without retries. It rejects write roles and routine S3/S4 review. Use the native resolver for explicit overrides. Verify the [receipt](resource-receipt.md) before acceptance.
 
 ## Launch capability and quota evidence
 
@@ -113,7 +126,7 @@ On current Codex, native children inherit the parent's effective filesystem perm
 
 **Before native launch**, Chief runs `python3 scripts/codex-readonly-preflight.py` from this Skill directory in the invoking parent context. Add `--expect-approval never` when the workflow requires approvals disabled and put that requirement in the ticket. Launch only on a zero exit and `status=pass`. **At startup**, the Scout or Reviewer checks the same helper in its own context, with the same approval requirement, before reading task inputs. A blocked, missing or unavailable check means stop and return the compact result to Chief. A parent receipt covers only the parent. Keep the runtime pair and policy freshness checks separate.
 
-If the parent cannot pass, a separately bound, authorized CLI context is the supported alternative. For a fresh CLI run use `codex exec --sandbox read-only -c 'approval_policy="never"'` with the task's exact model and effort controls. For a resumed execution, set the same quoted approval override on `codex exec resume`. Bind approval at exec scope. Keep the run persistent when the ticket requires thread metadata and rerun the checks inside that context.
+If the parent cannot pass, use the separately bound [CLI launcher](#worker-launch) when authorized. For a previously launched CLI worker, bind `-c 'approval_policy="never"'` on `codex exec resume` with the same read-only sandbox, exact pair and new startup checks. Collect its new turn separately.
 
 The helper evaluates persisted permission evidence for the invoking thread's filesystem sandbox. It selects the highest numeric state generation and stops if its evidence is unavailable. Its read-only database access requires the Unix SQLite VFS. A WAL-mode database with unavailable sidecars or a root process inspecting WAL state fails closed. App and connector tools have their own permission controls.
 

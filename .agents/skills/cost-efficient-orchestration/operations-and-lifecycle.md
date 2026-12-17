@@ -26,7 +26,7 @@ When new evidence/version invalidates a premise, explicitly reopen only the affe
 
 ## Resource snapshot
 
-[The entry](SKILL.md#pre-final-resource-receipt) owns adapter/receipt coverage; no second telemetry pass or estimated fields.
+[The entry](SKILL.md#pre-final-resource-receipt) owns the single telemetry pass. Keep measured usage separate from reference prices. Never estimate missing tokens.
 
 ## Policy freshness and usage cohorts
 

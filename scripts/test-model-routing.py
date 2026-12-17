@@ -58,6 +58,11 @@ class CurrentRoutingTests(unittest.TestCase):
     def assert_route(self, result, role, lane, model, effort):
         self.assertEqual((role, lane, model, effort),
                          tuple(result[key] for key in ("role", "lane", "model", "effort")))
+        if result["surface"] == "app-worker":
+            self.assertEqual(dict(agent_type=role, model=model, reasoning_effort=effort,
+                                  fork_turns="none"), result["launch"])
+        else:
+            self.assertNotIn("launch", result)
 
     def test_exact_pairs_are_bound_on_each_surface(self):
         desktop = self.route("inventory")
@@ -82,6 +87,7 @@ class CurrentRoutingTests(unittest.TestCase):
         cases = [
             ("evidence-map", "default", "Scout", "mechanical", TERRA, "medium"),
             ("code-map", "default", "Scout", "mechanical", TERRA, "medium"),
+            ("code-map", "bounded-trace", "Scout", "grounded", TERRA, "medium"),
             ("code-map", "interacting", "Scout", "balanced", SOL, "medium"),
             ("system-map", "default", "Scout", "balanced", SOL, "medium"),
             ("bounded-synthesis", "visual", "Scout", "grounded", TERRA, "medium"),
@@ -93,12 +99,21 @@ class CurrentRoutingTests(unittest.TestCase):
             ("code-edit", "invariant-sensitive", "Coder", "balanced", SOL, "medium"),
             ("code-edit", "interacting-invariants", "Coder", "strong", SOL, "high"),
             ("coordinated-build", "frozen-template", "Builder", "mechanical", TERRA, "medium"),
+            ("coordinated-build", "bounded-integration", "Builder", "grounded", TERRA, "medium"),
             ("coordinated-build", "default", "Builder", "balanced", SOL, "medium"),
             ("coordinated-build", "stateful-recovery", "Builder", "strong", SOL, "high"),
         ]
         for task, subtype, *expected in cases:
             with self.subTest(task=task, subtype=subtype):
                 self.assert_route(self.route(task, "--subtype", subtype), *expected)
+
+    def test_separable_work_before_stronger_routes(self):
+        for task, subtype, model in (("code-edit", "straightforward", LUNA),
+                                     ("coordinated-build", "frozen-template", LUNA),
+                                     ("code-map", "bounded-trace", TERRA),
+                                     ("coordinated-build", "bounded-integration", TERRA)):
+            self.assertEqual(model, self.route(task, "--subtype", subtype, available=CLI)["model"])
+        self.assertNotIn("launch", self.route("code-edit", available=[], ok=False))
 
     def test_quality_routes_require_the_exact_effort(self):
         for task, subtype, role in (("code-edit", "complex-algorithm", "Coder"),
@@ -342,6 +357,69 @@ class CurrentRoutingTests(unittest.TestCase):
         self.assertIn(f"Current package: **v{version} ", (ROOT / "README.md").read_text())
 
 
+class WorkerLaunchTests(unittest.TestCase):
+    def test_cli_plan_guards_single_launch_and_unverified_return(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cli = root / "codex"
+            cli.write_text('''#!/usr/bin/env python3
+import hashlib, json, os, sys
+from pathlib import Path
+if sys.argv[1:] == ["debug", "models"]:
+    print(os.environ["CATALOG"])
+    sys.exit()
+assert sys.argv[1:] == ["exec", "--json", "--sandbox", "read-only", "-c", 'approval_policy="never"',
+                        "--model", "gpt-6-luna", "-c", 'model_reasoning_effort="low"', "-"]
+assert "--check gpt-6-luna/low" in sys.stdin.read()
+mode = os.environ["MODE"]
+with Path("count").open("a") as f:
+    f.write("*")
+def emit(kind, **body):
+    print(json.dumps(dict(type=kind, **body)))
+emit("thread.started", thread_id=mode)
+emit("turn.started")
+gate = dict(status="verified", pair="gpt-6-luna/low", binding=hashlib.sha256(mode.encode()).hexdigest())
+if mode == "wrong":
+    gate["pair"] = "gpt-6-luna/medium"
+emit("item.completed", item=dict(type="command_execution", exit_code=0, aggregated_output=json.dumps(gate)))
+emit("item.completed", item=dict(type="agent_message", text="scoped finding"))
+emit("turn.completed", usage=dict(input_tokens=9, cached_input_tokens=3, output_tokens=5, reasoning_output_tokens=1))
+if mode == "duplicate":
+    emit("turn.completed", usage=dict(input_tokens=900))
+''')
+            cli.chmod(0o700)
+            catalog = json.dumps({"models": [listed_model(LUNA, "low"), listed_model(TERRA, "medium"),
+                                             listed_model(SOL, "high")]})
+            def call(*args, mode="ok", ok=False):
+                env = dict(os.environ, PATH=tmp + os.pathsep + os.environ["PATH"], HOME=tmp,
+                           CODEX_THREAD_ID="parent", CATALOG=catalog, MODE=mode)
+                proc = subprocess.run([sys.executable, RESOLVER.with_name("codex-worker.py"), *args], env=env,
+                                      cwd=tmp, input="private ticket", text=True, capture_output=True)
+                self.assertEqual(proc.returncode, int(not ok), proc.stderr)
+                self.assertNotIn("private ticket", proc.stdout)
+                return json.loads(proc.stdout)
+            self.assertTrue(call("inventory", ok=True)["plan"])
+            call("code-edit", "--run", "--risk", "S1")
+            call("inventory", "--run")
+            call("routine-review", "--run", "--risk", "S3")
+            self.assertFalse((root / "count").exists())
+            args = ("inventory", "--run", "--risk", "S1")
+            result = call(*args, ok=True)
+            self.assertEqual(result["actual"], f"{LUNA}/low")
+            self.assertEqual(result["result"], "scoped finding")
+            self.assertTrue(result["recorded"])
+            wrong = call(*args, mode="wrong")
+            self.assertNotIn("result", wrong)
+            self.assertEqual("unknown/unknown", wrong["actual"])
+            self.assertEqual(14, wrong["usage"]["total_tokens"])
+            self.assertIsNone(call(*args, mode="duplicate")["usage"]["total_tokens"])
+            self.assertEqual("***", (root / "count").read_text())
+            for record in (root / ".bounded-freedom").glob("worker-*.json"):
+                self.assertEqual(0o600, record.stat().st_mode & 0o777)
+                self.assertEqual({"role", "pair", "start_ms", "complete_ms", "usage"},
+                                 json.loads(record.read_text()).keys())
+
+
 class BatchChecks(unittest.TestCase):
     def test_one_receipt_stop_on_failure_and_validate_before_launch(self):
         with tempfile.TemporaryDirectory() as root:
@@ -406,7 +484,24 @@ class QualitySummaryTests(unittest.TestCase):
         self.assertEqual(5, result["chief_calls"]["median"])
         self.assertEqual({"observed": 2, "median": 50}, result["uncached_input"])
         self.assertEqual({"observed": 1, "median": 2}, result["chief_usage_events"])
+        self.assertEqual({"elapsed_s": {"observed": 0, "median": None},
+                          "chief_calls": {"observed": 3, "median": 6},
+                          "uncached_input": {"observed": 3, "median": 100},
+                          "chief_usage_events": {"observed": 2, "median": 3},
+                          "pending_uncached_input_observed": 1}, result["usage"])
+        self.assertEqual(4, result["cost_coverage"])
         self.assertIsNone(result["cost_per_acceptance"])
+
+    def test_priced_subtotals_include_pending_and_do_not_mix_rate_dates_or_actual_costs(self):
+        ref = dict(rate_date="2026-12-17", coverage="complete", codex_credits=5, api_short_usd=.2)
+        rows = [dict(case=1, outcome="first", reference_cost=ref),
+                dict(case=2, outcome="pending", reference_cost=ref)]
+        result = self.report(rows)
+        self.assertIsNone(result["cost_per_acceptance"])
+        self.assertEqual([dict(ref, observed=2, codex_credits=10, api_short_usd=.4)], result["standard_estimates"])
+        rows.append(dict(case=3, outcome="rejected", reference_cost=dict(ref, rate_date="2026-12-18")))
+        self.assertEqual(["partial", "partial"], [r["coverage"] for r in self.report(rows)["standard_estimates"]])
+        self.report([dict(rows[0], reference_cost=dict(ref, prompt="secret"))], valid=False)
 
     def test_cost_needs_all_resolved_attempts_and_unknown_is_not_zero(self):
         rows = [dict(case=1, outcome="later", cost=0, elapsed_s=0), dict(case=2, outcome="rejected")]
@@ -415,6 +510,8 @@ class QualitySummaryTests(unittest.TestCase):
         self.assertIsNone(r["recurrence_7d"]["rate"])
         self.assertIsNone(r["review_with_finding"]["rate"])
         self.assertEqual(0, r["elapsed_s"]["median"])
+        self.assertEqual({"observed": 1, "median": 0}, r["usage"]["elapsed_s"])
+        self.assertEqual({"observed": 0, "median": None}, r["usage"]["chief_calls"])
         rows[1]["cost"] = 5
         self.assertEqual(5, self.report(rows)["cost_per_acceptance"])
 
@@ -441,10 +538,14 @@ class QualitySummaryTests(unittest.TestCase):
         self.report(dict(row, uncached_input=300), "--record", *self.COHORT, valid=False)
         self.assertEqual(data, original.read_bytes())
         other = ("research", "S3", "0.12.0", "mixed")
-        self.report(dict(case=1, outcome="pending"), "--record", *other)
+        self.report(dict(case=1, outcome="pending", uncached_input=0), "--record", *other)
         summary = self.report("ignored stdin", "--summary", *self.COHORT)
         self.assertEqual(self.report([row]), summary)
         self.assertEqual(0, self.report(None, "--summary", *other)["accepted"])
+        pending = self.report(None, "--summary", *other)
+        self.assertEqual({"observed": 1, "median": 0}, pending["usage"]["uncached_input"])
+        self.assertEqual(1, pending["usage"]["pending_uncached_input_observed"])
+        self.assertEqual({"observed": 0, "median": None}, pending["uncached_input"])
         groups = self.report(None, "--summary")["cohorts"]
         self.assertEqual({self.COHORT, other}, {tuple(row["group"]) for row in groups})
         self.assertNotIn('"case"', json.dumps(groups))

@@ -34,6 +34,7 @@
     "code-map": {
       "role": "Scout",
       "default": ["mechanical", "medium"],
+      "bounded-trace": ["grounded", "medium"],
       "interacting": ["balanced", "medium"]
     },
     "system-map": {
@@ -61,6 +62,7 @@
       "role": "Builder",
       "default": ["balanced", "medium"],
       "frozen-template": ["mechanical", "medium"],
+      "bounded-integration": ["grounded", "medium"],
       "stateful-recovery": ["strong", "high"],
       "cross-module": ["strong", "high"]
     },

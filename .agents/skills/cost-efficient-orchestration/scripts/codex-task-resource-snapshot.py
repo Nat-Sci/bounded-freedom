@@ -28,6 +28,48 @@ TOKEN_FIELDS = (
     "total_tokens",
 )
 
+# Standard comparison, per million uncached input, cached input, output.
+# Two separate price cards and their limits are documented in resource-receipt.md.
+RATE_DATE = "2026-12-17"
+RATES = {  # Codex credits, API short-context USD
+    "gpt-6.3-astra": ((200, 10, 1000), (8, .40, 40)),
+    "gpt-6.2-astra": ((200, 10, 1000), (8, .40, 40)),
+    "gpt-6.2-sol": ((50, 2.5, 250), (2, .10, 10)),
+    "gpt-6.1-sol": ((50, 2.5, 250), (2, .10, 10)),
+    "gpt-6.1-terra": ((25, 1.25, 125), (1, .05, 5)),
+    "gpt-6-astra": ((250, 25, 1250), (10, 1, 50)),
+    "gpt-6-sol": ((50, 5, 250), (2, .20, 10)),
+    "gpt-6-luna": ((2.5, .25, 12.5), (.10, .01, .50)),
+    "gpt-5.6-sol": ((125, 12.5, 750), (5, .50, 30)),
+    "gpt-5.6-terra": ((50, 5, 300), (2, .20, 12)),
+    "gpt-5.6-luna": ((5, .50, 30), (.20, .02, 1.20)),
+}
+
+
+def price_turn(model, added, uncached):
+    quantities = (uncached, added.get("cached_input_tokens"), added.get("output_tokens"))
+    if (model not in RATES or not all(type(n) is int and n >= 0 for n in quantities)
+            or sum(quantities[:2]) != added.get("input_tokens")):
+        return None
+    # Integer hundredths per million. Round only the displayed amount.
+    return [sum(n * round(rate * 100) for n, rate in zip(quantities, card)) for card in RATES[model]]
+
+
+def cost_summary(rows, status):
+    priced = sum(r.get("priced_turns", 0) for r in rows)
+    turns = sum(r["turn_count"] for r in rows)
+    coverage = ("unknown" if not priced else "complete" if priced == turns and status == "observed"
+                else "partial")
+    return dict(rate_date=RATE_DATE, basis="standard", coverage=coverage, priced_turns=priced, turns=turns,
+                **{k: round(sum((r.get(k) or 0) for r in rows), 8) if priced else None
+                   for k in ("codex_credits", "api_short_usd")})
+
+
+def price_text(row):
+    if row.get("codex_credits") is None:
+        return "unknown"
+    return f"{row['codex_credits']:.8g} credits | API Short USD {row['api_short_usd']:.8g}"
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
@@ -618,6 +660,14 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
     if child_coverage_unknown:
         add_reason(reasons, CHILD_COVERAGE_REASON)
 
+    try:
+        cli_turns = runpy.run_path(str(Path(__file__).with_name("codex-worker.py")))["cli_turns"]
+        selected_turns.extend(list(cli_turns(thread_id, latest_turn_start_ms, now_ms,
+                                             [child.get("id") for child in children])))
+    except (KeyError, TypeError, ValueError, OSError, RecursionError, ImportError):
+        child_coverage_unknown = True
+        add_reason(reasons, "independent CLI worker coverage unavailable")
+
     if not selected_turns:
         add_reason(reasons, "no selected turns in checkpoint window")
         return "unknown", now_ms - latest_turn_start_ms, [], reasons
@@ -643,6 +693,8 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
                 "roles": set(),
                 "turn_count": 0,
                 "observed_token_turn_count": 0,
+                "priced_turns": 0,
+                "weighted": [0, 0],
                 "active_elapsed_ms": 0,
                 "input_tokens": 0,
                 "cached_input_tokens": 0,
@@ -657,6 +709,10 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
         )
 
         added = turn["added"]
+        cost = price_turn(model, added, turn.get("uncached_input_tokens"))
+        if cost is not None:
+            group["priced_turns"] += 1
+            group["weighted"] = [a + b for a, b in zip(group["weighted"], cost)]
         start_ms = turn.get("start_ms")
         complete_ms = turn.get("complete_ms")
         if start_ms is None:
@@ -706,6 +762,9 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
         roles = sorted(group.pop("roles"))
         group["observed_workers"] = len(group.pop("worker_ids"))
         group["roles"] = roles
+        credits, usd = group.pop("weighted")
+        group["codex_credits"] = credits / 100_000_000 if group["priced_turns"] else None
+        group["api_short_usd"] = usd / 100_000_000 if group["priced_turns"] else None
         group["elapsed_status"] = "complete" if group.pop("elapsed_complete") else "to-checkpoint"
         if group["observed_token_turn_count"] == 0:
             group["token_coverage"] = "unknown"
@@ -722,7 +781,7 @@ def snapshot(codex_home: Path, thread_id: str, now: dt.datetime, worker_observat
 
 
 def format_text(rows: List[Dict[str, object]], wall_time_ms: Optional[int], status: str, reason_lines: List[str], workers: Optional[int] = None) -> str:
-    lines = [TEXT_PREFIX, f"Wall time: {format_ms(wall_time_ms)}", f"Status: {status}"]
+    lines = [TEXT_PREFIX, f"Wall time: {format_ms(wall_time_ms)} | Status: {status}"]
     lines.append(f"worker={format_optional_int(workers)} (independently confirmed current-turn count)")
     observed = aggregate_tokens(rows)
     if CHILD_COVERAGE_REASON in reason_lines:
@@ -755,18 +814,22 @@ def format_text(rows: List[Dict[str, object]], wall_time_ms: Optional[int], stat
             f"output={format_optional_int(row['output_tokens'])} "
             f"reasoning={format_optional_int(row['reasoning_output_tokens'])} "
             f"total={format_optional_int(row['total_tokens'])} "
-            f"active_elapsed={format_ms(elapsed_ms)} ({row['elapsed_status']})"
+            f"active_elapsed={format_ms(elapsed_ms)} ({row['elapsed_status']}) "
+            f"priced={row.get('priced_turns', 0)}/{row['turn_count']} {price_text(row)}"
         )
         if any(row[field] is None and row["known_tokens"][field] is not None for field in (*TOKEN_FIELDS, "uncached_input_tokens")):
             lines.append("  known contributions (partial; additional usage unknown): " +
                          " ".join(f"{field}={format_optional_int(row['known_tokens'][field])}" for field in (*TOKEN_FIELDS, "uncached_input_tokens")))
 
+    costs = cost_summary(rows, status)
+    label = "subtotal" if costs["coverage"] == "partial" else "estimate"
+    lines.append(f"Standard {label} ({RATE_DATE}, {costs['coverage']}, priced "
+                 f"{costs['priced_turns']}/{costs['turns']} observed turns): {price_text(costs)}")
     if reason_lines:
         for index, reason in enumerate(reason_lines, start=1):
             lines.append(f"Reason {index}: {reason}")
 
-    lines.append("cached_input_tokens and uncached_input_tokens decompose input_tokens when observed; neither is added to total")
-    lines.append("per-model active_elapsed_ms may exceed task wall time and may overlap")
+    lines.append("Input includes cache, output includes reasoning. Active time can overlap. Estimates exclude speed and plan adjustments.")
     return "\n".join(lines)
 
 
@@ -781,6 +844,7 @@ def format_json(rows: List[Dict[str, object]], wall_time_ms: Optional[int], stat
         "coverage": COVERAGE,
         "workers": workers,
         "observed_tokens": observed,
+        "reference_cost": cost_summary(rows, status),
         "results": rows,
     }
     if reason_lines:
@@ -805,26 +869,32 @@ def main() -> int:
         if args.workers is None:
             add_reason(reasons, "current-turn worker count not independently confirmed")
         elif args.workers != observation.get("count", 0):
-            add_reason(reasons, "confirmed worker count differs from native telemetry; worker usage coverage unknown")
+            add_reason(reasons, "confirmed worker count differs from recorded telemetry; worker usage coverage unknown")
         if status == "observed" and args.workers != observation.get("count", 0):
             status = "partial"
 
     render = format_text if args.format == "text" else format_json
     output = render(rows, wall_time_ms, status, reasons, args.workers)
+    events = observation.get("chief_usage_events")
+    if args.format == "text":
+        output += f"\nChief usage events: {format_optional_int(events)} | calls: unknown"
+    else:
+        output = json.dumps({**json.loads(output), "chief_usage_events": events, "chief_calls": None}, indent=2)
     if args.record_turn:
         measures = {key: observation.get(key) for key in ("uncached_input", "chief_usage_events")}
         measures["elapsed_s"] = wall_time_ms / 1000 if wall_time_ms is not None else None
+        costs = cost_summary(rows, status)
+        if costs["priced_turns"]:
+            measures["reference_cost"] = {k: costs[k] for k in ("rate_date", "coverage", "codex_credits", "api_short_usd")}
         try:
             record = runpy.run_path(str(Path(__file__).with_name("quality-summary.py")))["main"]
             quality = record(["--record", *args.record_turn], measures)["status"]
         except (KeyError, ValueError, OverflowError, RecursionError, OSError, RuntimeError, ImportError):
             quality = "unconfirmed"
-        events = measures["chief_usage_events"]
         if args.format == "text":
-            output += f"\nLocal quality record: {quality} | Chief usage events: {format_optional_int(events)}"
+            output += f"\nLocal quality record: {quality}"
         else:
-            output = json.dumps({**json.loads(output), "quality_record": quality,
-                                 "chief_usage_events": events}, indent=2)
+            output = json.dumps({**json.loads(output), "quality_record": quality}, indent=2)
         if quality == "unconfirmed":
             print(output)
             return 1

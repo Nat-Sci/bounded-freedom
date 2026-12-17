@@ -24,7 +24,7 @@ For single-turn Codex work, include the outcome in the final resource command. E
 
 ```sh
 printf '%s\n' '{"case":1,"outcome":"first","rework":false,"evidence":[2,2]}' |
-  python3 scripts/codex-task-resource-snapshot.py --workers 0 --format text --record-turn code-edit S1 0.12.0 refreshed
+  python3 scripts/codex-task-resource-snapshot.py --workers 0 --format text --record-turn code-edit S1 0.12.1 refreshed
 ```
 
 The adapter supplies elapsed seconds, Chief uncached input and positive input-delta events before grouping workers. Repeated totals do not add events. `chief_usage_events` is a proxy. Supply `chief_calls` only with independent call evidence. Keep task totals separate from partial-turn readings.
@@ -38,6 +38,7 @@ Use [quality-summary.py](scripts/quality-summary.py) with the same four argument
 - Require a unique positive local ordinal `case` and `outcome` of first acceptance, later acceptance, rejection or undecided (`first`, `later`, `rejected`, `pending`). Only resolved tasks enter first-pass and rework rates.
 - Optional fields may be null. `rework` means a return for the same defect before acceptance. `review` is `finding` for at least one confirmed actionable finding, `clear` for none after review or `pending` while unresolved. Omit if unreviewed. Report the share of assessed reviews with findings, never reward finding volume.
 - `evidence` counts met versus required checks. Reopen any accepted claim with a known gap. `days` counts completed observation days after acceptance. `recurred` refers to the same defect during the first seven days. Include only observations covering that window. Keep severe escapes and open gaps visible in the record.
-- Report medians of observed wall seconds and Chief calls on resolved tasks. Supply `cost` only for observed, non-overlapping costs in one unit. Cost per acceptance includes failed work and needs complete cost and outcome coverage. A rate is null when its denominator is zero. The local summary never fetches usage or estimates billing.
+- Top-level medians cover resolved tasks. `usage` includes pending observations, even measured zeros. `standard_estimates` groups [weighted subtotals](resource-receipt.md#weighted-standard-estimates) by rate date, including pending work. Missing coverage stays explicit.
+- Supply `cost` only for measured, non-overlapping costs in one unit. Cost per acceptance requires complete cost and outcome coverage including failures. The tool keeps estimates out of this metric.
 
 Prefer fewer verified defects and less rework at comparable coverage. Inspect severe misses individually. Do not promote a route from a small pilot, a raw acceptance rate or token counts alone.

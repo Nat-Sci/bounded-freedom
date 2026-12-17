@@ -2,9 +2,9 @@
 
 > **Boundaries turn capability into reliable action.**
 
-Current package: **v0.12.0 — Quality First**.
+Current package: **v0.12.1 — Quality First**.
 
-For substantial work, name one plausible way a result could look correct while the claim is false. Choose the smallest check that could expose it. Keep quick fixes quick. Preserve the selected Chief, four role slots and eight Skill entries.
+For substantial work, the selected Chief defines a failure test and hands off separable work once. Prefer Luna for mechanical work and Terra for bounded implementation. Use the [worker launcher](.agents/skills/cost-efficient-orchestration/host-model-routing.md#worker-launch) and one [usage receipt](.agents/skills/cost-efficient-orchestration/resource-receipt.md) with model-weighted Standard estimates. Keep quick fixes direct.
 
 ![BoundedFreedom research cover showing MRI anatomy, cortical networks, evidence verification, and human judgment](docs/assets/bounded-freedom-neuro-research-cover.png)
 

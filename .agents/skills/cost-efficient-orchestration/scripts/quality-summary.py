@@ -15,7 +15,8 @@ from pathlib import Path
 
 INTEGER_MEASURES = ("chief_calls", "uncached_input", "chief_usage_events")
 MEASURES = ("elapsed_s", *INTEGER_MEASURES, "cost")
-ROW_FIELDS = {"case", "outcome", "rework", "review", "evidence", "days", "recurred", *MEASURES}
+ROW_FIELDS = {"case", "outcome", "rework", "review", "evidence", "days", "recurred", "reference_cost", *MEASURES}
+UNITS = ("codex_credits", "api_short_usd")
 ACCEPTED = ("first", "later")
 STORE_FORMAT = "bounded-freedom-quality-cohort-v1"
 
@@ -56,6 +57,12 @@ def validate_row(row):
     days, recurring = row.get("days"), row.get("recurred")
     require(days is None or (outcome in ACCEPTED and type(days) is int and days >= 0))
     require(recurring is None or (days is not None and type(recurring) is bool))
+    if "reference_cost" in row:
+        ref = row["reference_cost"]
+        require(isinstance(ref, dict) and ref.keys() == {"rate_date", "coverage", *UNITS})
+        require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", ref["rate_date"]))
+        require(ref["coverage"] in ("complete", "partial"))
+        require(all(type(ref[k]) in (int, float) and math.isfinite(ref[k]) and ref[k] >= 0 for k in UNITS))
     for field in MEASURES:
         value = row.get(field)
         if value is not None:
@@ -70,6 +77,8 @@ def summarize(rows, *, allow_empty=False):
     passed = required = evidence_tasks = accepted_gaps = 0
     first, repeat, repaired, useful = [], [], [], []
     measures = {field: [] for field in MEASURES}
+    usage = {field: [] for field in MEASURES if field != "cost"}
+    pending_uncached = 0
     for row in rows:
         validate_row(row)
         case, outcome = row["case"], row["outcome"]
@@ -95,13 +104,26 @@ def summarize(rows, *, allow_empty=False):
             repeat.append(recurring)
         for field, samples in measures.items():
             value = row.get(field)
+            if field in usage and value is not None:
+                usage[field].append(value)
+                if field == "uncached_input" and outcome == "pending":
+                    pending_uncached += 1
             if value is not None and (outcome != "pending" or field == "cost"):
                 samples.append(value)
 
     recurrence = ratio(repeat)
     costs = measures.pop("cost")
     complete = len(costs) == len(first) == len(rows)
+    refs = [row["reference_cost"] for row in rows if "reference_cost" in row]
+    # Sum each standard price card separately. Never fill unobserved cases with zero.
+    estimates = []
+    for date in sorted({r["rate_date"] for r in refs}):
+        group = [r for r in refs if r["rate_date"] == date]
+        full = len(group) == len(rows) and all(r["coverage"] == "complete" for r in group)
+        estimates.append(dict(rate_date=date, observed=len(group), coverage="complete" if full else "partial",
+                              **{k: round(math.fsum(r[k] for r in group), 8) for k in UNITS}))
     return {
+        "standard_estimates": estimates,
         "tasks": len(rows), "accepted": accepted, "pending": len(rows) - len(first),
         "first_pass": ratio(first), "same_defect_rework": ratio(repaired),
         "review_with_finding": ratio(useful), "recurrence_7d": recurrence,
@@ -110,6 +132,8 @@ def summarize(rows, *, allow_empty=False):
         "tasks_with_evidence_counts": evidence_tasks, "accepted_with_known_gaps": accepted_gaps,
         "cost_coverage": len(costs),
         "cost_per_acceptance": math.fsum(costs) / accepted if complete and accepted else None,
+        "usage": {**{k: {"observed": len(v), "median": statistics.median(v) if v else None}
+                     for k, v in usage.items()}, "pending_uncached_input_observed": pending_uncached},
         **{k: {"observed": len(v), "median": statistics.median(v) if v else None}
            for k, v in measures.items()},
     }
@@ -253,7 +277,8 @@ def main(args, observations=None):
         payload = json.load(sys.stdin, object_pairs_hook=unique_object)
         if command == "--record":
             if observations is not None:
-                require(isinstance(payload, dict) and not payload.keys() & observations.keys())
+                require(isinstance(payload, dict) and "reference_cost" not in payload
+                        and not payload.keys() & observations.keys())
                 payload.update(observations)
             validate_row(payload)
         else:

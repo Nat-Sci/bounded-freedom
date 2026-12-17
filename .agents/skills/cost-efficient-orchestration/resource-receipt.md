@@ -8,5 +8,18 @@ For a single-turn substantive task, use [`--record-turn`](quality.md#local-compa
 
 - One row per observed runtime model/effort. Label roles and shared pairs, input, cached and uncached input, output, reasoning and total. Cache is part of input, reasoning part of output.
 - Report worker count, coverage (observed, partial or unknown), scope and gaps. Missing data is unknown, including launched workers with no usage. Plans and historical threads cannot establish current usage.
-- Independent CLI workers need a turn event or a verified same-session delta without overlap. Never add lifetime or resume totals. Count each turn once.
-- Separate wall time from overlapping active times. This pre-final checkpoint excludes the final reply and later events. It cannot establish billing or savings.
+- Separate wall time from overlapping active times. `pre-final-checkpoint` excludes the final reply and later events. `chief_usage_events` counts positive input deltas. Only independent call evidence can establish `chief_calls`.
+
+## CLI workers
+
+The [launcher](scripts/codex-worker.py) returns `role`, `planned`, `actual`, `fallback`, `policy_freshness`, `launched`, `usage` and `recorded`. Check `status` and any `reason`. Only use a verified `returned` result, checking `truncated` for gaps. A blocked result can still consume tokens. A missing startup signal leaves launch unconfirmed.
+
+The adapter merges private numeric receipts for fresh CLI turns in this Chief's window. A native child takes precedence. If `recorded` is false or a different launcher was used, reconcile only a verified non-overlapping turn delta. Never add a session total or repeat an already covered worker.
+
+## Weighted Standard estimates
+
+Report each model's contribution and the combined `reference_cost`. Multiply uncached input, cached input and output separately by the model's per-million rates. Sum the products and divide by one million. Count reasoning once within output. Keep useful cached input in the comparison.
+
+The [rate table](scripts/codex-task-resource-snapshot.py) uses the 2026-12-17 [Codex Standard credit card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) and [API Standard short-context pricing](https://developers.openai.com/api/docs/pricing). Report `codex_credits` and `api_short_usd` separately. Actual billing can vary with speed, context, cache writes, plan and promotions.
+
+Include priced versus observed turns. Missing prices or usage leave a labeled subtotal (`partial`) or `unknown`. No price inference from another model, quota, token volume or effort.

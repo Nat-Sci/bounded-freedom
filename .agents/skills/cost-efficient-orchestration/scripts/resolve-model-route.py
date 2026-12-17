@@ -87,6 +87,9 @@ def main():
         result["evidence"] = "supplied_cli_catalog"
 
     def finish(status, reason):
+        if status == "selected" and args.surface == "app-worker":
+            result["launch"] = dict(agent_type=result["role"], model=result["model"],
+                                    reasoning_effort=result["effort"], fork_turns="none")
         print(json.dumps(dict(result, status=status, reason=reason)))
         return 0 if status == "selected" else 1
 

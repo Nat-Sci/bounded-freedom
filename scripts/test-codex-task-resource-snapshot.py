@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import importlib.util
 import os
+import runpy
 import sqlite3
 import subprocess
 import sys
@@ -698,6 +699,50 @@ class TaskResourceSnapshotTest(unittest.TestCase):
 
 
 class ReceiptContractTest(unittest.TestCase):
+    def test_weighted_totals_include_cli_once_and_keep_incomplete_subtotals(self):
+        with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, HOME=root):
+            home = Path(root) / "work" / "codex"
+            home.mkdir(parents=True)
+            now = "2026-01-01T00:00:00Z"
+            end = "2026-01-01T00:01:00Z"
+            for role, model in (("chief", "gpt-6.3-astra"), ("coder", "gpt-6.1-terra")):
+                write_rollout(home / (role + ".jsonl"), [
+                    session_meta(role, now), turn_context(now, "turn", model, "medium"),
+                    token_count(now, 2_000_000, 1_000_000, 1_000_000, 600_000, 3_000_000),
+                    task_complete(now, "turn", 1200)])
+            write_sqlite(home / "state_1.sqlite", "chief", "chief.jsonl",
+                         [("coder", "coder.jsonl", "gpt-6.1-terra", "medium", "Coder")])
+            save = runpy.run_path(str(SCRIPT.with_name("codex-worker.py")))["save"]
+            row = dict(start_ms=1767225600000, complete_ms=1767225601000, role="Scout",
+                       pair="gpt-6-luna/low", usage=dict(input_tokens=2_000_000, cached_input_tokens=1_000_000,
+                       output_tokens=1_000_000, reasoning_output_tokens=600_000))
+            for parent, child in (("other", "scout"), ("chief", "coder"), ("chief", "scout")):
+                self.assertTrue(save(parent, child, row))
+            self.assertFalse(save("chief", "scout", row))
+            self.assertTrue(save("chief", "old", dict(row, start_ms=1, complete_ms=5)))
+            report = run_snapshot(home, "chief", end, workers=2)
+            price = report["reference_cost"]
+            self.assertEqual(3, price["priced_turns"])
+            self.assertEqual("complete", price["coverage"])
+            self.assertEqual(1210 + 151.25 + 15.25, price["codex_credits"])
+            self.assertAlmostEqual(48.40 + 6.05 + .61, price["api_short_usd"])
+            self.assertEqual(1000, next(r["active_elapsed_ms"] for r in report["results"]
+                                        if r["model"] == "gpt-6-luna"))
+            self.assertEqual(1, report["chief_usage_events"])
+            self.assertIsNone(report["chief_calls"])
+            self.assertTrue(save("chief", "unidentified", dict(row, pair="unknown/unknown")))
+            partial = run_snapshot(home, "chief", end, workers=3)["reference_cost"]
+            self.assertEqual(("partial", 3, 4), tuple(partial[k] for k in ("coverage", "priced_turns", "turns")))
+            self.assertEqual(price["codex_credits"], partial["codex_credits"])
+            self.assertIn("Standard subtotal", run_snapshot(home, "chief", end, "text", workers=3))
+
+    def test_incomplete_price_is_unknown_and_observed_zero_is_free(self):
+        price = runpy.run_path(str(SCRIPT))["price_turn"]
+        tokens = dict(input_tokens=0, cached_input_tokens=0, output_tokens=0)
+        self.assertEqual([0, 0], price("gpt-6.2-sol", tokens, 0))
+        for model, uncached in (("unknown", 0), ("gpt-6.2-sol", None), ("gpt-6.2-sol", 1)):
+            self.assertIsNone(price(model, tokens, uncached))
+
     def test_single_turn_quality_uses_only_chief_deltas_and_keeps_receipt_on_error(self):
         with tempfile.TemporaryDirectory() as root:
             home = Path(root)
@@ -731,6 +776,9 @@ class ReceiptContractTest(unittest.TestCase):
             self.assertEqual(30, report["uncached_input"]["median"])
             self.assertEqual(1, report["chief_usage_events"]["median"])
             self.assertIsNone(report["chief_calls"]["median"])
+            self.assertEqual(1, report["standard_estimates"][0]["observed"])
+            self.assertAlmostEqual((30*125 + 70*12.5 + 750) / 1_000_000,
+                                   report["standard_estimates"][0]["codex_credits"])
 
     def test_worker_confirmation_and_missing_host(self):
         home = mk_home()
