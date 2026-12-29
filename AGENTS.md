@@ -1,8 +1,8 @@
 # BoundedFreedom repository contract
 
-Keep this session as Chief. Use the [dispatcher](.agents/skills/cost-efficient-orchestration/SKILL.md) for substantial work and every code change. Use its checkpoint on resumption after updates. One Terra or Sol Coder or Builder owns each complete code loop. Chief decomposes, decides and accepts. Routine checks remain direct. Read [CONSTITUTION.md](CONSTITUTION.md) before changing scientific or execution contracts. Code, configuration, routing and executable workflow changes are at least S1. Follow the [Markdown math standard](docs/markdown-math.md) when formulas are present.
+Use the [research methods](docs/skill-coordination.md) when the requested output needs one. Match the scientific question to a method and load only the relevant references. General work stays direct. Leave model selection and reasoning effort with the user and host. The archived dispatcher is inactive.
 
-After any tools or worker participation, including status, end with one [TASK RESOURCE SNAPSHOT](.agents/skills/cost-efficient-orchestration/resource-receipt.md). Use `worker=0` only if confirmed. Missing usage is unknown.
+Read [CONSTITUTION.md](CONSTITUTION.md) before changing scientific or execution contracts. Use behavior checks for code, configuration and executable changes. Preserve independent scientific review and human acceptance where required. Follow the [Markdown math standard](docs/markdown-math.md) when formulas are present.
 
 ## Repository evidence
 

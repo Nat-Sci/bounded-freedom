@@ -169,9 +169,24 @@ if [ ! -d "$skills_source_dir" ]; then
   echo "Missing installer source: .agents/skills" >&2
   exit 1
 fi
+link_label() {
+  if [ "$2" = cost-efficient-orchestration ] && [ -f "$skills_source_dir/$2/PAUSED.md" ]; then
+    printf '%s support %s' "$1" "$2"
+  else
+    printf '%s Skill %s' "$1" "$2"
+  fi
+}
 skill_count=0
 for skill_source in "$skills_source_dir"/*; do
   if [ ! -d "$skill_source" ]; then
+    continue
+  fi
+  # Keep shared references and tools reachable without advertising the paused dispatcher.
+  if [ "${skill_source##*/}" = cost-efficient-orchestration ] && [ -f "$skill_source/PAUSED.md" ]; then
+    if [ -e "$skill_source/SKILL.md" ]; then
+      echo "Invalid installer source: paused dispatcher is still discoverable" >&2
+      exit 1
+    fi
     continue
   fi
   if [ ! -f "$skill_source/SKILL.md" ]; then
@@ -394,7 +409,7 @@ preflight_installation() {
       continue
     fi
     skill_name=${skill_source##*/}
-    check_link_destination "$skill_source" "$portable_skills_dir/$skill_name" "portable Skill $skill_name"
+    check_link_destination "$skill_source" "$portable_skills_dir/$skill_name" "$(link_label portable "$skill_name")"
   done
 
   if [ "$use_codex" -eq 1 ]; then
@@ -420,7 +435,7 @@ preflight_installation() {
         continue
       fi
       skill_name=${skill_source##*/}
-      check_link_destination "$skill_source" "$claude_skills_dir/$skill_name" "Claude Skill $skill_name"
+      check_link_destination "$skill_source" "$claude_skills_dir/$skill_name" "$(link_label Claude "$skill_name")"
     done
     check_managed_destination "$claude_global_instructions" "Claude CLAUDE.md"
   fi
@@ -836,7 +851,7 @@ show_status() {
       continue
     fi
     skill_name=${skill_source##*/}
-    show_link_status "$skill_source" "$portable_skills_dir/$skill_name" "portable Skill $skill_name"
+    show_link_status "$skill_source" "$portable_skills_dir/$skill_name" "$(link_label portable "$skill_name")"
   done
   show_legacy_link_status "$portable_skills_dir" "portable Skill"
   if [ "$use_codex" -eq 1 ]; then
@@ -855,7 +870,7 @@ show_status() {
         continue
       fi
       skill_name=${skill_source##*/}
-      show_link_status "$skill_source" "$claude_skills_dir/$skill_name" "Claude Skill $skill_name"
+      show_link_status "$skill_source" "$claude_skills_dir/$skill_name" "$(link_label Claude "$skill_name")"
     done
     show_legacy_link_status "$claude_skills_dir" "Claude Skill"
     show_block_status "$claude_global_instructions" "Claude CLAUDE.md" "$global_instructions_source"
@@ -895,7 +910,7 @@ for skill_source in "$skills_source_dir"/*; do
     continue
   fi
   skill_name=${skill_source##*/}
-  link_file "$skill_source" "$portable_skills_dir/$skill_name" "portable Skill $skill_name"
+  link_file "$skill_source" "$portable_skills_dir/$skill_name" "$(link_label portable "$skill_name")"
 done
 
 if [ "$use_codex" -eq 1 ]; then
@@ -927,7 +942,7 @@ if [ "$use_claude" -eq 1 ]; then
       continue
     fi
     skill_name=${skill_source##*/}
-    link_file "$skill_source" "$claude_skills_dir/$skill_name" "Claude Skill $skill_name"
+    link_file "$skill_source" "$claude_skills_dir/$skill_name" "$(link_label Claude "$skill_name")"
   done
   refresh_managed_block "$claude_global_instructions" "$global_instructions_source" "Claude CLAUDE.md"
 fi

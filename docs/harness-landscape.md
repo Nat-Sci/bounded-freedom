@@ -1,5 +1,7 @@
 # Harness landscape and integration boundary
 
+> Model selection and worker scheduling are archived. See [active research methods](skill-coordination.md) for the current behavior.
+
 Snapshot: 2026-09-06. This is a bounded catalog of the current mainstream and research-relevant systems, not a claim that every agent wrapper should become a BoundedFreedom dependency.
 
 ## Keep three objects separate

@@ -1,5 +1,7 @@
 # Ecosystem, influences, and credits
 
+> Model selection and worker scheduling are archived. See [active research methods](skill-coordination.md) for the current behavior.
+
 BoundedFreedom did not begin from a blank page. Research methods, agent Skills, scientific tools, benchmarks, and coding harnesses already solve important parts of the problem. This page explains what those projects do, what BoundedFreedom learns from them, and where the boundary remains.
 
 A link here means **influence or interoperability**, not bundled code, endorsement, or automatic trust. The Skills are an original synthesis. Third-party repositories are not vendored or installed by default.

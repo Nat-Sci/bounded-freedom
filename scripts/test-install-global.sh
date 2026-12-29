@@ -348,9 +348,13 @@ $expected_name_text"
 else
   skip "python3 with tomllib is unavailable for role TOML semantic checks"
 fi
-assert_contains 'default_subagent_model = "gpt-6.1-terra"' "$repo_root/.codex/config.toml" "untyped bounded work keeps the economical Terra fallback"
+if grep -Eq '^[[:space:]]*default_subagent_(model|reasoning_effort)[[:space:]]*=' "$all_root/.codex/config.toml"; then
+  fail "installed configuration assigns a default model or reasoning effort"
+fi
+assert_contains 'portable support cost-efficient-orchestration: linked' "$test_root/all-status.out" "paused dispatcher links only as support"
+assert_path_absent "$all_root/.agents/skills/cost-efficient-orchestration/SKILL.md" "paused dispatcher has no discoverable entry"
 assert_contains 'max_concurrent_threads_per_session = 4' "$repo_root/.codex/config.toml" "Codex permits the four-role concurrency ceiling"
-orchestration_skill="$repo_root/.agents/skills/cost-efficient-orchestration/SKILL.md"
+orchestration_skill="$repo_root/.agents/skills/cost-efficient-orchestration/PAUSED.md"
 host_routing="$repo_root/.agents/skills/cost-efficient-orchestration/host-model-routing.md"
 route_evals="$repo_root/.agents/skills/cost-efficient-orchestration/routing-evals.md"
 if command -v python3 >/dev/null 2>&1 && python3 -c 'import tomllib' >/dev/null 2>&1; then
@@ -410,7 +414,7 @@ fi
 resource_snapshot_script="$repo_root/.agents/skills/cost-efficient-orchestration/scripts/codex-task-resource-snapshot.py"
 assert_contains 'TASK RESOURCE SNAPSHOT' "$orchestration_skill" "orchestration requires a compact task resource snapshot"
 assert_contains 'pre-final checkpoint' "$orchestration_skill" "orchestration labels Skill-time resource coverage honestly"
-assert_contains 'TASK RESOURCE SNAPSHOT' "$repo_root/install/global-agents.md" "installed instructions request the resource snapshot"
+assert_not_contains 'TASK RESOURCE SNAPSHOT' "$repo_root/install/global-agents.md" "research bootstrap does not require usage reports"
 if command -v python3 >/dev/null 2>&1; then
   python3 -m py_compile "$resource_snapshot_script"
   pass "Codex task resource snapshot script has valid Python syntax"
@@ -475,8 +479,8 @@ SQL
   assert_contains '"policy_freshness":"stale"' "$test_root/checkpoint" "reading does not claim host reload"
   assert_not_contains "$old_task" "$test_root/checkpoint" "checkpoint does not publish the task identifier"
   tail -n +3 "$test_root/checkpoint" > "$test_root/checkpoint-rules"
-  cat "$repo_root/install/global-agents.md" "$orchestration_skill" > "$test_root/expected-rules"
-  assert_file_unchanged "$test_root/expected-rules" "$test_root/checkpoint-rules" "checkpoint supplies the actual managed rules and dispatcher"
+  cat "$repo_root/install/global-agents.md" > "$test_root/expected-rules"
+  assert_file_unchanged "$test_root/expected-rules" "$test_root/checkpoint-rules" "checkpoint supplies only the current research bootstrap"
   key=$(sed -n '1s/.*"checkpoint_key":"\([0-9a-f]*\)".*/\1/p' "$test_root/checkpoint")
   checkpoint_probe "$old_task" "$key" > "$test_root/ack"
   assert_contains '"checkpoint":"ack_matched"' "$test_root/ack" "same-session acknowledgement saves a reread"
@@ -569,10 +573,10 @@ assert_managed_source "$all_root/.codex/config.toml" "$repo_root/install/agents-
 assert_managed_source "$all_root/.claude/CLAUDE.md" "$repo_root/install/global-agents.md" "Claude receives the complete managed instructions"
 
 discoverable_skill_count=$(find "$repo_root/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
-if [ "$discoverable_skill_count" -ne 8 ]; then
-  fail "the repository does not expose the expected eight Skills"
+if [ "$discoverable_skill_count" -ne 7 ]; then
+  fail "the repository does not expose the expected seven research Skills"
 fi
-pass "the repository exposes the expected eight Skills"
+pass "the repository exposes the expected seven research Skills"
 discoverable_math_count=$(find "$repo_root/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md -path '*/mathematical-*/*' | wc -l | tr -d ' ')
 if [ "$discoverable_math_count" -ne 1 ]; then
   fail "the repository does not expose exactly one mathematical Skill"

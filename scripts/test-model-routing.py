@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check current routes at the policy/configuration entry points, not historical data."""
 
+import atexit
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -14,7 +16,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / ".agents/skills/cost-efficient-orchestration"
 POLICY = json.loads((SKILL / "model-routing.json").read_text())
-RESOLVER = Path(os.environ.get("MODEL_ROUTE_HELPER", SKILL / "scripts/resolve-model-route.py"))
+# Exercise the preserved algorithm in a private copy with the pause marker absent.
+_fixture = tempfile.TemporaryDirectory()
+atexit.register(_fixture.cleanup)
+_fixture_skill = Path(_fixture.name) / "skill"
+shutil.copytree(SKILL, _fixture_skill)
+(_fixture_skill / "PAUSED.md").unlink(missing_ok=True)
+RESOLVER = _fixture_skill / "scripts/resolve-model-route.py"
+ACTUAL_RESOLVER = Path(os.environ.get("MODEL_ROUTE_HELPER", SKILL / "scripts/resolve-model-route.py"))
 
 LUNA = "gpt-6-luna"
 TERRA = "gpt-6.1-terra"
@@ -63,22 +72,51 @@ class CurrentRoutingTests(unittest.TestCase):
         for task in ("inventory", "routine-review"):
             self.assertNotIn("implementation_loop", self.route(task))
 
-    def test_direct_work_excludes_code_changes(self):
-        skill = (SKILL / "SKILL.md").read_text()
-        hierarchy = (SKILL / "hierarchical-routing.md").read_text()
-        cases = (SKILL / "routing-evals.md").read_text()
-        readme = (ROOT / "README.md").read_text()
-        entries = ((ROOT / "AGENTS.md").read_text(), (ROOT / "install/global-agents.md").read_text())
-        self.assertIn("Freeze scope, inputs and a failure test for every code change", skill)
-        self.assertIn("Route code changes to a fitting writer, including straightforward fixes", hierarchy)
-        self.assertIn("return the decision to Chief for an explicit exception", hierarchy)
-        self.assertNotIn("Direct if trivial", cases)
-        self.assertNotIn("Direct S1 for code", cases)
-        self.assertIn("hands each code implementation loop to a fitting writer", readme)
-        for entry in entries:
-            self.assertIn("substantial work and every code change", entry)
-            self.assertIn("One Terra or Sol Coder or Builder owns each complete code loop", entry)
-            self.assertIn("Chief decomposes, decides and accepts", entry)
+    def test_research_entry_boundaries(self):
+        scientific = {
+            "evidence-review": "文献检索", "hypothesis-study-design": "研究设计",
+            "mathematical-methods": "统计分析", "paper-code-reproduction": "论文复现",
+            "research-software-lifecycle": "科研软件", "scientific-data-quality": "数据泄漏",
+            "scientific-figure": "科研绘图",
+        }
+        entries = ROOT / ".agents/skills"
+        self.assertEqual({path.relative_to(entries).parent.as_posix()
+                          for path in entries.rglob("SKILL.md")}, set(scientific))
+        bootstrap = (ROOT / "install/global-agents.md").read_text()
+        self.assertIn("Git operations need no research Skill", bootstrap)
+        for name, trigger in scientific.items():
+            entry = (entries / name / "SKILL.md").read_text()
+            self.assertEqual(bootstrap.count(f"`{name}`"), 1)
+            self.assertIn(f"name: {name}\n", entry)
+            self.assertRegex(entry, rf"(?m)^description: .*{trigger}")
+            for active in (entry, bootstrap):
+                self.assertNotRegex(active, r"(?i)gpt-[0-9]|resolve-model-route|codex-worker|TASK RESOURCE SNAPSHOT")
+        for path in (ROOT / "AGENTS.md", ROOT / "install/global-agents.md"):
+            text = path.read_text().lower()
+            for phrase in ("substantial work and every code change", "chief decomposes, decides and accepts",
+                           "one terra or sol coder or builder owns"):
+                self.assertNotIn(phrase, text)
+
+    def test_actual_entry_points_are_paused_before_catalog_access(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stub = root / "codex"
+            stub.write_text("#!/bin/sh\ntouch \"$STUB_CALLED\"\nexit 3\n")
+            stub.chmod(0o755)
+            env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"],
+                       STUB_CALLED=str(root / "called"))
+            for script, args in ((ACTUAL_RESOLVER, ["inventory", "--surface", "app-worker", "--available", "gpt-6.1-terra/low"]),
+                                 (ACTUAL_RESOLVER, ["inventory", "--surface", "cli", "--cli-catalog", str(root / "missing")]),
+                                 (ACTUAL_RESOLVER.with_name("codex-worker.py"), ["inventory"]),
+                                 (ACTUAL_RESOLVER.with_name("codex-worker.py"), ["inventory", "--run", "--risk", "S1"])):
+                result = subprocess.run([sys.executable, str(script), *args], env=env, text=True, capture_output=True)
+                self.assertNotEqual(0, result.returncode)
+                self.assertEqual({"status": "blocked", "reason": "model_selection_paused"}, json.loads(result.stdout))
+                self.assertFalse((root / "called").exists())
+            identity = subprocess.run([sys.executable, str(ACTUAL_RESOLVER.with_name("codex-worker.py")),
+                                       "--check", "invalid"], env=env, text=True, capture_output=True)
+            self.assertEqual("invalid_request_or_unavailable", json.loads(identity.stdout)["reason"])
+            self.assertFalse((root / "called").exists())
 
     def route(self, task, *args, surface="app-worker", available=DESKTOP, stdin=None, ok=True):
         with tempfile.TemporaryDirectory() as cwd:
@@ -358,9 +396,8 @@ class CurrentRoutingTests(unittest.TestCase):
         installed = tomllib.loads((ROOT / "install/agents-config.toml").read_text())
         self.assertEqual(project, installed)
         agents = project["agents"]
-        self.assertEqual([TERRA, "low"], POLICY["untyped"])
-        self.assertEqual(POLICY["untyped"],
-                         [agents["default_subagent_model"], agents["default_subagent_reasoning_effort"]])
+        self.assertNotIn("default_subagent_model", agents)
+        self.assertNotIn("default_subagent_reasoning_effort", agents)
         self.assertEqual(4, agents["max_concurrent_threads_per_session"])
         self.assertEqual(1, agents["max_depth"])
         manifest = (ROOT / "install/codex-role-files.txt").read_text().splitlines()
@@ -378,6 +415,7 @@ class CurrentRoutingTests(unittest.TestCase):
                 self.assertNotIn("model", role)
                 self.assertNotIn("model_reasoning_effort", role)
                 self.assertEqual(sandbox, role["sandbox_mode"])
+                self.assertNotRegex(role.get("developer_instructions", "").lower(), r"(?:must|required to) (?:use|select|run) (?:a )?(?:model|gpt)")
 
     def test_balanced_sol_does_not_trigger_family_gate(self):
         gate = self.text.split("## Capability gates\n", 1)[1].split("\n## ", 1)[0]

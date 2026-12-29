@@ -1,5 +1,7 @@
 # Routing evaluation prompts
 
+> Archived routing policy. Model selection is paused. See [active research methods](../../../docs/skill-coordination.md).
+
 For material routing changes, test representative decisions using the actual resolver and the appropriate launch controls. Where available, add an independent, read-only planning pass on ambiguous cases without the expected answers. State shared context and limitations. These prompts alone cannot verify a launch. Unless specified, assume four unpinned roles, supported Terra, Sol 6.2 and Astra 6.3 pairs, no applicable quota block, and Luna only where supplied.
 
 | Prompt | Expected route |

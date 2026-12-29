@@ -1,5 +1,7 @@
 # Quality checks
 
+> Archived routing policy. Model selection is paused. See [active research methods](../../../docs/skill-coordination.md).
+
 For substantive work, freeze one claim, its acceptance authority, a credible failure and the observation that distinguishes them. Reuse an existing test if it can detect the failure. For code, exercise the actual interface on a boundary or failure input and check the resulting state. For research, name a rival explanation, a contrasting prediction and the smallest permitted test. Report what remains unresolved. A proposed experiment is not an observed result.
 
 ## Independent review

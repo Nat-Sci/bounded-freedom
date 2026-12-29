@@ -1,6 +1,6 @@
 ---
 name: research-software-lifecycle
-description: Plan and verify research software baselines, capability increments, migrations and releases. Skip routine fixes with no lifecycle decision.
+description: Plan or verify a research software baseline, capability increment, migration or release (科研软件、基线、迁移、发布). Skip isolated routine fixes without a lifecycle decision.
 ---
 
 # Research software lifecycle
@@ -17,7 +17,7 @@ Treat research software as a living container for validated capabilities, not as
 
 Read [references/maturity-contract.md](references/maturity-contract.md) for the persistent container fields, baseline and increment states, migration checks, proportionate maturity requirements, and optional tool routes. Load the sections needed by the selected entry rather than treating every route as required work.
 
-Link retained methods, studies, runs and publications without duplicating their evidence. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+Link retained methods, studies, runs and publications without duplicating their evidence.
 
 ## Keep four decisions separate
 
@@ -70,6 +70,5 @@ For focused questions give findings, evidence and limits. For a full handoff inc
   increment preserves the declared interface and checks; it does not prove the
   underlying theorem, model validity, or clinical claim.
 - Do not add hosted services, publish releases, or mutate external systems without the required authority.
-- Do not create a second Chief, standing software crew, persistent agent runtime, or competing S0–S4 system.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

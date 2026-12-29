@@ -1,5 +1,7 @@
 # Hierarchical routing and calibration
 
+> Archived routing policy. Model selection is paused. See [active research methods](../../../docs/skill-coordination.md).
+
 Use for substantial implementation, delegation or multiple phases. The name of the current model alone does not trigger this procedure.
 
 ## Phase control

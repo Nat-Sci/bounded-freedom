@@ -4,12 +4,17 @@ set -eu
 
 usage() {
   printf '%s\n' 'Usage: sh start-sol-chief.sh [--handoff FILE | --ephemeral-read-only --handoff FILE]' \
-    'Brief: regular, nonblank file, at most 16384 bytes. No arguments starts interactive Codex.'
+    'Brief: regular, nonblank file, at most 16384 bytes. Interactive launch requires active model selection.'
 }
 
 if [ "$#" -eq 1 ] && [ "$1" = "--help" ]; then
   usage
   exit 0
+fi
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -e "$script_dir/../PAUSED.md" ]; then
+  printf '%s\n' 'model_selection_paused' >&2
+  exit 1
 fi
 if [ "$#" -eq 0 ]; then
   exec codex --model gpt-6.2-sol -c 'model_reasoning_effort="max"'

@@ -1,6 +1,6 @@
 ---
 name: scientific-data-quality
-description: Audit scientific data intake, schema, missingness, exclusions, leakage, splits and transformation lineage before inference.
+description: Audit scientific data intake, schema, missingness, exclusions, leakage, splits and lineage (科研数据质量、数据检查、数据泄漏、数据划分). Distinguish data conformance from statistical inference.
 ---
 
 # Scientific data quality
@@ -11,7 +11,7 @@ The project owns scientific meaning, cohort rules, instruments, privacy policy, 
 
 Read [references/data-quality-contract.md](references/data-quality-contract.md) for the required fields, leakage questions, lineage states, and output templates. Use the smallest sections needed by the task.
 
-For downstream work, link only the audited data, transformations and evidence used. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+For downstream work, link only the audited data, transformations and evidence used.
 
 ## Select the entry
 
@@ -27,12 +27,12 @@ For downstream work, link only the audited data, transformations and evidence us
 1. Select one entry and freeze the dataset boundary, scientific purpose, population or unit of analysis, authoritative project rules, permitted actions, and acceptance evidence.
 2. Assign stable identities to source snapshots and record provenance without copying private local layout into retained artifacts.
 3. Write the expected data contract before evaluating conformance. Mark each field or rule as project-declared, source-documented, or newly proposed.
-4. Profile only the necessary aggregate properties. Keep direct observations separate from validation rules and from human or Chief decisions.
+4. Profile only the necessary aggregate properties. Keep direct observations separate from validation rules and from human decisions.
 5. Record every exclusion, coercion, recode, imputation, aggregation, or derived feature as an ordered transformation. Do not alter source data in place.
 6. Audit leakage before fitting or selecting on outcomes. Split by the true independence unit; fit learned preprocessing, imputation, selection, and tuning only on training data; apply frozen transforms to held-out data.
 7. Verify row or entity accounting across stages, key constraints, missingness and validity checks, exclusion counts, lineage completeness, and split disjointness appropriate to the project.
 8. Classify each issue as `pass`, `warning`, `fail`, or `unknown`. A warning accepted for one purpose remains visible and does not become a pass.
-9. Return the bounded contract and uncertainty. Handoff to project analysis, study design, reproduction, figure, or software work only after Chief accepts the quality gate.
+9. Return the bounded contract and uncertainty. Handoff to project analysis, study design, reproduction, figure, or software work when the relevant quality gate is accepted.
 
 Where rows can repeat across visits or sites, check held-out independence at the intended unit. Trace fitted transforms back to the training split.
 
@@ -66,4 +66,4 @@ For focused questions give findings, evidence and limits. For a full handoff inc
 - This Skill does not perform statistical inference, interpret p-values or effects, choose a preferred hypothesis after results, draw the final scientific figure, or own an end-to-end ETL/model/deployment pipeline.
 - Do not retain raw sensitive values, row-level identifiers, credentials, message content, private host paths, or unnecessary samples in reports or worker returns.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

@@ -1,6 +1,6 @@
 ---
 name: evidence-review
-description: Find, screen and synthesize research literature for a rapid scan, systematic review, evidence map or bounded novelty check. Use study design for new hypotheses.
+description: Find, screen and synthesize research evidence (文献检索、证据综述、系统综述、证据地图、创新性检索). Distinguish bounded review from designing a new study or reproducing one paper.
 ---
 
 # Evidence review
@@ -17,7 +17,7 @@ Read [references/modes-and-schema.md](references/modes-and-schema.md) before sys
 
 Read [references/search-and-citation.md](references/search-and-citation.md) when using seed papers, citation searching, a domain-specific search profile, or search repair. It defines how those methods are calibrated, logged, repaired, and stopped.
 
-For downstream work or durable reviews, preserve source and claim links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+For downstream work or durable reviews, preserve source and claim links.
 
 ## Freeze before searching
 
@@ -77,4 +77,4 @@ For focused questions give findings, evidence and limits. For a full handoff inc
   Evidence review still owns corpus boundaries and source support; the
   mathematical Skill does not reopen the search by itself.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

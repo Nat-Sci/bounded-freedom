@@ -1,3 +1,5 @@
+<!-- Archived policy. This file is the pause marker. Retain it while model selection is off. -->
+
 ---
 name: cost-efficient-orchestration
 description: Coordinate repository and research work, worker routing, scientific risk, independent review and deployment. Routine checks and non-code typos can run directly.

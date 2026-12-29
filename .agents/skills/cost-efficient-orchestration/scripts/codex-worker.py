@@ -184,6 +184,8 @@ class Parser(argparse.ArgumentParser):
 def main(args):
     if len(args) == 2 and args[0] == "--check":
         return check(args[1])
+    if (HERE.parent / "PAUSED.md").exists() and args not in (["--help"], ["-h"]):
+        return {"status": "blocked", "reason": "model_selection_paused"}
     parser = Parser(allow_abbrev=False)
     parser.add_argument("task")
     parser.add_argument("--subtype", default="default")

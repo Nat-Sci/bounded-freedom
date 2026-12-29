@@ -1,6 +1,6 @@
 # Search strategy, seed papers, and citation searching
 
-Read this reference only when an evidence review uses seed papers, citation searching, domain adaptation, or search repair. These are details inside `evidence-review`; they do not change Chief routing, execution contracts, model selection, or S0-S4 assurance.
+Read this reference only when an evidence review uses seed papers, citation searching, domain adaptation, or search repair. Preserve the agreed review scope and evidence standard.
 
 ## Keep four objects separate
 

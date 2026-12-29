@@ -386,7 +386,7 @@ print(json.dumps(dict(status='ok', source_commit='0' * 40, policy_fingerprint=fi
         expected = (self.repo / ".agents/skills/cost-efficient-orchestration").resolve()
         self.assertEqual(link.resolve(), expected)
         # A staged policy change requires refresh, while unrelated edits survive.
-        policy = self.repo / ".agents/skills/cost-efficient-orchestration/SKILL.md"
+        policy = self.repo / ".agents/skills/cost-efficient-orchestration/PAUSED.md"
         policy.write_text(policy.read_text() + "\nFirst fixture revision.\n")
         self.git("add", "--", str(policy))
         self.write("artifact", "unrelated working edit")
@@ -408,7 +408,7 @@ print(json.dumps(dict(status='ok', source_commit='0' * 40, policy_fingerprint=fi
         self.assertEqual(second["deployment"], "completed")
         self.assertNotEqual(evidence["policy_fingerprint"], second["deployment_evidence"]["policy_fingerprint"])
         self.assertEqual(link.resolve(), expected)
-        self.assertIn("Second fixture revision", (link / "SKILL.md").read_text())
+        self.assertIn("Second fixture revision", (link / "PAUSED.md").read_text())
         retry = self.release(*args)
         self.assertEqual(retry["deployment"], "already_completed")
         self.assertEqual(retry["deployment_evidence"],
@@ -425,7 +425,7 @@ print(json.dumps(dict(status='ok', source_commit='0' * 40, policy_fingerprint=fi
         target = self.root / "target"
         args = ("--commit", "--message", "release", "--push", "--deploy-target", str(target))
         for name in ("scripts/deploy-verify.py", "scripts/install-global.sh",
-                     ".agents/skills/cost-efficient-orchestration/SKILL.md"):
+                     ".agents/skills/cost-efficient-orchestration/PAUSED.md"):
             path = self.repo / name
             original = path.read_bytes()
             path.write_bytes(original + b"\n# unchecked input\n")

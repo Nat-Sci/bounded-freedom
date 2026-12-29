@@ -132,7 +132,7 @@ if [ "$scope" != "children" ]; then
       key=$(printf '%s\n' "$thread_id" "$thread_created_at" "$policy_installed_at" "$installed_fingerprint" |
         python3 -I -c 'import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:24])' 2>/dev/null) || key=
       if [ -z "$key" ] || [ "$ack" != "$key" ]; then
-        entry=$(cat "$script_repo_root/install/global-agents.md" "$script_directory/../SKILL.md" 2>/dev/null) || entry=
+        entry=$(cat "$script_repo_root/install/global-agents.md" 2>/dev/null) || entry=
       fi
     fi
     source_fingerprint=

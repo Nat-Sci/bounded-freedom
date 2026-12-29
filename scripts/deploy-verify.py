@@ -52,7 +52,8 @@ def contract(host, skills, roles, version):
                    "role file installation does not verify live role launch or model selection"}
     for prefix in (["portable"] + (["Claude"] if host in ("claude", "all") else [])):
         for name in skills:
-            label = f"{prefix} Skill {name}"
+            kind = "support" if name == "cost-efficient-orchestration" and (REPO / ".agents/skills" / name / "PAUSED.md").is_file() else "Skill"
+            label = f"{prefix} {kind} {name}"
             required.add(f"{label}: linked")
             apply_lines.update((f"link: {label}", f"link ok: {label}"))
         for name in LEGACY:

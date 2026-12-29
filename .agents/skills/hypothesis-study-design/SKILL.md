@@ -1,6 +1,6 @@
 ---
 name: hypothesis-study-design
-description: Turn observations into competing hypotheses, falsifiable predictions, discriminating studies or prespecified analysis plans.
+description: Develop competing hypotheses, falsifiable predictions and prespecified studies or analysis plans (科研假设、研究设计、实验设计、预注册). Distinguish planning from literature review or post hoc interpretation.
 ---
 
 # Hypothesis and study design
@@ -13,7 +13,7 @@ Record the observation or problem, the available evidence, the target population
 
 Read [references/study-card.md](references/study-card.md) when a study, experiment, preregistration, or statistical analysis plan is required.
 
-When updating or handing off a hypothesis, link the relevant evidence and predictions. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+When updating or handing off a hypothesis, link the relevant evidence and predictions.
 
 ## Workflow
 
@@ -25,7 +25,7 @@ When updating or handing off a hypothesis, link the relevant evidence and predic
 6. Surface confounders, selection effects, leakage, reverse causation, measurement error, and plausible alternative explanations.
 7. Define the estimand, unit of analysis, outcomes, uncertainty, missing-data handling, multiplicity, and sensitivity analyses before examining confirmatory results.
 8. Mark the human freeze point for hypotheses, exclusions, outcomes, and analysis choices.
-9. Emit bounded next actions: a missing-evidence query, a claim or method reproduction target, or a frozen study and implementation contract. Let Chief route each action separately.
+9. Emit bounded next actions: a missing-evidence query, a claim or method reproduction target, or a frozen study and implementation contract. Keep each action separately scoped.
 
 If two mechanisms predict the same observation, identify the smallest contrast where they disagree. If none is feasible, leave the mechanism unresolved.
 
@@ -59,4 +59,4 @@ For focused questions give findings, evidence and limits. For a full handoff inc
 - Do not optimize the design around a desired significant result.
 - Ethics approval, clinical interpretation, primary claims, and irreversible study choices remain human decisions.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

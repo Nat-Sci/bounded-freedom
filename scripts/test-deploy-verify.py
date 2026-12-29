@@ -89,7 +89,7 @@ class DeploymentTests(unittest.TestCase):
         first = self.command("--apply")
         fingerprint, commit = first["policy_fingerprint"], first["source_commit"]
         self.command("--check", "--expect-policy-fingerprint", fingerprint)
-        source = self.source / ".agents/skills/cost-efficient-orchestration/SKILL.md"
+        source = self.source / ".agents/skills/cost-efficient-orchestration/PAUSED.md"
         source.write_bytes(source.read_bytes() + b"\nDirty policy change\n")
         before = tree(self.target)
         stale = self.command("--apply", "--expect-policy-fingerprint", fingerprint, ok=False)
@@ -113,7 +113,7 @@ class DeploymentTests(unittest.TestCase):
         helper.write_text(original)
         installer = self.source / "scripts/install-global.sh"
         installer.write_text(installer.read_text().replace('show_status\n  exit 0',
-            'show_status\n  echo "# changed during check" >> "$repo_root/.agents/skills/cost-efficient-orchestration/SKILL.md"\n  exit 0'))
+            'show_status\n  echo "# changed during check" >> "$repo_root/.agents/skills/cost-efficient-orchestration/PAUSED.md"\n  exit 0'))
 
     def test_stale_source_and_repair(self):
         self.command("--apply")

@@ -1,12 +1,14 @@
 # Host and model routing
 
+> Archived routing policy. Model selection is paused. See [active research methods](../../../docs/skill-coordination.md).
+
 Map portable contracts to real host controls; re-check availability, price, permissions, tool reliability, and context behavior on host changes. Contract controls ownership/permissions/independence; lane selects model/effort.
 
 ## Metadata and precedence
 
 Preserve the active Chief, including a user-selected Astra/max. The worker matrix and escalation gates apply to new assignments. A CLI or desktop catalog establishes choices only on its own surface. It cannot establish a launch, runtime identity, permission, price or quality.
 
-All four [role files](../../../install/codex-role-files.txt) omit model and effort. Bind both on launch. A stale profile can override the requested pair. Stop on observed mismatch and preserve the original plan. Use [runtime evidence](SKILL.md#one-visible-start-receipt) and [freshness](operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) separately.
+All four [role files](../../../install/codex-role-files.txt) omit model and effort. Bind both on launch. A stale profile can override the requested pair. Stop on observed mismatch and preserve the original plan. Use [runtime evidence](PAUSED.md#one-visible-start-receipt) and [freshness](operations-and-lifecycle.md#policy-freshness-and-usage-cohorts) separately.
 
 ## Single-Chief cross-entry
 

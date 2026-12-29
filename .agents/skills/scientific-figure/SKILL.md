@@ -1,6 +1,6 @@
 ---
 name: scientific-figure
-description: Create, revise or audit scientific figures for faithful encoding, provenance, anatomical orientation, editable sources and rendered quality.
+description: Create, revise or audit scientific figures and their rendered fidelity, provenance and orientation (科研绘图、论文图、图像方向、图表审查). Distinguish visual communication from generating scientific evidence.
 ---
 
 # Scientific figure
@@ -33,7 +33,7 @@ Preserve two authorities when they differ: data and analysis code own values and
 
 Read [suite manifest and QA](references/suite-manifest-and-qa.md) when tracking panels, revisions, rebuilds, shared Figure 1-N semantics, or machine checks.
 
-For retained findings, link only the records used in this figure. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+For retained findings, link only the records used in this figure.
 
 ## Required controls
 
@@ -74,4 +74,4 @@ For focused questions give findings, evidence and limits. For a full handoff inc
   relevant mathematical Skill. Figure work may visualize or typeset them, but
   it must not silently repair, simplify, or invent their scientific meaning.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

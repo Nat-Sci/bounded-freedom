@@ -1,6 +1,6 @@
 ---
 name: mathematical-methods
-description: Map existing claims, equations, code and data. Analyze statistical methods, longitudinal models, network properties, losses or optimization. Excludes machine-verified proof.
+description: Map claims, equations, code and data, then analyze statistical models, neural-network properties, losses or optimization (数学建模、统计分析、纵向与横断面分析、临床预测验证、网络数学、损失函数、优化). Exclude routine typesetting and machine-checked proofs.
 ---
 
 # Mathematical methods
@@ -22,7 +22,7 @@ An accepted and versioned problem map may be reused. Do not remap an unchanged s
 
 ## Select one method module
 
-Stop after the problem map if it answers the user's question. Otherwise, after Chief accepts that map, read at most one primary module for the current work unit:
+Stop after the problem map if it answers the user's question. Otherwise, after the map is accepted, read at most one primary module for the current work unit:
 
 | Bounded question | On-demand module |
 | --- | --- |
@@ -34,7 +34,7 @@ An optional next-module recommendation does not authorize executing it. If a fur
 
 Switch modules only after accepting a checkpoint with the source map, definitions, findings, open question, next check and stop condition.
 
-For retained inputs or results, carry only the relevant source and claim links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+For retained inputs or results, carry only the relevant source and claim links.
 
 For a disputed mechanism, identify a rival mathematical explanation. Specify one counterexample or minimal comparison, the predictions under both explanations and what remains unidentified.
 
@@ -57,6 +57,5 @@ For focused questions give findings, evidence and limits. For a full handoff inc
 - `scientific-data-quality` owns schema, exclusions, transformation provenance, split integrity, and leakage. Passing QC does not validate a statistical or mathematical claim.
 - Algebra, symbolic manipulation, automatic differentiation, diagnostics, numerical probes, unit tests, and absence of a counterexample do not certify a universal theorem.
 - Analysis does not authorize unrestricted implementation, training, clinical thresholds, individual diagnosis, treatment, or deployment.
-- Chief retains execution, model, reasoning effort, delegation, S0-S4 assurance, module transitions, and final acceptance. A method module cannot switch Chief's active model.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

@@ -24,11 +24,9 @@ The current primary session in the active harness is the Chief. It may delegate 
 
 Before nontrivial implementation, record the objective, scope, assumptions, permitted and prohibited changes, verification, stop conditions, and unresolved uncertainty. Revisions must be explicit.
 
-## Least costly capable worker
+## Method and execution
 
-Use no worker unless delegation adds clear value. When it does, select the least expensive model capable of the bounded work unit. Escalate because of evidence, ambiguity, failure, or risk—not because a task has been given a prestige label.
-
-An execution contract defines scope, permissions, ownership, and independence—not intelligence. Choose model family and reasoning effort separately for each bounded work unit.
+Select a scientific method by the result needed. Preserve the user's model and reasoning settings. Keep permissions, ownership and review independence explicit. Delegate only when a bounded assignment adds clear value.
 
 ## Bounded delegation
 
@@ -44,7 +42,7 @@ Completion requires evidence appropriate to the claim: diffs, tests, numerical c
 
 ## Auditable decisions
 
-Record consequential objectives, selected workers and models, evidence, alternatives, decisions, verification, and remaining uncertainty. Preserve decisions, not hidden chain-of-thought.
+Record consequential objectives, evidence, alternatives, decisions, verification, and remaining uncertainty. Preserve decisions, not hidden chain-of-thought.
 
 ## Priority
 

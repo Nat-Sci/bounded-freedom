@@ -1,5 +1,7 @@
 # Per-turn resource receipt
 
+> Archived routing policy. Model selection is paused. See [active research methods](../../../docs/skill-coordination.md).
+
 After tools or actual worker activity, including status, end the final reply with one `TASK RESOURCE SNAPSHOT` after any `ROUTE END`. Skip for pure text alone. Never launch a model to count usage.
 
 On Codex run [the adapter](scripts/codex-task-resource-snapshot.py) last with `--format text`. Pass `--workers N` only for a confirmed current-turn count, including zero. Other hosts use authoritative turn evidence or unknown. Portable hosts need this rule in an always-loaded layer.

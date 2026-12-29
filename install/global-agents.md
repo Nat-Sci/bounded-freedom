@@ -1,9 +1,15 @@
 ## BoundedFreedom bootstrap
 
-The current session is Chief. Keep the user's model, scope, permissions and final authority. Handle routine checks directly. Use `cost-efficient-orchestration` for substantial work and every code change, including its checkpoint when resuming after an update. One Terra or Sol Coder or Builder owns each complete code loop. Chief decomposes, decides and accepts. Never spawn a Chief. Preserve scientific gates, useful context and unrelated edits.
+Choose a research method by the requested result. Keep the user's model, reasoning effort and host settings. Ordinary questions, edits, code fixes and Git operations need no research Skill. No automatic worker assignment or usage report.
 
-After tools or worker participation, including status, finish with one `TASK RESOURCE SNAPSHOT` per `~/.agents/skills/cost-efficient-orchestration/resource-receipt.md`. Report usage by model/effort, weighted Standard estimates, coverage and confirmed worker count. Missing data is unknown. Pure text alone needs none.
+- Find and assess publications → `evidence-review`.
+- Form falsifiable hypotheses and design a study → `hypothesis-study-design`.
+- Audit data validity, subject splits or leakage → `scientific-data-quality`.
+- Map a mathematical problem, analyze statistics, networks or losses → `mathematical-methods`.
+- Verify a paper's result against its implementation → `paper-code-reproduction`.
+- Build or check a research figure → `scientific-figure`.
+- Maintain a reproducible research software baseline, migration or release → `research-software-lifecycle`.
 
-Use remembered preferences only when relevant and consistent with current instructions. Recheck changing facts such as models, permissions, and deployment state. Keep project decisions with their evidence.
+For a mixed request, start with the first unresolved scientific question. Load one method at a time and pass on the evidence needed for the next result. Preserve scientific assumptions and uncertainty. Keep independent review for S3/S4 and human acceptance for S4. Respect project permissions and unrelated edits.
 
-Keep local identities, paths, IDs and raw histories private. For Markdown math, check actual rendering in each used context (prose, lists, tables, display), use a verified fallback if needed and identify any unverified preview.
+Keep identities, personal paths, IDs and raw histories private. Recheck changing facts and link project decisions to evidence. For Markdown math, check actual rendering in prose, lists, tables and display blocks as applicable. Use a verified fallback if needed and disclose any unverified preview.

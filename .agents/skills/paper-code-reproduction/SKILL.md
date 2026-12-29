@@ -1,6 +1,6 @@
 ---
 name: paper-code-reproduction
-description: Trace a published claim to its implementation, select a reproduction target and test protocol fidelity or agreement with the reported result.
+description: Trace a paper claim to code and test reproduction fidelity or result agreement (论文复现、代码复现、方法复现). Distinguish one named paper and observable from a broad literature review.
 ---
 
 # Paper-code reproduction
@@ -28,7 +28,7 @@ For example, `author code, repaired + smoke` and `independent implementation + c
 
 Read [references/reproduction-contract.md](references/reproduction-contract.md) before mutation, execution, or a claim-level result.
 
-For retained inputs or outputs, preserve original claim, hypothesis, prediction and study links. [Lineage](../cost-efficient-orchestration/research-lineage.md)
+For retained inputs or outputs, preserve original claim, hypothesis, prediction and study links.
 
 ## Freeze the target
 
@@ -85,4 +85,4 @@ For focused questions give findings, evidence and limits. For a full handoff inc
 - Do not tune toward reported values or silently downscale a retained claim. Change the target explicitly or report it as blocked.
 - A reproduction finding may update confidence in a bounded claim, but successful execution or software tests do not create new scientific evidence by themselves.
 
-[Routing](../cost-efficient-orchestration/SKILL.md) · [Usage after tools or workers](../cost-efficient-orchestration/resource-receipt.md) · [Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)

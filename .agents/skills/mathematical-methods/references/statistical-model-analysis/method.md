@@ -37,7 +37,7 @@ An S3 inference requires independent review because of consequence, not because 
 6. For reconstruction or audit, map each mathematical component to code, data fields, fitted objects, diagnostics, and reported tables or figures. Surface defaults and preprocessing that change the effective model.
 7. Specify validation, residual or posterior checks, calibration when predictive, multiplicity handling, robustness, sensitivity analysis, and conditions that would invalidate the conclusion.
 8. Separate numerical observations from interpretation. State the strongest supported claim and the claims that remain unavailable.
-9. If code changes are authorized, freeze one implementation contract and let Chief route that later unit to Coder or Builder. Re-audit the resulting observable before accepting inference.
+9. If code changes are authorized, agree on an implementation contract before editing. Re-audit the resulting observable before accepting inference.
 
 ## Required return
 
@@ -63,5 +63,5 @@ An S3 inference requires independent review because of consequence, not because 
   convergence, or another universal property, record the proposition and
   assumptions and return `formal-proof-gap`; statistical diagnostics do not
   discharge it.
-- Chief retains execution, model, reasoning effort, delegation, S0-S4 assurance, module transitions, and final acceptance.
+- Keep the agreed scientific safeguards and human acceptance criteria in effect.
 - Return to the parent `mathematical-methods` Skill after this bounded module; do not invoke another module recursively.

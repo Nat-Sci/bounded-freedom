@@ -30,7 +30,7 @@ Do not escalate because the network is large. Reduce it to the smallest subgraph
 6. Separate structural properties from training outcomes. Analyze identifiability, degeneracy, stability, conditioning, and optimization interaction only within the assumptions supported by evidence.
 7. For redesign, compare the current and proposed mathematical systems, name the deficiency addressed, predict observable changes, preserve required interfaces, and define a decisive baseline or ablation.
 8. Record every theorem-like statement as a proof obligation with assumptions and evidence level. If strict proof is required, return `formal-proof-gap`.
-9. Return the network contract, findings, counterexamples or unresolved questions, and one next bounded action. Implementation and training remain separate Chief-routed work units.
+9. Return the network contract, findings, counterexamples or unresolved questions, and one next bounded action. Keep implementation and training separate from analysis.
 
 ## Required return
 
@@ -51,5 +51,5 @@ Do not escalate because the network is large. Reduce it to the smallest subgraph
 - Keep architecture mathematics separate from loss semantics. Return a frozen handoff to the parent when the next work unit requires the [loss, objective, and optimization module](../loss-objective-optimization/method.md).
 - Do not silently change data, labels, splits, clinical targets, or scientific hypotheses to make an architectural proposal work.
 - Strict formal proof and proof-assistant verification are an explicit Future Work gap. Do not use plausible derivations, symbolic algebra, or empirical testing as certification.
-- Chief retains execution, model, reasoning effort, delegation, S0-S4 assurance, module transitions, and final acceptance.
+- Keep the agreed scientific safeguards and human acceptance criteria in effect.
 - Return to the parent `mathematical-methods` Skill after this bounded module; do not invoke another module recursively.

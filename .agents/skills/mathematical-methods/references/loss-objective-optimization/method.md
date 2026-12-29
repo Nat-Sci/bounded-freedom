@@ -52,5 +52,5 @@ Keep network-wide architectural redesign in the [neural-network mathematical ana
 - Numerical gradient checks and finite examples verify sampled behavior, not a universal theorem.
 - Do not tune objective weights on held-out evaluation data or report post hoc ablations as confirmatory.
 - Do not change network architecture, data contract, target label, clinical threshold, or primary hypothesis without a separately frozen and authorized work unit.
-- Chief retains execution, model, reasoning effort, delegation, S0-S4 assurance, module transitions, and final acceptance.
+- Keep the agreed scientific safeguards and human acceptance criteria in effect.
 - Return to the parent `mathematical-methods` Skill after this bounded module; do not invoke another module recursively.

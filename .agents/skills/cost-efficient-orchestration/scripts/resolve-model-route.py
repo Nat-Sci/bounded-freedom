@@ -36,6 +36,9 @@ def cli_catalog_pairs(document):
 
 
 def main():
+    if (POLICY.parent / "PAUSED.md").exists() and sys.argv[1:] not in (["--help"], ["-h"]):
+        print(json.dumps({"status": "blocked", "reason": "model_selection_paused"}))
+        return 1
     try:
         policy = json.loads(POLICY.read_text(encoding="utf-8"))
     except (OSError, ValueError):
