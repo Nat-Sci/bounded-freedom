@@ -7,7 +7,7 @@ description: Map claims, equations, code and data, then analyze statistical mode
 
 Recover the mathematical problem defined by existing artifacts, then apply one bounded mathematical method. Keep source statements, executable behavior, analyst derivation, and proposed changes distinguishable.
 
-Use this single entry. Load only the relevant reference.
+Use this single entry. For imaging statistics, consult [neuroimaging analysis checks](../scientific-data-quality/references/neuroimaging.md#analysis) only when acquisition, site or spatial assumptions affect the answer.
 
 ## Start with the problem map
 

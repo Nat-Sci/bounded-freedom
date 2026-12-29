@@ -2,7 +2,7 @@
 
 > **Boundaries turn capability into reliable action.**
 
-Current package: **v0.12.1 — Quality First**.
+Current package: **v0.13.0 — Quality First**.
 
 **Research methods are active. Automatic model selection is paused.** Choose a Skill by the scientific result you need. Your host and personal settings control the model and reasoning effort. Ordinary questions, code edits and Git operations can proceed directly.
 
@@ -17,10 +17,12 @@ Current package: **v0.12.1 — Quality First**.
 | Data contract, exclusions, missingness, split or leakage checks | [scientific-data-quality](.agents/skills/scientific-data-quality/SKILL.md) |
 | Mathematical formulation, statistical analysis, network behavior or loss analysis | [mathematical-methods](.agents/skills/mathematical-methods/SKILL.md) |
 | Comparison of a paper's claims with an implementation and results | [paper-code-reproduction](.agents/skills/paper-code-reproduction/SKILL.md) |
-| A scientific figure with provenance and visual checks | [scientific-figure](.agents/skills/scientific-figure/SKILL.md) |
-| A reproducible research software baseline, migration or release | [research-software-lifecycle](.agents/skills/research-software-lifecycle/SKILL.md) |
+| Whether a result supports the proposed conclusion | [scientific-results-audit](.agents/skills/scientific-results-audit/SKILL.md) |
+| Scientific figures or a paper-wide review of figures, tables and captions | [scientific-figure](.agents/skills/scientific-figure/SKILL.md) |
+| A manuscript, bilingual revision, reviewer response or citation check | [scientific-writing](.agents/skills/scientific-writing/SKILL.md) |
+| An experiment decision record, software baseline, migration or release | [research-software-lifecycle](.agents/skills/research-software-lifecycle/SKILL.md) |
 
-Start with the first unresolved question. A request to audit subject overlap belongs to data quality even when the data come from an MRI study. A request to verify the orientation of the same study's panels belongs to figures. The [coordination guide](docs/skill-coordination.md) gives examples and describes the three optional modules behind the single mathematics entry.
+These nine entries load [specialized references](docs/skill-coordination.md#on-demand-references) only when needed. For example, if a draft claims better individual identification from lower reconstruction loss, audit that inference first. Carry the supported finding and its limits into the draft. A straightforward wording change can proceed directly.
 
 The four Codex roles retain their permission boundaries. The package leaves the subagent model and effort defaults commented out. The [archived dispatcher](.agents/skills/cost-efficient-orchestration/PAUSED.md) has no discoverable Skill entry. Its pause marker blocks model selection, managed worker launches and the dedicated Sol launcher. Standalone verification and release tools remain available. Host-native delegation can still occur.
 

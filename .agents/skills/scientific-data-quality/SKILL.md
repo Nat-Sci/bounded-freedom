@@ -11,6 +11,8 @@ The project owns scientific meaning, cohort rules, instruments, privacy policy, 
 
 Read [references/data-quality-contract.md](references/data-quality-contract.md) for the required fields, leakage questions, lineage states, and output templates. Use the smallest sections needed by the task.
 
+For imaging data, use [neuroimaging checks](references/neuroimaging.md#data-and-provenance) only when scan identity, acquisition or spatial provenance matters.
+
 For downstream work, link only the audited data, transformations and evidence used.
 
 ## Select the entry

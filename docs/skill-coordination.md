@@ -11,8 +11,19 @@ Choose the entry by the requested result. A study name, file extension or progra
 | 同一受试者的不同随访是否跨了训练集和测试集？ | `scientific-data-quality` | Unit of independence, split checks, exclusions and unknowns |
 | 对照论文与实现，解释当前损失函数对哪些分支有梯度 | `mathematical-methods` | Equation, variables, implementation links and a discriminating check |
 | 复现论文表格中的指定指标并解释差距 | `paper-code-reproduction` | Target observable, versioned inputs, tolerance and discrepancy |
+| 重建损失下降能否证明保留了个体特异性？ | `scientific-results-audit` | Original claim, evidence, competing interpretation and defensible wording |
+| 用已确认结果写中英摘要，核对论文引用 | `scientific-writing` | Matched claims, source pointers, uncertainty and unresolved citations |
 | 检查脑图方向、图例与原始结果是否一致 | `scientific-figure` | Data bindings, display transforms and rendered checks |
 | 迁移科研软件并确认原有结果仍能重现 | `research-software-lifecycle` | Accepted baseline, migration boundary and regression evidence |
+
+## On-demand references
+
+Use the matching section for a specific question. These references add no catalog entries.
+
+- [Neuroimaging](../.agents/skills/scientific-data-quality/references/neuroimaging.md) is shared by data quality for scan provenance, mathematics for imaging assumptions and figures for display orientation. A study title mentioning MRI alone is insufficient.
+- [Experiment decisions](../.agents/skills/research-software-lifecycle/references/experiment-decisions.md) records what was known when a choice changed. Study design still owns the next experiment.
+- [Manuscript review](../.agents/skills/scientific-figure/references/manuscript-review.md) checks the story told by the whole set of figures and tables. A single panel needs only its own checks.
+- [LaTeX citation checks](../.agents/skills/scientific-writing/references/latex-citations.md) resolves keys and checks support in a draft. Finding additional papers belongs to evidence review.
 
 ## One mathematics entry
 
@@ -23,6 +34,9 @@ Start with the [problem map](../.agents/skills/mathematical-methods/references/p
 - [Loss and optimization](../.agents/skills/mathematical-methods/references/loss-objective-optimization/method.md) checks terms, reductions, gradient paths and alignment with the scientific goal.
 
 ## Common handoffs
+
+- A request to reproduce a reported metric starts with paper-code reproduction. A request to judge what a completed run demonstrates starts with results audit. If the user also requests a manuscript revision, pass the supported claim, source and uncertainty to writing. Skip the audit for already accepted material unless new evidence conflicts.
+- A generic translation, a LaTeX build fix or a request to rename a variable needs no scientific Skill. A request to design a test before collecting outcomes belongs to study design.
 
 - For an infant follow-up analysis, check subject identities and missing visits with data quality before estimating change with the statistical module. If the data contract is already accepted, reuse it.
 - For an AD prediction study, use study design to define the population and endpoint. Use data quality for subject or site leakage, then statistics for calibration and external validation. Record limits on clinical interpretation.
@@ -50,6 +64,4 @@ repeatedly require it and the repository can freeze:
 - the boundary between proof of a formal statement and applicability to the
   scientific or clinical system.
 
-Lean is a plausible future adapter, not a current dependency or certification
-claim. Scientific writing also remains a separate unimplemented method. These
-gaps are not permission for another Skill to expand silently.
+Lean remains a possible future adapter. No current Skill certifies a formal proof.

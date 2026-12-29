@@ -1,11 +1,13 @@
 ---
 name: research-software-lifecycle
-description: Plan or verify a research software baseline, capability increment, migration or release (科研软件、基线、迁移、发布). Skip isolated routine fixes without a lifecycle decision.
+description: Record experiment decisions or verify a research software baseline, capability increment, migration or release (科研软件、实验决策记录、基线、迁移、发布). Skip isolated routine fixes without a lifecycle decision.
 ---
 
 # Research software lifecycle
 
 Treat research software as a living container for validated capabilities, not as a package created only after the research is finished. Start with the smallest useful frame, extend it one accepted increment at a time, and reshape the frame only through an explicit migration.
+
+For a request to document or revisit an experiment decision, use [experiment decisions](references/experiment-decisions.md). Stop after the record when no software change is requested.
 
 ## Select the entry
 

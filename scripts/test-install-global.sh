@@ -573,10 +573,10 @@ assert_managed_source "$all_root/.codex/config.toml" "$repo_root/install/agents-
 assert_managed_source "$all_root/.claude/CLAUDE.md" "$repo_root/install/global-agents.md" "Claude receives the complete managed instructions"
 
 discoverable_skill_count=$(find "$repo_root/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
-if [ "$discoverable_skill_count" -ne 7 ]; then
-  fail "the repository does not expose the expected seven research Skills"
+if [ "$discoverable_skill_count" -ne 9 ]; then
+  fail "the repository does not expose the expected nine research Skills"
 fi
-pass "the repository exposes the expected seven research Skills"
+pass "the repository exposes the expected nine research Skills"
 discoverable_math_count=$(find "$repo_root/.agents/skills" -mindepth 2 -maxdepth 2 -name SKILL.md -path '*/mathematical-*/*' | wc -l | tr -d ' ')
 if [ "$discoverable_math_count" -ne 1 ]; then
   fail "the repository does not expose exactly one mathematical Skill"

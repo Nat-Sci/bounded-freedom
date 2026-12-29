@@ -125,8 +125,8 @@ First inspect the project's existing tools. Add a new adapter only when it solve
 | Modular data or computation workflow | [Kedro](https://github.com/kedro-org/kedro), [Snakemake](https://github.com/snakemake/snakemake) | Adopt when a real catalog or dependency graph exceeds simple project-native code |
 | Large data, model, or experiment lineage | [DVC](https://github.com/treeverse/dvc), [DataLad](https://github.com/datalad/datalad) | Use when Git alone cannot manage the required identities and storage; DataLad is especially relevant to distributed scientific data |
 | Reproducible computational article | [showyourwork](https://github.com/showyourwork/showyourwork) | Use when an article build genuinely owns the analysis dependency graph |
-| Durable Agent-facing research state | [research-lab-notebook](https://github.com/osteele/agent-skills) | Borrow a small status and experiment/findings model; do not copy all state files by default |
-| Plan, implement, validate, and hand off an increment | [UW-SSEC RSE plugins](https://github.com/uw-ssec/rse-plugins) | Borrow the bounded loop, not another dispatcher or permanent team |
+| Durable Agent-facing research state | [research-lab-notebook](https://github.com/osteele/research-notebook) | Borrow a small status and experiment/findings model; do not copy all state files by default |
+| Plan, implement, validate, and hand off an increment | [UW-SSEC Savvy](https://github.com/uw-ssec/savvy) | Borrow the bounded loop, not another dispatcher or permanent team |
 | Long-running paper-production state machine | [codex-PaperFactory](https://github.com/happystander/codex-PaperFactory) | Architecture reference only unless a project proves the full runtime is worth its overhead |
 
 Record candidates considered, why one was selected or rejected, the source version and license when adopted, and the exit or migration cost. A listed project is an option, not a dependency or endorsement.

@@ -3,6 +3,7 @@
 
 import atexit
 import json
+import re
 import shutil
 import os
 import subprocess
@@ -77,17 +78,20 @@ class CurrentRoutingTests(unittest.TestCase):
             "evidence-review": "文献检索", "hypothesis-study-design": "研究设计",
             "mathematical-methods": "统计分析", "paper-code-reproduction": "论文复现",
             "research-software-lifecycle": "科研软件", "scientific-data-quality": "数据泄漏",
-            "scientific-figure": "科研绘图",
+            "scientific-figure": "科研绘图", "scientific-writing": "科研写作",
+            "scientific-results-audit": "科研结果审计",
         }
         entries = ROOT / ".agents/skills"
         self.assertEqual({path.relative_to(entries).parent.as_posix()
                           for path in entries.rglob("SKILL.md")}, set(scientific))
         bootstrap = (ROOT / "install/global-agents.md").read_text()
         self.assertIn("Git operations need no research Skill", bootstrap)
+        readme = (ROOT / "README.md").read_text()
         for name, trigger in scientific.items():
             entry = (entries / name / "SKILL.md").read_text()
             self.assertEqual(bootstrap.count(f"`{name}`"), 1)
             self.assertIn(f"name: {name}\n", entry)
+            self.assertIn(f"(.agents/skills/{name}/SKILL.md)", readme)
             self.assertRegex(entry, rf"(?m)^description: .*{trigger}")
             for active in (entry, bootstrap):
                 self.assertNotRegex(active, r"(?i)gpt-[0-9]|resolve-model-route|codex-worker|TASK RESOURCE SNAPSHOT")
@@ -96,6 +100,30 @@ class CurrentRoutingTests(unittest.TestCase):
             for phrase in ("substantial work and every code change", "chief decomposes, decides and accepts",
                            "one terra or sol coder or builder owns"):
                 self.assertNotIn(phrase, text)
+
+    def test_on_demand_research_references(self):
+        entries = ROOT / ".agents/skills"
+        bootstrap = (ROOT / "install/global-agents.md").read_text()
+        owners = {
+            "scientific-data-quality/references/neuroimaging.md":
+                {"scientific-data-quality", "mathematical-methods", "scientific-figure"},
+            "research-software-lifecycle/references/experiment-decisions.md": {"research-software-lifecycle"},
+            "scientific-figure/references/manuscript-review.md": {"scientific-figure"},
+            "scientific-writing/references/latex-citations.md": {"scientific-writing"},
+        }
+        for relative, expected in owners.items():
+            ref = entries / relative
+            self.assertTrue(ref.is_file(), relative)
+            self.assertNotIn(ref.name, bootstrap)
+            linked = set()
+            for entry in entries.glob("*/SKILL.md"):
+                for path, anchor in re.findall(r"\]\(([^)#]+)(?:#([^)]*))?\)", entry.read_text()):
+                    if (entry.parent / path).resolve() == ref:
+                        linked.add(entry.parent.name)
+                        if anchor:
+                            headings = re.findall(r"^## (.+)$", ref.read_text(), re.MULTILINE)
+                            self.assertIn(anchor, {h.lower().replace(" ", "-") for h in headings})
+            self.assertEqual(linked, expected, relative)
 
     def test_actual_entry_points_are_paused_before_catalog_access(self):
         with tempfile.TemporaryDirectory() as directory:

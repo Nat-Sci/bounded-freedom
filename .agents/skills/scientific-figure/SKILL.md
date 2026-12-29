@@ -1,6 +1,6 @@
 ---
 name: scientific-figure
-description: Create, revise or audit scientific figures and their rendered fidelity, provenance and orientation (科研绘图、论文图、图像方向、图表审查). Distinguish visual communication from generating scientific evidence.
+description: Create, revise or audit scientific figures and review manuscript figures, tables and captions for fidelity, provenance and orientation (科研绘图、论文图、图像方向、整篇图表审查). Distinguish visual communication from generating scientific evidence.
 ---
 
 # Scientific figure
@@ -15,7 +15,9 @@ Choose one operation before changing an artifact:
 - **Revise:** change an existing figure within a declared scientific or visual scope.
 - **Rebuild:** regenerate from the retained data/code and layout authorities rather than patching a rendered output.
 - **Audit:** inspect one figure without changing it unless the user separately authorizes repair.
-- **Suite audit:** inspect Figure 1-N as one semantic and visual system.
+- **Suite audit:** inspect shared figure semantics. For a whole paper, use [manuscript review](references/manuscript-review.md) to compare figures, tables and captions with the abstract.
+
+For brain MRI panels, apply the shared [display checks](../scientific-data-quality/references/neuroimaging.md#display). For an audit alone, inspect existing artifacts and report findings without rebuilding them.
 
 ## Work in two stages
 
