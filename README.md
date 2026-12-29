@@ -2,7 +2,7 @@
 
 > **Boundaries turn capability into reliable action.**
 
-Current package: **v0.13.0 — Quality First**.
+Current package: **v0.14.0 — Quality First**.
 
 **Research methods are active. Automatic model selection is paused.** Choose a Skill by the scientific result you need. Your host and personal settings control the model and reasoning effort. Ordinary questions, code edits and Git operations can proceed directly.
 
@@ -20,11 +20,17 @@ Current package: **v0.13.0 — Quality First**.
 | Whether a result supports the proposed conclusion | [scientific-results-audit](.agents/skills/scientific-results-audit/SKILL.md) |
 | Scientific figures or a paper-wide review of figures, tables and captions | [scientific-figure](.agents/skills/scientific-figure/SKILL.md) |
 | A manuscript, bilingual revision, reviewer response or citation check | [scientific-writing](.agents/skills/scientific-writing/SKILL.md) |
-| An experiment decision record, software baseline, migration or release | [research-software-lifecycle](.agents/skills/research-software-lifecycle/SKILL.md) |
+| Existing research assets, experiment decisions, software baselines or releases | [research-software-lifecycle](.agents/skills/research-software-lifecycle/SKILL.md) |
 
 These nine entries load [specialized references](docs/skill-coordination.md#on-demand-references) only when needed. For example, if a draft claims better individual identification from lower reconstruction loss, audit that inference first. Carry the supported finding and its limits into the draft. A straightforward wording change can proceed directly.
 
 The four Codex roles retain their permission boundaries. The package leaves the subagent model and effort defaults commented out. The [archived dispatcher](.agents/skills/cost-efficient-orchestration/PAUSED.md) has no discoverable Skill entry. Its pause marker blocks model selection, managed worker launches and the dedicated Sol launcher. Standalone verification and release tools remain available. Host-native delegation can still occur.
+
+## Check existing work before a new experiment
+
+Start at the project index and follow the run record to a verified field or table row. Check the population, version, intervention, time point and contrast. A one-arm estimate may have the same value as the difference between arms. Cite the exact comparison. Reuse completed results, check active or failed attempts and identify what would justify a new run. Keep independent replication explicit.
+
+The [decision guide](.agents/skills/research-software-lifecycle/references/experiment-decisions.md) includes an optional read-only lookup for aggregate JSON. Keep decisions with the original project records. No extra database, model or background scan is required.
 
 ## Review and retain evidence
 

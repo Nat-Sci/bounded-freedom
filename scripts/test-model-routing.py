@@ -2,6 +2,7 @@
 """Check current routes at the policy/configuration entry points, not historical data."""
 
 import atexit
+import hashlib
 import json
 import re
 import shutil
@@ -107,7 +108,9 @@ class CurrentRoutingTests(unittest.TestCase):
         owners = {
             "scientific-data-quality/references/neuroimaging.md":
                 {"scientific-data-quality", "mathematical-methods", "scientific-figure"},
-            "research-software-lifecycle/references/experiment-decisions.md": {"research-software-lifecycle"},
+            "research-software-lifecycle/references/experiment-decisions.md":
+                {"research-software-lifecycle", "hypothesis-study-design",
+                 "paper-code-reproduction", "scientific-results-audit"},
             "scientific-figure/references/manuscript-review.md": {"scientific-figure"},
             "scientific-writing/references/latex-citations.md": {"scientific-writing"},
         }
@@ -124,6 +127,43 @@ class CurrentRoutingTests(unittest.TestCase):
                             headings = re.findall(r"^## (.+)$", ref.read_text(), re.MULTILINE)
                             self.assertIn(anchor, {h.lower().replace(" ", "-") for h in headings})
             self.assertEqual(linked, expected, relative)
+
+    def test_prior_result_lookup(self):
+        helper = ROOT / ".agents/skills/research-software-lifecycle/scripts/result-keys.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / "project"
+            work.mkdir()
+            summary = work / "summary.json"
+
+            def lookup(*args, code=0):
+                result = subprocess.run([sys.executable, str(helper), *args], cwd=work,
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, code)
+                self.assertNotIn("private-value", result.stdout + result.stderr)
+                return json.loads(result.stdout)
+
+            summary.write_text(json.dumps({"arm": {"swap": 1}, "paired": {"swap": 1},
+                                           "rows": [{"swap": "private-value"}]}))
+            original = summary.read_bytes()
+            digest = hashlib.sha256(original).hexdigest()
+            self.assertEqual(lookup(summary.name, "swap")["paths"], [["arm", "swap"], ["paired", "swap"]])
+            self.assertEqual(lookup(summary.name, "PAIRED", "swap", "--sha256", digest)["paths"],
+                             [["paired", "swap"]])
+            self.assertEqual(lookup(summary.name, "rows", "swap", code=1)["status"], "no_key_match")
+            self.assertEqual(summary.read_bytes(), original)
+            summary.write_text(json.dumps({f"swap{i}": i for i in range(20)}))
+            self.assertTrue(lookup(summary.name, "swap")["truncated"])
+            self.assertEqual(lookup(summary.name, "swap", "--sha256", digest, code=1)["status"],
+                             "digest_mismatch")
+            for data in ('{"swap":1,"swap":2}', '{"swap":NaN}', '[]', '{'):
+                summary.write_text(data)
+                self.assertEqual(lookup(summary.name, "swap", code=1)["status"], "unverified")
+            outside = root / "outside.json"
+            outside.write_text('{"swap":1}')
+            (work / "link.json").symlink_to(outside)
+            for path in ("link.json", "../outside.json", str(outside), "missing.json"):
+                self.assertEqual(lookup(path, "swap", code=1)["status"], "unverified")
 
     def test_actual_entry_points_are_paused_before_catalog_access(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -695,7 +735,8 @@ class QualitySummaryTests(unittest.TestCase):
         self.report(row, "--record", *self.COHORT, valid=False)
         self.assertEqual([], list(outside.iterdir()))
         self.store.unlink()
-        self.store.mkdir(mode=0o755)
+        self.store.mkdir(mode=0o700)
+        self.store.chmod(0o755)  # Exercise an unsafe fixture even under umask 077.
         self.report(row, "--record", *self.COHORT, valid=False)
         self.store.chmod(0o700)
         self.report(row, "--record", *self.COHORT)

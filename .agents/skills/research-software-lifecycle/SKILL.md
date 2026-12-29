@@ -1,76 +1,17 @@
 ---
 name: research-software-lifecycle
-description: Record experiment decisions or verify a research software baseline, capability increment, migration or release (科研软件、实验决策记录、基线、迁移、发布). Skip isolated routine fixes without a lifecycle decision.
+description: Locate and reuse research assets, track experiment decisions or change a research software baseline (科研资产检索、实验复用、实验决策、科研软件、迁移与发布). Skip isolated routine fixes.
 ---
 
 # Research software lifecycle
 
-Treat research software as a living container for validated capabilities, not as a package created only after the research is finished. Start with the smallest useful frame, extend it one accepted increment at a time, and reshape the frame only through an explicit migration.
+For prior work or experiment decisions, follow [find, compare and record](references/experiment-decisions.md). Return the source, reuse decision and remaining gap. Stop there unless a software change is requested.
 
-For a request to document or revisit an experiment decision, use [experiment decisions](references/experiment-decisions.md). Stop after the record when no software change is requested.
+## Software changes
 
-## Select the entry
+1. Select init, extend, reshape, harden or audit/release. Identify the intended users, reuse boundary, execution environment, current accepted baseline and next capability. Use the existing project record.
+2. Freeze scope, interfaces, scientific invariants, permissions, failure case, checks and stop conditions. Use the relevant [maturity contract](references/maturity-contract.md) sections. For migration, map old to new and plan recovery before changes.
+3. Reuse existing code, tests and versioned artifacts. Add only the missing capability. Separate changes in scientific assumptions for explicit review. Implement mathematics against an accepted specification.
+4. Test the actual entry point, a non-regression boundary and, for risky changes, failure and recovery. Preserve the previous baseline on failure, missing evidence or blocked work. Record the new version, compatibility, reproducible evidence and limits only after acceptance.
 
-- **init:** freeze the goal and create the smallest frame that can run and be checked.
-- **extend:** add one research-driven capability without silently widening the product.
-- **reshape:** migrate interfaces, modules, layout, execution structure, or shared infrastructure because the current frame no longer fits.
-- **harden:** improve tests, reproducibility, documentation, recovery, security, or operations around already accepted capabilities.
-- **audit/release:** assess an accepted baseline for internal reuse, public release, citation, FAIR, container, or HPC needs; external publication still requires authority.
-
-Read [references/maturity-contract.md](references/maturity-contract.md) for the persistent container fields, baseline and increment states, migration checks, proportionate maturity requirements, and optional tool routes. Load the sections needed by the selected entry rather than treating every route as required work.
-
-Link retained methods, studies, runs and publications without duplicating their evidence.
-
-## Keep four decisions separate
-
-1. **Purpose and reuse:** one analysis, internal reuse, or a maintained public product.
-2. **Execution shape:** notebook or command, callable package or CLI, workflow or pipeline, container, or HPC system.
-3. **Accepted baseline:** the capabilities, interfaces, identities, evidence, and known limits currently trusted.
-4. **Next increment:** the one proposed change and the evidence required to accept it.
-
-HPC or pipeline is an execution shape, not a higher maturity tier. Public release is a reuse and maintenance commitment, not a reason to add every possible tool.
-
-## Workflow
-
-1. Select one entry and state the concrete pressure that justifies it.
-2. Locate the existing product or project contract. If none exists, record the minimum persistent fields in an existing project document or task record; do not create a document set merely to satisfy this Skill.
-3. Freeze purpose and reuse, execution shape, current accepted baseline, scientific and software invariants, and the next increment.
-4. For `extend` or `harden`, define one capability boundary, affected interfaces, acceptance evidence, lineage slice, compatibility expectation, and stop condition.
-5. For `reshape`, freeze the old and proposed frame, migration reason, mapping, compatibility and rollback plan, and separate any scientific change into its own increment.
-6. Choose an optional scaffold, workflow, data-version, article-build, packaging, container, or HPC tool only when a demonstrated need outweighs its adoption and maintenance cost.
-7. Implement the smallest coherent change. Preserve the previous accepted baseline until the new increment passes its checks.
-8. Verify the changed capability and relevant non-regression boundary in a clean or representative environment. A command succeeding is not scientific validation.
-9. Mark the increment `accepted` only when its frozen evidence passes; otherwise retain the prior baseline and report `failed`, `blocked`, or `unverified` honestly.
-10. Update the baseline, frame version when applicable, compatibility and provenance receipt, bounded research lineage, known limits, and next pressure.
-
-For a risky change, exercise the public entry on an edge or failure case. Verify both the reported status and the retained state, including recovery when relevant.
-
-## Required return
-
-For focused questions give findings, evidence and limits. For a full handoff include
-
-- selected entry and reason;
-- purpose/reuse and execution-shape decisions;
-- previous accepted baseline and proposed capability increment;
-- increment state and acceptance or non-acceptance evidence;
-- frame migration and compatibility evidence when `reshape` is used;
-- optional tools considered, selected, deferred, or rejected, with the reason;
-- implemented surface, intentionally omitted machinery, and bounded research lineage when relevant;
-- remaining software, maintenance, operational, and scientific risks.
-
-## Boundaries
-
-- The Skill completes one increment; it does not declare the software permanently complete.
-- Do not combine a frame migration with an unmarked scientific-method change.
-- Do not accept a new baseline by overwriting or deleting the last known-good state.
-- Do not turn every experiment script into a package or every repository into a platform.
-- Do not introduce a scaffold, pipeline engine, data-version system, container, registry, DOI, or release process without a present need.
-- Reproducible does not automatically mean maintainable, citable, FAIR, secure, scientifically valid, or HPC-ready.
-- Project tests establish engineering behavior; they do not by themselves support a scientific claim.
-- Implement mathematical, statistical, network, or objective behavior only
-  from a frozen method contract. Lifecycle acceptance proves that the software
-  increment preserves the declared interface and checks; it does not prove the
-  underlying theorem, model validity, or clinical claim.
-- Do not add hosted services, publish releases, or mutate external systems without the required authority.
-
-[Method credits](../../../docs/ecosystem-and-credits.md#adoption-ledger-by-local-skill)
+Report the change, checks and residual uncertainty. Passing software tests establishes engineering behavior only. External services, publication and irreversible changes require authority.

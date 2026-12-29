@@ -12,6 +12,13 @@ Local only. Keep one compact record for significant work. Omit unused fields and
 
 - Scope, permissions, ownership, source version, evidence, review outcome and remaining gaps
 
+## Experiment decision, when applicable
+
+- Date and question, prior plan or decision, results already visible
+- Source version and exact field, scope matched or missing, status of related runs
+- Reuse, derive, wait or investigate a gap, rejected alternative, trade-off and reopening condition
+- Preserve superseded decisions. Mark post hoc changes exploratory. Return an entry in chat for read-only work.
+
 ## Outcome and next action
 
 - Changed artifacts, evidence and limits, privacy check, verification against the actual entry

@@ -1,15 +1,14 @@
 ---
 name: scientific-writing
-description: Draft or revise evidence-backed manuscript sections, abstracts, rebuttals and Chinese or English LaTeX papers (科研写作、论文撰写、中英文论文、审稿回复、引用核查). Use supplied or verified findings. Skip generic translation, formatting and build fixes.
+description: Draft or revise evidence-backed manuscripts, abstracts and rebuttals in Chinese or English (科研写作、论文撰写、中英文论文、审稿回复、引用核查). Skip generic translation, formatting and build fixes.
 ---
 
 # Scientific writing
 
-1. Identify the audience, requested section, language and existing template. For a local revision, preserve the surrounding argument and edit only the requested scope.
-2. Connect each substantive claim to its result or source and the limits it must retain. Reuse an existing audit. If support is disputed, pass that claim to [scientific results audit](../scientific-results-audit/SKILL.md). Draft the supported parts and mark any evidence gap explicitly.
-3. Organize the section by the question it answers. Keep measured results, interpretation and future work distinct. In a response to reviewers, distinguish completed changes with locations from proposed work. Never invent results, references, approvals or completed experiments.
-4. Check the draft against its evidence. Keep population, comparison, units, uncertainty, null findings and causal strength consistent across the abstract, body, tables and language versions. Preserve citation keys, labels, macros and cross-references.
+Use the requested language, audience, section and template. Edit only the requested scope.
 
-For citation checks in LaTeX, open [citation checks](references/latex-citations.md) only when citations or bibliography files are in scope. A literature search belongs to evidence review. Routine copy edits require no new search or full audit.
+- Reuse accepted claims and their source pointers. For a disputed claim consult [results audit](../scientific-results-audit/SKILL.md). Draft supported parts and mark missing evidence. Avoid reopening a settled analysis for a wording change.
+- Separate observations, interpretation and future work. In reviewer replies distinguish completed changes with locations from proposals. Never invent findings, citations, approvals or experiments.
+- Cross-check population, comparisons, units, uncertainty, adverse results and causal strength across text, tables and translations. Preserve keys, labels and macros. Use [LaTeX citation checks](references/latex-citations.md) only for citation work.
 
-Return the requested prose or edits, plus material unresolved claims, citations or rendering checks. Keep private data and local identifiers out of public text. Do not submit or publish on the author's behalf without authority.
+Deliver the prose and any material limitations. Keep private identifiers out. Submission and publication require authority.

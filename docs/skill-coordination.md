@@ -14,6 +14,7 @@ Choose the entry by the requested result. A study name, file extension or progra
 | 重建损失下降能否证明保留了个体特异性？ | `scientific-results-audit` | Original claim, evidence, competing interpretation and defensible wording |
 | 用已确认结果写中英摘要，核对论文引用 | `scientific-writing` | Matched claims, source pointers, uncertainty and unresolved citations |
 | 检查脑图方向、图例与原始结果是否一致 | `scientific-figure` | Data bindings, display transforms and rendered checks |
+| 查找已有对照，判断是否需要再跑并记录依据 | `research-software-lifecycle` | Run state, exact source field, scope match, action and reopening condition |
 | 迁移科研软件并确认原有结果仍能重现 | `research-software-lifecycle` | Accepted baseline, migration boundary and regression evidence |
 
 ## On-demand references
@@ -21,7 +22,7 @@ Choose the entry by the requested result. A study name, file extension or progra
 Use the matching section for a specific question. These references add no catalog entries.
 
 - [Neuroimaging](../.agents/skills/scientific-data-quality/references/neuroimaging.md) is shared by data quality for scan provenance, mathematics for imaging assumptions and figures for display orientation. A study title mentioning MRI alone is insufficient.
-- [Experiment decisions](../.agents/skills/research-software-lifecycle/references/experiment-decisions.md) records what was known when a choice changed. Study design still owns the next experiment.
+- [Experiment decisions](../.agents/skills/research-software-lifecycle/references/experiment-decisions.md) covers prior evidence, comparability, active runs and the decision record. Study design, reproduction and audit can consult it directly without opening another Skill.
 - [Manuscript review](../.agents/skills/scientific-figure/references/manuscript-review.md) checks the story told by the whole set of figures and tables. A single panel needs only its own checks.
 - [LaTeX citation checks](../.agents/skills/scientific-writing/references/latex-citations.md) resolves keys and checks support in a draft. Finding additional papers belongs to evidence review.
 
@@ -35,9 +36,10 @@ Start with the [problem map](../.agents/skills/mathematical-methods/references/p
 
 ## Common handoffs
 
+- A completed intervention at a later read can answer that exact diagnostic. It cannot establish what caused a first-read improvement. Cite the available comparison and state the remaining gap. If the project is inaccessible, report the search boundary and leave prior execution unknown.
+
 - A request to reproduce a reported metric starts with paper-code reproduction. A request to judge what a completed run demonstrates starts with results audit. If the user also requests a manuscript revision, pass the supported claim, source and uncertainty to writing. Skip the audit for already accepted material unless new evidence conflicts.
 - A generic translation, a LaTeX build fix or a request to rename a variable needs no scientific Skill. A request to design a test before collecting outcomes belongs to study design.
-
 - For an infant follow-up analysis, check subject identities and missing visits with data quality before estimating change with the statistical module. If the data contract is already accepted, reuse it.
 - For an AD prediction study, use study design to define the population and endpoint. Use data quality for subject or site leakage, then statistics for calibration and external validation. Record limits on clinical interpretation.
 - For a failed replication, establish the target number and discrepancy first. Inspect the loss only if the evidence points to a mismatch in objectives. A request to fix a Python import alone needs no scientific method.
